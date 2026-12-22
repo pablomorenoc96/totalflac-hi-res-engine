@@ -2,18 +2,24 @@ import os
 import sys
 import re
 import urllib.parse
+from core import config
 from core.engine import fetch_deezer_metadata, download_cover, download_single_track, sanitize_filename
 
-sys.stdout.reconfigure(encoding='utf-8')
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT_DIR = r"D:\MUSICA"
+ROOT_DIR = str(config.get_library_root())
 
 def detect_genre_for_artist(artist_name):
     """
-    Checks existing genre folder for the artist in D:\MUSICA.
+    Checks existing genre folder for the artist in the library.
     Defaults to 'Rock & Classic Rock' if new.
     """
-    for item in os.listdir(ROOT_DIR):
+    try:
+        entries = sorted(os.listdir(ROOT_DIR))
+    except OSError:
+        entries = []
+    for item in entries:
         genre_path = os.path.join(ROOT_DIR, item)
         if os.path.isdir(genre_path) and not item.startswith("_") and not item.startswith("."):
             if os.path.exists(os.path.join(genre_path, artist_name)):

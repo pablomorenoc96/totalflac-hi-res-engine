@@ -10,6 +10,7 @@ import sys
 import shutil
 import subprocess
 import re
+import time
 from pathlib import Path
 
 # Force UTF-8 stdout on Windows console
@@ -26,15 +27,20 @@ try:
     from mutagen.mp3 import MP3
     from mutagen.mp4 import MP4
 except ImportError:
-    print("[ERROR] Falta la librería mutagen. Ejecuta: pip install mutagen")
+    print("[ERROR] Falta la librería mutagen.")
+    print("        En CachyOS: sudo pacman -S python-mutagen")
+    print("        En Windows: pip install mutagen")
     sys.exit(1)
 
-MUSIC_ROOT = Path(r"D:\MUSICA")
+from core import config
+
+MUSIC_ROOT = Path(config.get_library_root())
 INPUT_DIRS = [
     MUSIC_ROOT / "Album",
-    MUSIC_ROOT / "_ENTRADA_DESCARGAS"
+    Path(config.get_entrada_dir())
 ]
-QUARANTINE_DIR = Path(r"D:\_CUARENTENA_INCOMPLETAS")
+QUARANTINE_DIR = Path(config.get_quarantine_dir())
+QUARANTINE_RESOLVED_DIR = Path(config.get_quarantine_resolved_dir())
 QUARANTINE_LOG = QUARANTINE_DIR / "INCOMPLETAS_LOG.txt"
 BACKUP_REPLACED_DIR = MUSIC_ROOT / "_REEMPLAZADOS_BACKUP"
 
@@ -173,17 +179,26 @@ def get_audio_info(filepath):
 
 def find_artist_genre(artist_name):
     r"""
-    Locates which Genre folder in D:\MUSICA hosts this artist.
+    Locates which Genre folder in the configured library hosts this artist.
     """
     if not artist_name:
         return None
     artist_clean = artist_name.strip().lower()
-    for g in GENRE_FOLDERS:
+    try:
+        entries = sorted(os.listdir(MUSIC_ROOT))
+    except OSError:
+        entries = []
+    for g in entries:
         gpath = MUSIC_ROOT / g
-        if gpath.is_dir():
-            for item in os.listdir(gpath):
-                if item.lower() == artist_clean or artist_clean in item.lower():
-                    return g
+        if not gpath.is_dir() or g.startswith(("_", ".")):
+            continue
+        try:
+            artists = os.listdir(gpath)
+        except OSError:
+            continue
+        for item in artists:
+            if item.lower() == artist_clean or artist_clean in item.lower():
+                return g
     return None
 
 def sanitize_filename(name):
@@ -195,7 +210,8 @@ def sanitize_filename(name):
 def reconcile_quarantine(title_clean, artist_clean):
     """
     Checks if this title/artist matches any file in _CUARENTENA_INCOMPLETAS.
-    If so, removes the broken file from quarantine and logs resolution.
+    Si la pista ya fue sustituida por una buena, mueve el archivo dañado a
+    _CUARENTENA_RESUELTA (respaldo). Nunca borra archivos automáticamente.
     """
     if not QUARANTINE_DIR.exists():
         return
@@ -207,13 +223,23 @@ def reconcile_quarantine(title_clean, artist_clean):
             if title_lower in f.lower():
                 broken_file = Path(root) / f
                 try:
-                    broken_file.unlink()
-                    print(f"     [OK] Archivo dañado eliminado de Cuarentena: {broken_file.name}")
+                    relative = broken_file.relative_to(QUARANTINE_DIR)
+                    backup_file = QUARANTINE_RESOLVED_DIR / relative
+                    backup_file.parent.mkdir(parents=True, exist_ok=True)
+                    if backup_file.exists():
+                        backup_file = backup_file.with_name(
+                            f"{backup_file.stem}_respaldo_{int(time.time())}{backup_file.suffix}"
+                        )
+                    shutil.move(str(broken_file), str(backup_file))
+                    print(f"     [OK] Archivo dañado movido a respaldo: {backup_file}")
                     if QUARANTINE_LOG.exists():
                         with open(QUARANTINE_LOG, "a", encoding="utf-8") as lf:
-                            lf.write(f"\n[RESUELTO Y SUSTITUIDO]: {broken_file.name} por nueva pista Hi-Res/Lossless verificada.\n")
-                except Exception as e:
-                    pass
+                            lf.write(
+                                f"\n[RESUELTO Y SUSTITUIDO]: {broken_file.name} movido a "
+                                f"{backup_file} por nueva pista verificada.\n"
+                            )
+                except Exception as exc:
+                    print(f"     [!] No se pudo mover el archivo de cuarentena: {exc}")
 
 def process_downloads():
     print_banner()
@@ -272,7 +298,7 @@ def process_downloads():
 
     # 4. Integrate and substitute valid files
     print("\n" + "-" * 78)
-    print("  INTEGRACIÓN Y SUSTITUCIÓN EN LA BIBLIOTECA (D:\\MUSICA)")
+    print("  INTEGRACIÓN Y SUSTITUCIÓN EN LA BIBLIOTECA (" + str(MUSIC_ROOT) + ")")
     print("-" * 78)
 
     substituted_count = 0
@@ -353,7 +379,6 @@ def process_downloads():
     print("\nLas pistas ya están disponibles en foobar2000.")
 
 if __name__ == "__main__":
-    import time
     if "--watch" in sys.argv:
         print("\n[MODO VIGILANTE ACTIVO] Supervisando descargas cada 5 segundos...")
         print("Presiona Ctrl + C para detener.\n")

@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SpotiFLAC Hi-Res Engine
+Comment=Gestor de biblioteca musical Hi-Res FLAC y descarga de discografías
+Exec=__APP_DIR__/INICIAR_APP.sh
+Path=__APP_DIR__
+Icon=spotiflac-hi-res-engine
+Terminal=false
+Categories=AudioVideo;Player;
+StartupNotify=true
+Actions=Monitor;Discografia;
+
+[Desktop Action Monitor]
+Name=Actualizar biblioteca
+Exec=__APP_DIR__/ACTUALIZAR_BIBLIOTECA.sh
+
+[Desktop Action Discografia]
+Name=Descargar discografía
+Exec=__APP_DIR__/DESCARGAR_DISCOGRAFIA.sh %u

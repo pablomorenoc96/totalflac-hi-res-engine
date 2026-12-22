@@ -17,6 +17,7 @@ import json
 import time
 import urllib.request
 import urllib.parse
+from core import config
 from core.engine import (
     fetch_deezer_metadata,
     download_cover,
@@ -32,12 +33,13 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-ROOT_DIR = r"D:\MUSICA"
-KNOWN_ARTISTS_FILE = os.path.join(ROOT_DIR, "data", "known_artists.json")
+ROOT_DIR = str(config.get_library_root())
+KNOWN_ARTISTS_FILE = str(config.get_known_artists_file())
+COVER_NAMES = {"cover.jpg", "cover.jpeg", "cover.png", "folder.jpg", "folder.jpeg", "folder.png"}
 
 def detect_genre_for_artist(artist_name):
     r"""
-    Detects master genre folder for an artist in D:\MUSICA.
+    Detects master genre folder for an artist in the configured library root.
     """
     if os.path.exists(KNOWN_ARTISTS_FILE):
         try:
@@ -49,7 +51,11 @@ def detect_genre_for_artist(artist_name):
         except Exception:
             pass
 
-    for item in os.listdir(ROOT_DIR):
+    try:
+        entries = sorted(os.listdir(ROOT_DIR))
+    except OSError:
+        entries = []
+    for item in entries:
         genre_path = os.path.join(ROOT_DIR, item)
         if os.path.isdir(genre_path) and not item.startswith("_") and not item.startswith("."):
             if os.path.exists(os.path.join(genre_path, artist_name)):
@@ -124,9 +130,15 @@ def resolve_artist_id(query):
     return query, None
 
 
+def _album_title_key(title):
+    """Clave de comparación que conserva (Part 1), (Vol. 2), etc."""
+    return re.sub(r'[^a-z0-9]', '', str(title).lower())
+
+
 def get_artist_albums(artist_id):
     """
-    Fetches all official albums and EPs from Deezer.
+    Fetches official studio albums and EPs from Deezer.
+    Los sencillos y recopilaciones no se mezclan con los álbumes de estudio.
     """
     url = f"https://api.deezer.com/artist/{artist_id}/albums?limit=100"
     try:
@@ -136,11 +148,14 @@ def get_artist_albums(artist_id):
             valid_albums = []
             seen_titles = set()
             for a in data:
+                record_type = str(a.get("record_type", "album")).lower()
+                if record_type not in ("album", "ep"):
+                    continue
                 title = a.get("title", "").strip()
-                # Basic deduping for identical base titles
-                clean_title = re.sub(r'[\(\[].*?[\)\]]', '', title).strip().lower()
-                clean_title = re.sub(r'[^a-zA-Z0-9]', '', clean_title)
-                if clean_title not in seen_titles:
+                # Deduplicar solo títulos realmente iguales; nunca borrar
+                # "Part 1" / "Part 2" ni otras variantes con paréntesis.
+                clean_title = _album_title_key(title)
+                if clean_title and clean_title not in seen_titles:
                     seen_titles.add(clean_title)
                     valid_albums.append(a)
 
@@ -153,46 +168,61 @@ def get_artist_albums(artist_id):
 
 def find_existing_album_folder(artist_dir, album_title):
     """
-    Checks if an album folder already exists for this artist, matching base titles
-    even if the year in [YYYY] differs between vinyl and digital re-release.
+    Busca la carpeta local del álbum ignorando únicamente el prefijo [YYYY],
+    para no confundir reediciones ni secuelas "Part 1"/"Part 2".
     """
     if not os.path.exists(artist_dir):
         return None
-    clean_target = re.sub(r'[\(\[].*?[\)\]]', '', album_title)
-    clean_target = re.sub(r'[^a-zA-Z0-9]', '', clean_target).lower()
-    if not clean_target:
+    target_key = _album_title_key(album_title)
+    if not target_key:
         return None
 
-    for item in os.listdir(artist_dir):
+    for item in sorted(os.listdir(artist_dir)):
         folder_path = os.path.join(artist_dir, item)
         if os.path.isdir(folder_path):
-            folder_base = re.sub(r'^\[\d+\]\s*', '', item)
-            folder_clean = re.sub(r'[\(\[].*?[\)\]]', '', folder_base)
-            folder_clean = re.sub(r'[^a-zA-Z0-9]', '', folder_clean).lower()
-            if clean_target == folder_clean or clean_target in folder_clean or folder_clean in clean_target:
+            folder_base = re.sub(r'^\[\d{4}\]\s*', '', item)
+            if _album_title_key(folder_base) == target_key:
                 return folder_path
     return None
 
 
 def is_album_complete(album_dir, expected_tracks_count=None):
     """
-    Checks if local album folder exists, has cover.jpg, and audio files pass ffmpeg decode audit.
+    Comprueba carpeta local, carátula, secuencia sin huecos, tamaños y
+    decodificación ffmpeg de una pista de muestra.
     """
     if not os.path.exists(album_dir):
         return False, 0
 
-    flacs = [f for f in os.listdir(album_dir) if f.lower().endswith(".flac")]
+    try:
+        entries = os.listdir(album_dir)
+    except OSError:
+        return False, 0
+    flacs = sorted(f for f in entries if f.lower().endswith(".flac"))
     if not flacs:
         return False, 0
 
     if expected_tracks_count and len(flacs) < expected_tracks_count:
         return False, len(flacs)
 
-    # Check cover.jpg
-    if not os.path.exists(os.path.join(album_dir, "cover.jpg")):
+    if not any(f.lower() in COVER_NAMES for f in entries):
         return False, len(flacs)
 
-    # Audit sample track
+    track_nums = []
+    for f in flacs:
+        m = re.match(r"^(\d+)", f)
+        if m:
+            track_nums.append(int(m.group(1)))
+        try:
+            if os.path.getsize(os.path.join(album_dir, f)) < 100000:
+                return False, len(flacs)
+        except OSError:
+            return False, len(flacs)
+    if track_nums and len(track_nums) == len(flacs):
+        full = set(range(1, max(track_nums) + 1))
+        if full - set(track_nums):
+            return False, len(flacs)
+
     valid, _, _, _ = inspect_audio(os.path.join(album_dir, flacs[0]))
     return valid, len(flacs)
 

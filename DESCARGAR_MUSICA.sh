@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# SpotiFLAC Hi-Res Engine - Descargador interactivo de un álbum (Linux)
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+exec python3 descargar_musica.py "$@"

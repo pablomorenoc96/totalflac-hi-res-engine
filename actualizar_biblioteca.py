@@ -36,18 +36,20 @@ if sys.platform == "win32":
 try:
     from mutagen.flac import FLAC, Picture
 except ImportError:
-    print("[ERROR] Falta mutagen. Instalando...")
-    subprocess.run([sys.executable, "-m", "pip", "install", "mutagen"], check=True)
-    from mutagen.flac import FLAC, Picture
+    print("[ERROR] Falta la librería mutagen. Instálala con tu gestor de paquetes")
+    print("        (en CachyOS: sudo pacman -S python-mutagen; en Windows: pip install mutagen).")
+    sys.exit(1)
 
-ROOT_DIR = r"D:\MUSICA"
-CACHE_FILE = os.path.join(ROOT_DIR, "_MONITOR_LANZAMIENTOS.json")
-STAGING_DIR = os.path.join(ROOT_DIR, "_ENTRADA_DESCARGAS")
+from core import config
+
+ROOT_DIR = str(config.get_library_root())
+CACHE_FILE = str(config.get_cache_file())
+STAGING_DIR = str(config.get_entrada_dir())
 INBOX_DIRS = [
     os.path.join(ROOT_DIR, "Album"),
     STAGING_DIR
 ]
-LOG_FILE = os.path.join(ROOT_DIR, "HISTORIAL_ACTUALIZACIONES.txt")
+LOG_FILE = str(config.get_log_file())
 
 def safe_move(src, dst, max_retries=5, delay=0.3):
     r"""
@@ -199,6 +201,10 @@ def inspect_and_verify_audio(filepath, is_native_lossless=None, stream_codec=Non
                 is_native_lossless = True
             elif codec_low in ("opus", "aac", "mp4a", "vorbis", "mp3"):
                 is_native_lossless = False
+            elif saved_fidelity and any(k in str(saved_fidelity).lower() for k in ("opus", "aac", "streaming", "hq")):
+                is_native_lossless = False
+            else:
+                is_native_lossless = True
 
         if is_native_lossless:
             if bits > 16 or sr > 48000:
@@ -325,7 +331,7 @@ def scan_local_library():
     Escanea exhaustivamente D:\MUSICA detectando todos los géneros, artistas,
     álbumes conocidos completos y detecta carpetas incompletas (solo portada o 0 pistas).
     """
-    print("[*] Escaneando catálogo de artistas en D:\\MUSICA...")
+    print("[*] Escaneando catálogo de artistas en " + ROOT_DIR + "...")
     artists = {}
     total_incomplete = []
     current_year = datetime.now().year
@@ -397,6 +403,12 @@ def scan_local_library():
                     }
                     incomplete_albums.append(inc_info)
                     total_incomplete.append(inc_info)
+                    # Registrar el álbum como conocido para que el monitor no lo
+                    # confunda con un lanzamiento nuevo en cada escaneo.
+                    known_albums.add(alb_title.lower())
+                    known_clean_albums.add(clean_album_base(alb_title))
+                    if 1950 <= year_found <= current_year + 1 and year_found > max_year:
+                        max_year = year_found
                     continue
 
                 # Si tiene archivos de audio, verificar si tiene huecos en la secuencia de pistas
@@ -413,12 +425,15 @@ def scan_local_library():
                     if gaps:
                         missing_tracks.extend(gaps)
 
-                if missing_tracks or truncated_files:
-                    reasons = []
-                    if missing_tracks:
-                        reasons.append(f"FALTAN_PISTAS_{missing_tracks}")
-                    if truncated_files:
-                        reasons.append(f"PISTAS_TRUNCADAS_{truncated_files}")
+                has_cover = any('cover' in f.lower() or 'folder' in f.lower() for f in files)
+                reasons = []
+                if missing_tracks:
+                    reasons.append(f"FALTAN_PISTAS_{missing_tracks}")
+                if truncated_files:
+                    reasons.append(f"PISTAS_TRUNCADAS_{truncated_files}")
+                if not has_cover:
+                    reasons.append("SIN_PORTADA")
+                if reasons:
                     inc_info = {
                         "folder_name": folder_name,
                         "path": root,
@@ -1074,7 +1089,7 @@ def main():
                 "incomplete_albums": incomplete_albums,
                 "partial_albums": []
             }
-            report_file = os.path.join(ROOT_DIR, "_ALBUMES_INCOMPLETOS_DETECTADOS.txt")
+            report_file = str(config.get_report_file())
             save_audit_report(audit_summary, report_path=report_file)
         except Exception as e:
             print(f"[!] Aviso al generar reporte de incompletos: {e}")

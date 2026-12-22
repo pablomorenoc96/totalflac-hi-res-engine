@@ -6,6 +6,20 @@
 let currentAlbumData = null;
 let currentDiscographyData = null;
 let isDownloading = false;
+let runtimeInfo = null;
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getApi() {
+  return (window.pywebview && window.pywebview.api) ? window.pywebview.api : null;
+}
 
 // 1. Tab Navigation
 function switchTab(tabId) {
@@ -52,12 +66,13 @@ async function searchDiscography() {
   btnDisco.disabled = true;
 
   try {
-    if (!window.pywebview || !window.pywebview.api) {
+    const api = getApi();
+    if (!api) {
       alert("La API de SpotiFLAC Hi-Res Engine no está conectada.");
       return;
     }
 
-    const data = await window.pywebview.api.get_artist_discography(query);
+    const data = await api.get_artist_discography(query);
     if (!data || !data.success) {
       alert(data && data.error ? data.error : "No se encontró discografía para este artista.");
       return;
@@ -89,38 +104,52 @@ function renderDiscographyView(data) {
 
   data.albums.forEach(alb => {
     const card = document.createElement('div');
-    const isComp = alb.already_downloaded;
+    const isComp = !!alb.already_downloaded;
     const isChecked = !isComp;
     card.id = `disco-card-${alb.id}`;
     card.className = `disco-album-card ${isChecked ? 'selected' : ''}`;
-    
+
+    const badgeStatus = isComp
+      ? `<span class="badge" style="background: rgba(16,185,129,0.2); color: #34d399; font-size: 11px;">✅ En Biblioteca (${escapeHtml(alb.local_tracks)} pistas)</span>`
+      : `<span class="badge" style="background: rgba(59,130,246,0.2); color: #60a5fa; font-size: 11px;">⏳ Pendiente</span>`;
+
+    const coverUrl = /^https?:\/\//i.test(String(alb.cover || '')) ? alb.cover : '';
+    card.innerHTML = `
+      <div class="disco-card-top-row">
+        <input type="checkbox" id="disco-chk-${escapeHtml(alb.id)}" class="disco-checkbox" ${isChecked ? 'checked' : ''} />
+      </div>
+      <img class="disco-album-cover" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(alb.title)}" />
+      <div class="disco-album-title" title="${escapeHtml(alb.title)}">${escapeHtml(alb.title)}</div>
+      <div class="disco-album-year">[${escapeHtml(alb.year)}] • ${escapeHtml(alb.type)}</div>
+      <div style="margin-bottom: 10px;">${badgeStatus}</div>
+    `;
+
+    const chk = card.querySelector('.disco-checkbox');
+    if (chk) chk.addEventListener('change', () => onAlbumCheckboxChange(chk.checked, alb.id));
+
+    // Botón creado con listener real: los títulos con apóstrofos o comillas
+    // ya no rompen ningún atributo onclick.
+    const actionBtn = document.createElement('button');
+    actionBtn.type = 'button';
+    actionBtn.className = isComp ? 'btn-foobar' : 'btn-primary-download';
+    actionBtn.style.cssText = isComp
+      ? 'padding: 6px; font-size: 11px; margin-top: auto;'
+      : 'padding: 8px 12px; font-size: 11px; justify-content: center; margin-top: auto;';
+    actionBtn.textContent = isComp ? 'Ver Pistas' : 'Descargar Solo Este';
+    actionBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('searchInput').value = `${data.artist} - ${alb.title}`;
+      searchAlbum();
+    });
+    card.appendChild(actionBtn);
+
     card.onclick = (e) => {
       if (e.target.tagName.toLowerCase() === 'button' || e.target.classList.contains('disco-checkbox')) return;
-      const chk = document.getElementById(`disco-chk-${alb.id}`);
       if (chk) {
         chk.checked = !chk.checked;
         onAlbumCheckboxChange(chk.checked, alb.id);
       }
     };
-
-    const badgeStatus = isComp 
-      ? `<span class="badge" style="background: rgba(16,185,129,0.2); color: #34d399; font-size: 11px;">✅ En Biblioteca (${alb.local_tracks} pistas)</span>`
-      : `<span class="badge" style="background: rgba(59,130,246,0.2); color: #60a5fa; font-size: 11px;">⏳ Pendiente</span>`;
-
-    const actionBtn = isComp
-      ? `<button class="btn-foobar" style="padding: 6px; font-size: 11px; margin-top: auto;" onclick="document.getElementById('searchInput').value='${data.artist} - ${alb.title}'; searchAlbum();">Ver Pistas</button>`
-      : `<button class="btn-primary-download" style="padding: 8px 12px; font-size: 11px; justify-content: center; margin-top: auto;" onclick="document.getElementById('searchInput').value='${data.artist} - ${alb.title}'; searchAlbum();">Descargar Solo Este</button>`;
-
-    card.innerHTML = `
-      <div class="disco-card-top-row">
-        <input type="checkbox" id="disco-chk-${alb.id}" class="disco-checkbox" ${isChecked ? 'checked' : ''} onchange="onAlbumCheckboxChange(this.checked, '${alb.id}')" />
-      </div>
-      <img class="disco-album-cover" src="${alb.cover || ''}" alt="${alb.title}" />
-      <div class="disco-album-title" title="${alb.title}">${alb.title}</div>
-      <div class="disco-album-year">[${alb.year}] • ${alb.type}</div>
-      <div style="margin-bottom: 10px;">${badgeStatus}</div>
-      ${actionBtn}
-    `;
     grid.appendChild(card);
   });
 
@@ -180,6 +209,7 @@ async function downloadSelectedDiscography() {
 
   const btnSelected = document.getElementById('btnDownloadSelectedDisco');
   btnSelected.disabled = true;
+  let successCount = 0;
 
   for (let i = 0; i < selectedAlbums.length; i++) {
     const alb = selectedAlbums[i];
@@ -198,21 +228,26 @@ async function downloadSelectedDiscography() {
 
     document.getElementById('searchInput').value = `${currentDiscographyData.artist} - ${alb.title}`;
     await searchAlbum();
-    await startDownload();
+    const downloadResult = await startDownload();
 
-    if (card) {
-      const badge = card.querySelector('.badge');
-      if (badge) {
-        badge.style.background = 'rgba(16,185,129,0.2)';
-        badge.style.color = '#34d399';
-        badge.innerText = '✅ En Biblioteca';
+    const cardBadge = card ? card.querySelector('.badge') : null;
+    if (downloadResult && downloadResult.success) {
+      successCount++;
+      if (cardBadge) {
+        cardBadge.style.background = 'rgba(16,185,129,0.2)';
+        cardBadge.style.color = '#34d399';
+        cardBadge.innerText = '✅ En Biblioteca';
       }
+    } else if (cardBadge) {
+      cardBadge.style.background = 'rgba(239,68,68,0.2)';
+      cardBadge.style.color = '#f87171';
+      cardBadge.innerText = '❌ Error';
     }
   }
 
   btnSelected.disabled = false;
   btnSelected.innerText = "⚡ Descargar Seleccionados en Hi-Res";
-  alert(`¡Descarga completada! Se integraron ${selectedAlbums.length} álbumes en tu biblioteca.`);
+  alert(`¡Descarga completada! Se integraron ${successCount} de ${selectedAlbums.length} álbumes en tu biblioteca.`);
   searchDiscography();
 }
 
@@ -227,12 +262,13 @@ async function searchAlbum() {
   btnSearch.disabled = true;
 
   try {
-    if (!window.pywebview || !window.pywebview.api) {
+    const api = getApi();
+    if (!api) {
       alert("La API de SpotiFLAC Hi-Res Engine no está conectada.");
       return;
     }
 
-    const data = await window.pywebview.api.search(query);
+    const data = await api.search(query);
 
     if (!data || !data.success) {
       alert(data && data.error ? data.error : "No se encontró el álbum o metadata en Deezer/Spotify.");
@@ -289,8 +325,8 @@ function renderTracklist(tracks) {
     const row = document.createElement('tr');
     row.id = `track-row-${idx}`;
     row.innerHTML = `
-      <td class="track-pos">${t.track_position || (idx + 1)}</td>
-      <td class="track-title-col">${t.title}</td>
+      <td class="track-pos">${escapeHtml(t.track_position || (idx + 1))}</td>
+      <td class="track-title-col">${escapeHtml(t.title)}</td>
       <td>${formatDuration(t.duration)}</td>
       <td><span id="track-status-${idx}" class="track-status-badge status-waiting">⏳ Pendiente</span></td>
     `;
@@ -299,11 +335,52 @@ function renderTracklist(tracks) {
 }
 
 // 6. Start Download Process
+let downloadCompletionResolver = null;
+
+function finishDownloadUI(res) {
+  isDownloading = false;
+  const btnDownload = document.getElementById('btnStartDownload');
+  const count = res && res.completed != null ? res.completed : 0;
+  const total = res && res.total != null ? res.total : count;
+  document.getElementById('progressText').innerText = `✅ Completado con éxito: ${count}/${total} pistas verificadas.`;
+  document.getElementById('progressBarFill').style.width = '100%';
+  document.getElementById('progressPercent').innerText = '100%';
+  if (btnDownload) {
+    btnDownload.disabled = false;
+    btnDownload.innerHTML = '<span>✅</span> Álbum Descargado';
+  }
+  if (downloadCompletionResolver) {
+    const resolve = downloadCompletionResolver;
+    downloadCompletionResolver = null;
+    resolve(res);
+  }
+}
+
+function failDownloadUI(message) {
+  isDownloading = false;
+  const btnDownload = document.getElementById('btnStartDownload');
+  document.getElementById('progressText').innerText = `⚠️ Proceso finalizado con advertencias: ${message || ''}`;
+  if (btnDownload) {
+    btnDownload.disabled = false;
+    btnDownload.innerHTML = '<span>🔄</span> Reintentar Descarga';
+  }
+  if (downloadCompletionResolver) {
+    const resolve = downloadCompletionResolver;
+    downloadCompletionResolver = null;
+    resolve({ success: false, error: message || 'Error en la descarga' });
+  }
+}
+
 async function startDownload() {
-  if (isDownloading) return;
+  if (isDownloading) return { success: false, error: 'Ya hay una descarga en curso.' };
   if (!currentAlbumData || !currentAlbumData.tracks || currentAlbumData.tracks.length === 0) {
     alert("No hay álbum seleccionado para descargar.");
-    return;
+    return { success: false, error: 'No hay álbum seleccionado.' };
+  }
+  const api = getApi();
+  if (!api) {
+    alert("La API de SpotiFLAC Hi-Res Engine no está conectada.");
+    return { success: false, error: 'API no conectada.' };
   }
 
   isDownloading = true;
@@ -318,27 +395,39 @@ async function startDownload() {
   document.getElementById('progressPercent').innerText = '0%';
   document.getElementById('progressText').innerText = 'Iniciando descarga y auditoría Hi-Res...';
 
+  let resolveCompletion;
+  const completion = new Promise(resolve => { resolveCompletion = resolve; });
+  downloadCompletionResolver = resolveCompletion;
+
   try {
-    const res = await window.pywebview.api.download_current_album();
-    if (res && res.success) {
-      document.getElementById('progressText').innerText = `✅ Completado con éxito: ${res.completed} pistas verificadas (0 errores).`;
-      document.getElementById('progressBarFill').style.width = '100%';
-      document.getElementById('progressPercent').innerText = '100%';
-      btnDownload.innerHTML = '<span>✅</span> Álbum Descargado';
-    } else {
-      document.getElementById('progressText').innerText = `⚠️ Proceso finalizado con advertencias: ${res ? res.error : ''}`;
-      btnDownload.disabled = false;
-      btnDownload.innerHTML = '<span>🔄</span> Reintentar Descarga';
+    const res = await api.download_current_album();
+    if (res && res.started) {
+      // La descarga corre en un hilo de Python; el resultado llega por
+      // window.onDownloadComplete sin congelar la ventana.
+      return await completion;
     }
+    if (res && res.success) {
+      finishDownloadUI(res);
+      return res;
+    }
+    const message = res && res.error ? res.error : 'Error desconocido';
+    failDownloadUI(message);
+    return { success: false, error: message };
   } catch (err) {
     console.error("Error al descargar:", err);
-    alert("Error en la descarga: " + err);
-    btnDownload.disabled = false;
-    btnDownload.innerHTML = '<span>⬇️</span> Descargar Álbum Completo';
+    failDownloadUI(String(err));
+    return { success: false, error: String(err) };
   } finally {
-    isDownloading = false;
+    if (downloadCompletionResolver === resolveCompletion) {
+      downloadCompletionResolver = null;
+    }
   }
 }
+
+window.onDownloadComplete = function(res) {
+  if (res && res.success) finishDownloadUI(res);
+  else failDownloadUI(res && res.error ? res.error : 'Error en la descarga');
+};
 
 // 7. Realtime Callback from Python Bridge
 window.onTrackProgress = function(idx, total, status, label, percent) {
@@ -373,8 +462,9 @@ window.onTrackProgress = function(idx, total, status, label, percent) {
 // 8. Open foobar2000
 async function openFoobar() {
   try {
-    if (window.pywebview && window.pywebview.api) {
-      const res = await window.pywebview.api.open_foobar();
+    const api = getApi();
+    if (api) {
+      const res = await api.open_foobar();
       if (!res.success) {
         alert("No se pudo iniciar foobar2000: " + res.error);
       }
@@ -384,14 +474,28 @@ async function openFoobar() {
   }
 }
 
+async function closeApp() {
+  const api = getApi();
+  if (api && api.close_app) {
+    try {
+      await api.close_app();
+      return;
+    } catch (e) {
+      console.error("Error cerrando la aplicación:", e);
+    }
+  }
+  window.close();
+}
+
 // 9. Scan Library / Monitor
 async function scanLibrary() {
   switchTab('audit');
-  appendAuditLog('[INFO] Iniciando escaneo del monitor de biblioteca (630+ artistas)...', 'info');
+  appendAuditLog('[INFO] Iniciando escaneo del monitor de biblioteca...', 'info');
 
   try {
-    if (window.pywebview && window.pywebview.api) {
-      const res = await window.pywebview.api.scan_library();
+    const api = getApi();
+    if (api) {
+      const res = await api.scan_library();
       if (res && res.success) {
         appendAuditLog(`[SUCCESS] Escaneo completado. ${res.message || 'Biblioteca al día.'}`, 'success');
       } else {
@@ -406,11 +510,13 @@ async function scanLibrary() {
 // 10. Run Full Integrity Audit
 async function runIntegrityAudit() {
   switchTab('audit');
-  appendAuditLog('[INFO] Iniciando auditoría exhaustiva en D:\\MUSICA...', 'info');
+  const rootLabel = runtimeInfo && runtimeInfo.library_root ? runtimeInfo.library_root : 'la biblioteca';
+  appendAuditLog(`[INFO] Iniciando auditoría exhaustiva en ${rootLabel}...`, 'info');
 
   try {
-    if (window.pywebview && window.pywebview.api) {
-      const res = await window.pywebview.api.run_audit();
+    const api = getApi();
+    if (api) {
+      const res = await api.run_audit();
       if (res && res.success) {
         appendAuditLog(`[SUCCESS] Auditoría completada: ${res.total_artists} artistas, ${res.total_albums} álbumes indexados.`, 'success');
         appendAuditLog(`[OK] Álbumes con audio verificado: ${res.complete_albums}.`, 'success');
@@ -444,8 +550,9 @@ async function repairIncomplete(limit = 10) {
   appendAuditLog(`[INFO] Solicitando reparación de ${limText}...`, 'info');
 
   try {
-    if (window.pywebview && window.pywebview.api) {
-      const res = await window.pywebview.api.repair_incomplete_albums(limit);
+    const api = getApi();
+    if (api) {
+      const res = await api.repair_incomplete_albums(limit);
       if (res && res.success) {
         appendAuditLog(`[SUCCESS] ${res.message}`, 'success');
         appendAuditLog(`[INFO] Las canciones faltantes se descargarán directamente en sus carpetas oficiales.`, 'info');
@@ -470,15 +577,32 @@ function appendAuditLog(text, level = 'info') {
 }
 
 // 12. Load Known Artists & Live Stats on Startup
+function updateRuntimeInfoUI(info) {
+  runtimeInfo = info || {};
+  const rootInput = document.getElementById('settingsLibraryPath');
+  if (rootInput && info && info.library_root) rootInput.value = info.library_root;
+  const playerInput = document.getElementById('settingsPlayerPath');
+  if (playerInput && info && info.player) playerInput.value = info.player;
+  const versionLabel = document.getElementById('appVersionLabel');
+  if (versionLabel && info && info.version) {
+    versionLabel.innerText = `v${info.version} • Zero Daemons`;
+  }
+}
+
 window.addEventListener('pywebviewready', async () => {
-  appendAuditLog('[INFO] PyWebView inicializado. Motor SpotiFLAC Hi-Res listo.', 'info');
+  appendAuditLog('[INFO] Interfaz inicializada. Motor SpotiFLAC Hi-Res listo.', 'info');
 
   try {
-    if (window.pywebview && window.pywebview.api) {
-      const artists = await window.pywebview.api.get_known_artists();
+    const api = getApi();
+    if (api) {
+      if (api.get_runtime_info) {
+        const info = await api.get_runtime_info();
+        updateRuntimeInfoUI(info);
+      }
+      const artists = await api.get_known_artists();
       renderKnownArtists(artists);
 
-      const stats = await window.pywebview.api.get_library_stats();
+      const stats = await api.get_library_stats();
       if (stats) {
         updateStatsUI(stats);
       }
@@ -488,12 +612,17 @@ window.addEventListener('pywebviewready', async () => {
   }
 });
 
+window.onLibraryStats = function(stats) {
+  if (stats) updateStatsUI(stats);
+};
+
 function renderKnownArtists(artistsMap) {
   const container = document.getElementById('knownArtistsGrid');
   if (!container || !artistsMap) return;
   container.innerHTML = '';
 
   Object.entries(artistsMap).forEach(([name, data]) => {
+    const info = (data && typeof data === 'object') ? data : {};
     const card = document.createElement('div');
     card.className = 'stat-card';
     card.style.cursor = 'pointer';
@@ -506,10 +635,10 @@ function renderKnownArtists(artistsMap) {
     };
 
     card.innerHTML = `
-      <span class="stat-title">${data.genre || 'Metal'}</span>
-      <span class="stat-number" style="font-size: 17px; margin-bottom: 4px;">${name}</span>
+      <span class="stat-title">${escapeHtml(info.genre || 'Metal')}</span>
+      <span class="stat-number" style="font-size: 17px; margin-bottom: 4px;">${escapeHtml(name)}</span>
       <span class="stat-sub" style="color: var(--text-muted); font-size: 11px; line-height: 1.3;">
-        ${data.disambiguation || 'Artista verificado'}
+        ${escapeHtml(info.disambiguation || 'Artista verificado')}
       </span>
     `;
     container.appendChild(card);
@@ -517,12 +646,27 @@ function renderKnownArtists(artistsMap) {
 }
 
 function updateStatsUI(stats) {
-  // Update stat cards if provided
   const statNumbers = document.querySelectorAll('.stat-cards-grid .stat-number');
   if (statNumbers.length >= 4) {
-    if (stats.artists) statNumbers[0].innerText = stats.artists;
-    if (stats.albums) statNumbers[1].innerText = stats.albums;
-    if (stats.tracks) statNumbers[2].innerText = stats.tracks;
-    if (stats.hires_pct) statNumbers[3].innerText = `${stats.hires_pct}%`;
+    if (stats.artists != null) statNumbers[0].innerText = stats.artists;
+    if (stats.albums != null) statNumbers[1].innerText = stats.albums;
+    if (stats.tracks != null) statNumbers[2].innerText = stats.tracks;
+    if (stats.hires_pct != null) statNumbers[3].innerText = `${stats.hires_pct}%`;
+  }
+
+  const genresSub = document.getElementById('statGenresSub');
+  if (genresSub && stats.genres != null) genresSub.innerText = `${stats.genres} géneros ordenados`;
+
+  const coversSub = document.getElementById('statCoversSub');
+  if (coversSub && stats.covers_pct != null) coversSub.innerText = `${stats.covers_pct}% con carátula`;
+
+  const tracksSub = document.getElementById('statTracksSub');
+  if (tracksSub && stats.flac_tracks != null) tracksSub.innerText = `${stats.flac_tracks} FLAC • ${stats.hires_tracks || 0} Hi-Res`;
+
+  const hiresSub = document.getElementById('statHiresSub');
+  if (hiresSub && stats.hires_pct != null) {
+    const pct = parseFloat(stats.hires_pct);
+    const rest = Number.isFinite(pct) ? (100 - pct).toFixed(1) : '0.0';
+    hiresSub.innerText = `${rest}% Lossless 16-bit`;
   }
 }

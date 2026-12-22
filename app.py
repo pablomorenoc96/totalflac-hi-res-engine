@@ -1,23 +1,23 @@
 r"""
 SpotiFLAC Hi-Res Engine - Audiophile Desktop GUI
 ================================================
-High-Performance Modern Interface powered by pywebview (Edge WebView2 / Chromium).
-Strict zero background daemons constraint: exits completely on close.
-Prioritizes ⭐ Hi-Res 24-bit audio with guaranteed fallback to 💿 FLAC 16-bit Lossless.
+Interfaz de escritorio multiplataforma:
+* Linux (CachyOS/KDE y otras): PyQt6 + Qt WebEngine (QtWebChannel).
+* Windows: pywebview (Edge WebView2) si está disponible.
+* Restricción estricta: cero demonios; al cerrar la ventana termina todo.
 """
 
-import os
-import sys
-import re
 import json
-import time
-import shutil
+import os
+import re
+import sys
 import threading
 import subprocess
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
-# Ensure UTF-8 output
+# Salida UTF-8 en consola Windows
 if sys.platform == "win32":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -25,81 +25,154 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-import webview
+from core import __version__, config
 from core.engine import (
     fetch_deezer_metadata,
     download_cover,
     download_single_track,
-    sanitize_filename
+    sanitize_filename,
 )
-from core.auditor import inspect_audio
+from core.auditor import compute_library_stats
 
-ROOT_DIR = r"D:\MUSICA"
-FOOBAR_PATH = r"C:\Users\pablo\AppData\Roaming\foobar2000\foobar2000.exe"
+try:
+    import webview  # pywebview (Windows / opcional)
+except ImportError:
+    webview = None
 
-# Artist database lookup (public data directory with fallback)
-KNOWN_ARTISTS_FILE = os.path.join(ROOT_DIR, "data", "known_artists.json")
-if not os.path.exists(KNOWN_ARTISTS_FILE):
-    KNOWN_ARTISTS_FILE = os.path.join(ROOT_DIR, ".memory", "known_artists.json")
+try:
+    from PyQt6.QtCore import QObject, QTimer, QUrl, pyqtSignal, pyqtSlot
+    from PyQt6.QtGui import QIcon
+    from PyQt6.QtWebChannel import QWebChannel
+    from PyQt6.QtWebEngineCore import QWebEnginePage, QWebEngineScript, QWebEngineSettings
+    from PyQt6.QtWebEngineWidgets import QWebEngineView
+    from PyQt6.QtWidgets import QApplication
+    HAS_QT = True
+except ImportError:
+    HAS_QT = False
+
+    class QObject:  # type: ignore
+        def __init__(self, *args, **kwargs):
+            pass
+
+    def pyqtSlot(*args, **kwargs):  # type: ignore
+        def decorator(fn):
+            return fn
+        return decorator
+
+    class _FallbackSignal:
+        def __init__(self):
+            self._callbacks = []
+
+        def connect(self, callback):
+            self._callbacks.append(callback)
+
+        def emit(self, *args):
+            for callback in list(self._callbacks):
+                callback(*args)
+
+    def pyqtSignal(*args, **kwargs):  # type: ignore
+        return _FallbackSignal()
+
 
 def detect_genre_for_artist(artist_name):
     r"""
-    Resolves official genre folder in D:\MUSICA using:
-    1. Known anchors in data/known_artists.json
-    2. Existing artist folders in D:\MUSICA
-    3. Default fallback: Doom & Stoner Metal or Rock & Classic Rock
+    Resuelve la carpeta de género para un artista usando:
+    1. data/known_artists.json (o .memory/known_artists.json).
+    2. Carpetas existentes de la biblioteca.
+    3. Respaldo: Doom & Stoner Metal.
     """
-    if os.path.exists(KNOWN_ARTISTS_FILE):
+    known_file = Path(config.get_known_artists_file())
+    if known_file.exists():
         try:
-            with open(KNOWN_ARTISTS_FILE, "r", encoding="utf-8") as f:
+            with open(known_file, "r", encoding="utf-8") as f:
                 known = json.load(f)
                 for k, v in known.items():
                     if k.lower() == artist_name.lower():
-                        return v.get("genre", "Rock & Classic Rock")
+                        genre = v.get("genre") if isinstance(v, dict) else None
+                        if genre:
+                            return genre
         except Exception:
             pass
 
-    for item in os.listdir(ROOT_DIR):
-        genre_path = os.path.join(ROOT_DIR, item)
-        if os.path.isdir(genre_path) and not item.startswith("_") and not item.startswith("."):
+    root = str(config.get_library_root())
+    try:
+        entries = sorted(os.listdir(root))
+    except OSError:
+        entries = []
+    for item in entries:
+        genre_path = os.path.join(root, item)
+        if os.path.isdir(genre_path) and not item.startswith(("_", ".")):
             if os.path.exists(os.path.join(genre_path, artist_name)):
                 return item
 
     return "Doom & Stoner Metal"
 
 
-class SpotiFLACBridge:
+class SpotiFLACBridge(QObject):
+    js_message = pyqtSignal(str)
+
     def __init__(self):
+        super().__init__()
         self._window = None
+        self._qt_backend = False
         self._current_album = None
         self._is_downloading = False
+        if HAS_QT:
+            self.js_message.connect(self._eval_js)
 
     def set_window(self, window):
         self._window = window
 
+    # ------------------------------------------------------------------
+    # Comunicación con JavaScript
+    # ------------------------------------------------------------------
+    @pyqtSlot(str)
+    def _eval_js(self, script):
+        if self._window is None:
+            return
+        try:
+            self._window.evaluate_js(script)
+        except Exception as exc:
+            print(f"[!] No se pudo ejecutar JS en la ventana: {exc}", file=sys.stderr)
+
+    def _emit_js(self, script):
+        """Emite JS de forma segura desde cualquier hilo."""
+        if self._qt_backend and HAS_QT:
+            self.js_message.emit(script)
+        elif self._window is not None:
+            try:
+                self._window.evaluate_js(script)
+            except Exception as exc:
+                print(f"[!] No se pudo emitir JS: {exc}", file=sys.stderr)
+
+    # ------------------------------------------------------------------
+    # Búsqueda y descarga
+    # ------------------------------------------------------------------
+    @pyqtSlot(str, result="QVariant")
     def search(self, query):
-        """
-        Resolves metadata from Deezer API or Spotify URL.
-        """
-        query = query.strip()
+        """Resuelve metadatos desde Deezer API o URL de Spotify."""
+        query = str(query).strip()
         if not query:
             return {"success": False, "error": "Búsqueda vacía."}
 
-        # Check Deezer URL or numeric ID
         deezer_id_match = re.search(r'deezer\.com/(?:[a-zA-Z-]+/)?album/(\d+)', query)
         if deezer_id_match:
-            alb_id = deezer_id_match.group(1)
-            raw = fetch_deezer_metadata(alb_id, is_album_id=True)
+            raw = fetch_deezer_metadata(deezer_id_match.group(1), is_album_id=True)
         elif query.isdigit():
             raw = fetch_deezer_metadata(query, is_album_id=True)
         elif "spotify.com" in query:
-            # Resolve Spotify URL to title/artist via web scraping
             try:
-                req = urllib.request.Request(query, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+                req = urllib.request.Request(
+                    query,
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
+                )
                 with urllib.request.urlopen(req, timeout=8) as resp:
                     html = resp.read().decode("utf-8", errors="ignore")
                     m = re.search(r'<meta property="og:title" content="([^"]+)"', html)
-                    artist_m = re.search(r'<meta property="music:musician_description" content="([^"]+)"', html)
+                    artist_m = re.search(
+                        r'<meta property="music:musician_description" content="([^"]+)"',
+                        html,
+                    )
                     if m:
                         title_clean = m.group(1).replace("&amp;", "&")
                         artist_clean = artist_m.group(1) if artist_m else ""
@@ -125,10 +198,12 @@ class SpotiFLACBridge:
         raw_tracks = raw.get("tracks", {}).get("data", [])
         tracks = []
         for i, t in enumerate(raw_tracks):
+            t_artist = t.get("artist", {})
             tracks.append({
                 "track_position": t.get("track_position", i + 1),
-                "title": t.get("title", f"Pista {i+1}"),
+                "title": t.get("title", f"Pista {i + 1}"),
                 "duration": t.get("duration", 0),
+                "artist": t_artist if isinstance(t_artist, dict) else {},
             })
 
         self._current_album = {
@@ -137,105 +212,141 @@ class SpotiFLACBridge:
             "year": year,
             "genre": genre,
             "cover_xl": cover_xl,
-            "tracks": tracks
+            "tracks": tracks,
         }
-
         return {"success": True, "album": self._current_album}
 
+    @pyqtSlot(result="QVariant")
     def download_current_album(self):
         """
-        Executes atomic download of current album tracks with Hi-Res priority.
-        Updates JS progress in real time.
+        Inicia la descarga del álbum actual en un hilo aparte para no congelar
+        la interfaz. El resultado final se notifica con window.onDownloadComplete.
         """
+        if self._is_downloading:
+            return {"success": False, "error": "Ya hay una descarga en curso."}
         if not self._current_album or not self._current_album.get("tracks"):
             return {"success": False, "error": "No hay álbum seleccionado."}
 
+        album_snapshot = dict(self._current_album)
         self._is_downloading = True
-        alb = self._current_album
-        artist = alb["artist"]
-        album_title = alb["title"]
-        year = alb["year"]
-        genre = alb["genre"]
-        tracks = alb["tracks"]
-        total = len(tracks)
+        threading.Thread(
+            target=self._download_album_worker,
+            args=(album_snapshot,),
+            daemon=True,
+        ).start()
+        return {"success": True, "started": True}
 
-        clean_alb = sanitize_filename(album_title)
-        clean_art = sanitize_filename(artist)
-        target_dir = os.path.join(ROOT_DIR, genre, clean_art, f"[{year}] {clean_alb}")
-        os.makedirs(target_dir, exist_ok=True)
+    def _download_album_worker(self, alb):
+        result = {"success": False, "error": "Descarga sin finalizar."}
+        try:
+            artist = alb["artist"]
+            album_title = alb["title"]
+            year = alb["year"]
+            genre = alb["genre"]
+            tracks = alb["tracks"]
+            total = len(tracks)
 
-        # Download HD cover
-        cover_url = alb.get("cover_xl")
-        if cover_url:
-            cover_path = os.path.join(target_dir, "cover.jpg")
-            if not os.path.exists(cover_path):
-                download_cover(cover_url, cover_path)
-
-        completed = 0
-        for idx, t in enumerate(tracks):
-            pos = t.get("track_position", idx + 1)
-            t_title = t.get("title", "")
-            t_artist = t.get("artist", {}).get("name")
-            pct = int((idx / total) * 100)
-
-            # Signal downloading
-            if self._window:
-                self._window.evaluate_js(f"window.onTrackProgress({idx}, {total}, 'downloading', '', {pct});")
-
-            success, label = download_single_track(
-                artist, album_title, t_title, pos, total, year, genre, target_dir, track_artist=t_artist
+            clean_alb = sanitize_filename(album_title)
+            clean_art = sanitize_filename(artist)
+            target_dir = os.path.join(
+                str(config.get_library_root()), genre, clean_art,
+                f"[{year}] {clean_alb}"
             )
+            os.makedirs(target_dir, exist_ok=True)
 
-            end_pct = int(((idx + 1) / total) * 100)
-            if success:
-                completed += 1
-                if self._window:
-                    self._window.evaluate_js(f"window.onTrackProgress({idx}, {total}, 'completed', '{label}', {end_pct});")
-            else:
-                if self._window:
-                    self._window.evaluate_js(f"window.onTrackProgress({idx}, {total}, 'failed', 'Fallo', {end_pct});")
+            cover_url = alb.get("cover_xl")
+            if cover_url:
+                cover_path = os.path.join(target_dir, "cover.jpg")
+                if not os.path.exists(cover_path):
+                    download_cover(cover_url, cover_path)
 
-        self._is_downloading = False
-        return {"success": True, "completed": completed, "total": total}
+            completed = 0
+            for idx, t in enumerate(tracks):
+                pos = t.get("track_position", idx + 1)
+                t_title = t.get("title", "")
+                t_artist = t.get("artist", {}).get("name") if isinstance(t.get("artist"), dict) else None
+                pct = int((idx / total) * 100)
 
+                self._emit_js(
+                    "window.onTrackProgress("
+                    f"{idx}, {total}, 'downloading', '', {pct});"
+                )
+
+                success, label = download_single_track(
+                    artist, album_title, t_title, pos, total, year, genre,
+                    target_dir, track_artist=t_artist
+                )
+
+                end_pct = int(((idx + 1) / total) * 100)
+                if success:
+                    completed += 1
+                    self._emit_js(
+                        "window.onTrackProgress("
+                        f"{idx}, {total}, 'completed', {json.dumps(str(label))}, {end_pct});"
+                    )
+                else:
+                    self._emit_js(
+                        "window.onTrackProgress("
+                        f"{idx}, {total}, 'failed', 'Fallo', {end_pct});"
+                    )
+
+            result = {"success": True, "completed": completed, "total": total}
+        except Exception as exc:
+            result = {"success": False, "error": str(exc)}
+        finally:
+            self._is_downloading = False
+            self._emit_js(f"window.onDownloadComplete({json.dumps(result)});")
+
+    # ------------------------------------------------------------------
+    # Reproductor y biblioteca
+    # ------------------------------------------------------------------
+    @pyqtSlot(result="QVariant")
     def open_foobar(self):
-        """
-        Launches portable foobar2000 player.
-        """
-        target = FOOBAR_PATH if os.path.exists(FOOBAR_PATH) else os.path.join(ROOT_DIR, "foobar2000.exe")
-        if os.path.exists(target):
-            try:
-                subprocess.Popen([target])
-                return {"success": True}
-            except Exception as e:
-                return {"success": False, "error": str(e)}
-        return {"success": False, "error": f"foobar2000 no encontrado en {target}"}
+        """Lanza el reproductor configurado (foobar2000 en Linux vía Wine o nativo)."""
+        cmd = config.get_player_command()
+        if not cmd:
+            return {
+                "success": False,
+                "error": "No se encontró foobar2000. Configura 'player' en config.json.",
+            }
+        try:
+            subprocess.Popen(cmd)
+            return {"success": True}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
 
+    @pyqtSlot(result="QVariant")
     def scan_library(self):
-        """
-        Executes library monitor on-demand.
-        """
-        script = os.path.join(ROOT_DIR, "actualizar_biblioteca.py")
-        if os.path.exists(script):
-            try:
-                subprocess.Popen([sys.executable, script])
-                return {"success": True, "message": "Monitor de biblioteca ejecutándose en proceso separado."}
-            except Exception as e:
-                return {"success": False, "error": str(e)}
-        return {"success": False, "error": "actualizar_biblioteca.py no encontrado."}
+        """Ejecuta el monitor de biblioteca bajo demanda, en proceso separado."""
+        script = Path(__file__).resolve().parent / "actualizar_biblioteca.py"
+        if not script.exists():
+            return {"success": False, "error": "actualizar_biblioteca.py no encontrado."}
+        try:
+            subprocess.Popen([sys.executable, str(script)])
+            return {
+                "success": True,
+                "message": "Monitor de biblioteca ejecutándose en proceso separado.",
+            }
+        except Exception as e:
+            return {"success": False, "error": str(e)}
 
+    @pyqtSlot(str, result="QVariant")
     def get_artist_discography(self, query):
-        """
-        Discovers full discography from Deezer API with local completion status.
-        """
-        from descargar_discografia import resolve_artist_id, get_artist_albums, find_existing_album_folder, is_album_complete
-        artist_name, artist_id = resolve_artist_id(query)
+        """Descubre la discografía del artista en Deezer y compara con la biblioteca local."""
+        from descargar_discografia import (
+            resolve_artist_id,
+            get_artist_albums,
+            find_existing_album_folder,
+            is_album_complete,
+        )
+
+        artist_name, artist_id = resolve_artist_id(str(query))
         if not artist_id:
             return {"success": False, "error": f"No se encontró artista oficial para '{query}'"}
 
         genre = detect_genre_for_artist(artist_name)
         clean_art = sanitize_filename(artist_name)
-        artist_dir = os.path.join(ROOT_DIR, genre, clean_art)
+        artist_dir = os.path.join(str(config.get_library_root()), genre, clean_art)
         raw_albums = get_artist_albums(artist_id)
 
         albums_res = []
@@ -251,7 +362,7 @@ class SpotiFLACBridge:
                 "type": a.get("record_type", "album").upper(),
                 "cover": a.get("cover_xl") or a.get("cover_big") or a.get("cover_medium") or "",
                 "already_downloaded": complete,
-                "local_tracks": track_count
+                "local_tracks": track_count,
             })
 
         return {
@@ -259,17 +370,18 @@ class SpotiFLACBridge:
             "artist": artist_name,
             "artist_id": artist_id,
             "genre": genre,
-            "albums": albums_res
+            "albums": albums_res,
         }
 
+    @pyqtSlot(result="QVariant")
     def run_audit(self):
-        """
-        Runs real library integrity and acoustic verification.
-        """
+        """Ejecuta la auditoría real de integridad de la biblioteca."""
         from core.auditor import audit_library_integrity, save_audit_report
         try:
-            res = audit_library_integrity(ROOT_DIR, check_audio_samples=False)
+            root = str(config.get_library_root())
+            res = audit_library_integrity(root, check_audio_samples=False)
             save_audit_report(res)
+            self._update_stats_cache()
             return {
                 "success": True,
                 "total_artists": res["total_artists"],
@@ -278,71 +390,285 @@ class SpotiFLACBridge:
                 "incomplete_count": len(res["incomplete_albums"]),
                 "partial_count": len(res["partial_albums"]),
                 "corrupted_count": len(res["corrupted_tracks"]),
-                "sample_incompletes": res["incomplete_albums"][:30]
+                "sample_incompletes": res["incomplete_albums"][:30],
             }
         except Exception as e:
             return {"success": False, "error": str(e)}
 
+    @pyqtSlot(int, result="QVariant")
     def repair_incomplete_albums(self, limit=10):
-        """
-        Executes on-demand repair of incomplete albums via background process.
-        """
-        script = os.path.join(ROOT_DIR, "actualizar_biblioteca.py")
-        if os.path.exists(script):
-            try:
-                cmd = [sys.executable, script, "--reparar-incompletos"]
-                if limit and int(limit) > 0:
-                    cmd.extend(["--limite", str(limit)])
-                subprocess.Popen(cmd)
-                lim_text = f"lote de {limit}" if limit and int(limit) > 0 else "todos los"
-                return {"success": True, "message": f"Reparación iniciada para {lim_text} álbumes incompletos en proceso separado."}
-            except Exception as e:
-                return {"success": False, "error": str(e)}
-        return {"success": False, "error": "actualizar_biblioteca.py no encontrado."}
+        """Inicia la reparación bajo demanda de álbumes incompletos."""
+        script = Path(__file__).resolve().parent / "actualizar_biblioteca.py"
+        if not script.exists():
+            return {"success": False, "error": "actualizar_biblioteca.py no encontrado."}
+        try:
+            cmd = [sys.executable, str(script), "--reparar-incompletos"]
+            if limit and int(limit) > 0:
+                cmd.extend(["--limite", str(int(limit))])
+            subprocess.Popen(cmd)
+            lim_text = f"lote de {limit}" if limit and int(limit) > 0 else "todos los"
+            return {
+                "success": True,
+                "message": f"Reparación iniciada para {lim_text} álbumes incompletos en proceso separado.",
+            }
+        except Exception as e:
+            return {"success": False, "error": str(e)}
 
+    # ------------------------------------------------------------------
+    # Catálogo y estadísticas reales
+    # ------------------------------------------------------------------
+    @pyqtSlot(result="QVariant")
     def get_known_artists(self):
-        """
-        Returns known artist catalog from memory or data.
-        """
-        if os.path.exists(KNOWN_ARTISTS_FILE):
+        """Devuelve el catálogo de artistas conocidos."""
+        known_file = Path(config.get_known_artists_file())
+        if known_file.exists():
             try:
-                with open(KNOWN_ARTISTS_FILE, "r", encoding="utf-8") as f:
-                    return json.load(f)
+                with open(known_file, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    return data if isinstance(data, dict) else {}
             except Exception:
                 return {}
         return {}
 
+    @staticmethod
+    def _format_stats(stats):
+        return {
+            "artists": str(stats.get("artists", 0)),
+            "albums": str(stats.get("albums", 0)),
+            "tracks": str(stats.get("tracks", 0)),
+            "flac_tracks": str(stats.get("flac_tracks", 0)),
+            "hires_tracks": str(stats.get("hires_tracks", 0)),
+            "hires_pct": str(stats.get("hires_pct", "0.0")),
+            "genres": str(stats.get("genres", 0)),
+            "covers_pct": str(stats.get("covers_pct", "0.0")),
+        }
+
+    @staticmethod
+    def _read_stats_cache(root):
+        cache_file = Path(config.get_stats_cache_file())
+        try:
+            if cache_file.exists():
+                with open(cache_file, "r", encoding="utf-8") as f:
+                    cached = json.load(f)
+                if cached.get("root") == root and isinstance(cached.get("stats"), dict):
+                    return cached["stats"]
+        except Exception:
+            pass
+        return None
+
+    @staticmethod
+    def _write_stats_cache(root, stats):
+        cache_file = Path(config.get_stats_cache_file())
+        try:
+            cache_file.parent.mkdir(parents=True, exist_ok=True)
+            with open(cache_file, "w", encoding="utf-8") as f:
+                json.dump({"root": root, "stats": stats}, f, ensure_ascii=False)
+        except Exception as exc:
+            print(f"[!] No se pudo guardar la caché de estadísticas: {exc}", file=sys.stderr)
+
+    def _update_stats_cache(self):
+        root = str(config.get_library_root())
+        stats = compute_library_stats(root)
+        self._write_stats_cache(root, stats)
+        return stats
+
+    def _refresh_stats_worker(self):
+        try:
+            stats = self._update_stats_cache()
+            payload = self._format_stats(stats)
+            self._emit_js(f"window.onLibraryStats({json.dumps(payload)});")
+        except Exception as exc:
+            print(f"[!] Error calculando estadísticas: {exc}", file=sys.stderr)
+
+    @pyqtSlot(result="QVariant")
     def get_library_stats(self):
         """
-        Returns stats from system state.
+        Devuelve estadísticas reales. Si existe caché válida la usa al instante;
+        si no, calcula en segundo plano y avisa con window.onLibraryStats.
         """
+        root = str(config.get_library_root())
+        cached = self._read_stats_cache(root)
+        if cached is not None:
+            return self._format_stats(cached)
+        threading.Thread(target=self._refresh_stats_worker, daemon=True).start()
         return {
-            "artists": "630+",
-            "albums": "61",
-            "tracks": "520",
-            "hires_pct": "74.4"
+            "pending": True,
+            "artists": "…",
+            "albums": "…",
+            "tracks": "…",
+            "flac_tracks": "…",
+            "hires_tracks": "…",
+            "hires_pct": "…",
+            "genres": "…",
+            "covers_pct": "…",
         }
+
+    @pyqtSlot(result="QVariant")
+    def get_runtime_info(self):
+        player_cmd = config.get_player_command()
+        return {
+            "version": __version__,
+            "library_root": str(config.get_library_root()),
+            "player": " ".join(player_cmd) if player_cmd else "No encontrado",
+            "backend": "qt" if self._qt_backend else "pywebview",
+            "platform": sys.platform,
+        }
+
+    @pyqtSlot(result="QVariant")
+    def close_app(self):
+        try:
+            if self._window is not None:
+                if hasattr(self._window, "destroy"):
+                    self._window.destroy()
+                elif hasattr(self._window, "close"):
+                    self._window.close()
+            return {"success": True}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ----------------------------------------------------------------------
+# Backend PyQt6 + Qt WebEngine (Linux)
+# ----------------------------------------------------------------------
+if HAS_QT:
+    class _ConsolePage(QWebEnginePage):
+        def javaScriptConsoleMessage(self, level, message, lineNumber, sourceID):
+            print(
+                f"[JS:{level.name}] {message} ({sourceID}:{lineNumber})",
+                file=sys.stderr,
+            )
+
+    class QtWindow:
+        def __init__(self, bridge, title, html_path, width=1180, height=780):
+            self._bridge = bridge
+            self._app = QApplication.instance() or QApplication(sys.argv[:1])
+            self._app.setApplicationName("SpotiFLAC Hi-Res Engine")
+            self._app.setApplicationVersion(__version__)
+            app_icon = (
+                Path(__file__).resolve().parent
+                / "assets"
+                / "icons"
+                / "spotiflac-hi-res-engine-256.png"
+            )
+            if app_icon.exists():
+                icon = QIcon(str(app_icon))
+                self._app.setWindowIcon(icon)
+            else:
+                icon = None
+            self._view = QWebEngineView()
+            if icon is not None:
+                self._view.setWindowIcon(icon)
+            self._view.setWindowTitle(title)
+            self._view.resize(width, height)
+            self._view.setMinimumSize(960, 640)
+
+            self._page = _ConsolePage(self._view)
+            self._view.setPage(self._page)
+            settings = self._page.settings()
+            settings.setAttribute(
+                QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, True
+            )
+            settings.setAttribute(
+                QWebEngineSettings.WebAttribute.JavascriptEnabled, True
+            )
+
+            self._channel = QWebChannel(self._page)
+            self._channel.registerObject("api", bridge)
+            self._page.setWebChannel(self._channel)
+
+            qwc_source = self._load_qwebchannel_js()
+            if qwc_source is None:
+                raise RuntimeError(
+                    "No se encontró qwebchannel.js de Qt6. "
+                    "En CachyOS instala qt6-webchannel o usa pywebview."
+                )
+            script = QWebEngineScript()
+            script.setSourceCode(qwc_source)
+            script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+            script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+            script.setRunsOnSubFrames(False)
+            self._page.scripts().insert(script)
+
+            bridge._qt_backend = True
+            bridge.set_window(self)
+            self._page.load(QUrl.fromLocalFile(os.path.abspath(html_path)))
+
+        @staticmethod
+        def _load_qwebchannel_js():
+            candidates = [
+                os.environ.get("QTWEBCHANNEL_JS"),
+                "/usr/share/qt6/webchannel/qwebchannel.js",
+                "/usr/lib/qt6/webchannel/qwebchannel.js",
+                "/usr/share/qt5/webchannel/qwebchannel.js",
+                "/usr/lib/qt5/webchannel/qwebchannel.js",
+            ]
+            for candidate in candidates:
+                if candidate and os.path.exists(candidate):
+                    try:
+                        with open(candidate, "r", encoding="utf-8") as f:
+                            return f.read()
+                    except Exception:
+                        continue
+            return None
+
+        def evaluate_js(self, script):
+            self._page.runJavaScript(script)
+
+        def start(self):
+            self._view.show()
+            self._app.exec()
+
+        def close(self):
+            QTimer.singleShot(0, self._view.window().close)
+            self._app.quit()
+
+
+def _use_qt_backend():
+    if os.environ.get("SPOTIFLAC_UI") == "webview":
+        return False
+    if os.environ.get("SPOTIFLAC_UI") == "qt":
+        return HAS_QT
+    if sys.platform != "win32" and HAS_QT:
+        return True
+    if webview is None and HAS_QT:
+        return True
+    return False
 
 
 def main():
     bridge = SpotiFLACBridge()
-    html_path = os.path.join(ROOT_DIR, "ui", "index.html")
+    html_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui", "index.html")
+    title = "SpotiFLAC Hi-Res Engine - Audiophile Lossless Curator"
+
+    if _use_qt_backend():
+        try:
+            window = QtWindow(bridge, title, html_path)
+        except Exception as exc:
+            print(f"[ERROR] No se pudo iniciar la interfaz Qt: {exc}", file=sys.stderr)
+            sys.exit(1)
+        window.start()
+        sys.exit(0)
+
+    if webview is None:
+        print(
+            "[ERROR] No hay backend de interfaz disponible.\n"
+            "        En Linux (CachyOS): instala PyQt6 y PyQt6-WebEngine.\n"
+            "        En Windows: instala pywebview.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     window = webview.create_window(
-        title="SpotiFLAC Hi-Res Engine - Audiophile Lossless Curator",
+        title=title,
         url=html_path,
         js_api=bridge,
         width=1180,
         height=780,
         min_size=(960, 640),
-        background_color="#0d0f12"
+        background_color="#0d0f12",
     )
     bridge.set_window(window)
-
-    # Start PyWebView loop (blocks until window is closed)
     webview.start(debug=False)
-
-    # Invariant: Zero background daemons. Once GUI is closed, exit cleanly.
     sys.exit(0)
 
 

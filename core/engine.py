@@ -2,46 +2,50 @@ import os
 import sys
 import re
 import json
+import time
 import shutil
 import subprocess
 import urllib.request
 import urllib.parse
+from core import config
 from core.auditor import inspect_audio, apply_vorbis_tags
 
-ROOT_DIR = r"D:\MUSICA"
-DEFAULT_STAGING = os.path.join(ROOT_DIR, "_staging")
+ROOT_DIR = str(config.get_library_root())
+DEFAULT_STAGING = str(config.get_staging_dir())
 
 def sanitize_filename(s):
     return re.sub(r'[<>:"/\\|?*]', '', str(s)).strip()
 
 def safe_move(src, dst, max_retries=5, delay=0.3):
     """
-    Safely moves a file on Windows, handling collisions and lock errors.
+    Mueve un archivo de forma atómica y segura, con reintentos para
+    bloqueos temporales en Windows (WinError 32/183) y fallback por copia.
+    Nunca borra el destino antes de tener un reemplazo listo.
     """
-    import gc
-    import time
-    gc.collect()
-    for attempt in range(max_retries):
+    dst_dir = os.path.dirname(os.path.abspath(dst))
+    if dst_dir:
+        os.makedirs(dst_dir, exist_ok=True)
+    last_err = None
+    for _ in range(max_retries):
         try:
-            if os.path.exists(dst):
-                try:
-                    os.remove(dst)
-                except Exception:
-                    pass
             os.replace(src, dst)
             return True
-        except (PermissionError, OSError):
+        except (PermissionError, OSError) as exc:
+            last_err = exc
             time.sleep(delay)
-            gc.collect()
+    temp_dst = f"{dst}.reemplazo.tmp"
     try:
-        shutil.copy2(src, dst)
-        try:
-            os.remove(src)
-        except Exception:
-            pass
+        shutil.copy2(src, temp_dst)
+        os.replace(temp_dst, dst)
+        os.remove(src)
         return True
-    except Exception as e:
-        print(f"[!] Error safe_move: {e}")
+    except Exception as exc:
+        if os.path.exists(temp_dst):
+            try:
+                os.remove(temp_dst)
+            except Exception:
+                pass
+        print(f"[!] Error safe_move: {last_err or exc}")
         return False
 
 def fetch_deezer_metadata(query_or_id, is_album_id=False):
@@ -85,10 +89,12 @@ def download_cover(cover_url, dest_path):
         print(f"[!] Cover download error: {e}")
         return False
 
-def download_single_track(artist, album, track_title, track_pos, track_total, year, genre, target_dir, staging_dir=DEFAULT_STAGING, track_artist=None):
+def download_single_track(artist, album, track_title, track_pos, track_total, year, genre, target_dir, staging_dir=None, track_artist=None):
     """
     Downloads one track using atomic staging, Hi-Res prioritization, ffmpeg audit, and mutagen tagging.
     """
+    if staging_dir is None:
+        staging_dir = str(config.get_staging_dir())
     os.makedirs(target_dir, exist_ok=True)
     os.makedirs(staging_dir, exist_ok=True)
 

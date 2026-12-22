@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>SpotiFLAC Hi-Res Engine - Audiophile Curator</title>
+  <link rel="icon" type="image/png" href="../assets/icons/spotiflac-hi-res-engine-64.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -10,7 +11,7 @@
   <!-- Left Sidebar -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-icon">⚡</div>
+      <img class="brand-icon" src="../assets/icons/spotiflac-hi-res-engine-64.png" alt="SpotiFLAC Hi-Res Engine" style="object-fit: cover; background: transparent; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);" />
       <div class="brand-text">
         <h1>SpotiFLAC</h1>
         <span>Hi-Res Engine</span>
@@ -40,8 +41,8 @@
       <button class="btn-foobar" onclick="openFoobar()">
         <span>▶️</span> Abrir foobar2000
       </button>
-      <div style="font-size: 11px; color: var(--text-muted); text-align: center;">
-        v1.0.0 • Zero Daemons
+      <div id="appVersionLabel" style="font-size: 11px; color: var(--text-muted); text-align: center;">
+        v2.0.0 • Zero Daemons
       </div>
     </div>
   </aside>
@@ -184,7 +185,7 @@
       <div class="banner-action-box">
         <div class="banner-text">
           <h3>Monitor y Actualizador de Biblioteca</h3>
-          <p>Escanea en paralelo tus más de 630 artistas y detecta nuevos lanzamientos de estudio automáticamente.</p>
+          <p>Escanea tu biblioteca y detecta nuevos lanzamientos de estudio automáticamente.</p>
         </div>
         <button class="btn-gradient" onclick="scanLibrary()">
           ⚡ Actualizar Biblioteca (1 Clic)
@@ -194,23 +195,23 @@
       <div class="stat-cards-grid">
         <div class="stat-card">
           <span class="stat-title">Artistas Catalogados</span>
-          <span class="stat-number">630+</span>
-          <span class="stat-sub">16 géneros ordenados</span>
+          <span class="stat-number">…</span>
+          <span class="stat-sub" id="statGenresSub">…</span>
         </div>
         <div class="stat-card">
           <span class="stat-title">Álbumes Auditados</span>
-          <span class="stat-number">61</span>
-          <span class="stat-sub">100% Carátulas HD</span>
+          <span class="stat-number">…</span>
+          <span class="stat-sub" id="statCoversSub">…</span>
         </div>
         <div class="stat-card">
           <span class="stat-title">Pistas FLAC</span>
-          <span class="stat-number">520</span>
-          <span class="stat-sub">0 pistas corruptas</span>
+          <span class="stat-number">…</span>
+          <span class="stat-sub" id="statTracksSub">…</span>
         </div>
         <div class="stat-card">
           <span class="stat-title">Fidelidad Hi-Res 24-bit</span>
-          <span class="stat-number" style="color: #fbbf24;">74.4%</span>
-          <span class="stat-sub" style="color: #60a5fa;">25.6% Lossless 16-bit</span>
+          <span class="stat-number" style="color: #fbbf24;">…</span>
+          <span class="stat-sub" style="color: #60a5fa;" id="statHiresSub">…</span>
         </div>
       </div>
 
@@ -261,7 +262,7 @@
           <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">
             Ruta Maestra de la Biblioteca
           </label>
-          <input type="text" class="search-input" value="D:\MUSICA" readonly style="cursor: not-allowed;" />
+          <input type="text" id="settingsLibraryPath" class="search-input" value="Cargando…" readonly style="cursor: not-allowed;" />
         </div>
 
         <div>
@@ -278,11 +279,11 @@
           <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">
             Reproductor Asociado
           </label>
-          <input type="text" class="search-input" value="foobar2000 Portable (Georgia-ReBORN v3.0-RC3)" readonly style="cursor: not-allowed;" />
+          <input type="text" id="settingsPlayerPath" class="search-input" value="Cargando…" readonly style="cursor: not-allowed;" />
         </div>
 
         <div style="padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end;">
-          <button class="btn-gradient" onclick="window.close()" style="background: #ef4444;">
+          <button class="btn-gradient" onclick="closeApp()" style="background: #ef4444;">
             Cerrar Aplicación
           </button>
         </div>
@@ -291,6 +292,7 @@
 
   </div>
 
+  <script src="qt_bridge.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -2,7 +2,8 @@
 
 [![Audio Quality](https://img.shields.io/badge/Quality-Hi--Res%2024--bit%20%7C%20Lossless%20FLAC-blue.svg)](#audio-quality-standards)
 [![Audited Integrity](https://img.shields.io/badge/FFmpeg%20Audit-0%20Errors%20Guaranteed-brightgreen.svg)](#acoustic-integrity-gate)
-[![GUI](https://img.shields.io/badge/GUI-Edge%20WebView2%20Dark%20Theme-purple.svg)](#modern-audiophile-desktop-gui)
+[![GUI](https://img.shields.io/badge/GUI-Linux%20Qt6%20%7C%20Windows%20WebView2-purple.svg)](#-modern-audiophile-desktop-gui)
+[![Version](https://img.shields.io/badge/Version-2.0.0-blue.svg)](CHANGELOG.md)
 [![Zero Daemons](https://img.shields.io/badge/Architecture-Zero%20Background%20Daemons-success.svg)](#zero-daemon-philosophy)
 [![Player](https://img.shields.io/badge/Player-foobar2000%20Georgia--ReBORN-orange.svg)](#foobar2000-integration)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -25,12 +26,15 @@
   * Every audio file is audited on-the-fly with an end-to-end decode pass using `ffmpeg -v error -i <file> -f null -`. Files with even 1 byte of corruption are discarded and re-downloaded from alternate streams.
   * **Incomplete Album & Sequence Gap Detection**: Automatically detects albums with missing audio files, ghost cover-only folders (`cover.jpg` with 0 songs), numbering sequence gaps (e.g. tracks 1, 3, 4 present, 2 missing), and truncated/aborted downloads (`.part`, `.ytdl`, or truncated FLACs).
   * **Surgical Auto-Repair Engine**: Resolves metadata and downloads exclusively the missing songs directly into the album's folder, verifying existing audio files in milliseconds without re-downloading what is already intact.
-* **Modern Desktop GUI (PyWebView & Edge WebView2)**:
+* **Modern Desktop GUI (Linux Qt WebEngine & Windows Edge WebView2)**:
+  * Misma interfaz en Linux (PyQt6 + Qt WebEngine) y Windows (pywebview).
   * Glassmorphism dark theme inspired by Spotify and SpotiFLAC.
   * Interactive Discography Explorer with smart local library diffing and checkbox multi-selection.
   * Real-time download progress bar and per-track acoustic verification status badges.
   * 1000x1000 HD cover art previews and album metadata inspection.
-  * Direct 1-click launcher for foobar2000 Georgia-ReBORN.
+  * Direct 1-click launcher for foobar2000 (Linux wine launcher or Windows exact path).
+  * Real library statistics with cache; configurable library root via config file or environment variables.
+  * Custom vinyl + amber wave icon (SVG, PNG 16–512 px, multi-size `.ico`).
 * **Full Discography & Multi-Select Engine**:
   * Download complete discographies or select specific albums via interactive checkboxes with real-time library comparison (`✅ En Biblioteca` vs `⏳ Pendiente`).
 * **Discography Anchoring & Homonym Protection**:
@@ -39,11 +43,12 @@
   * Automatically fetches 1000x1000 pixel `cover.jpg` for every release.
   * Injects complete Vorbis Comments (`TITLE`, `ARTIST`, `ALBUM`, `DATE`, `TRACKNUMBER`, `TRACKTOTAL`, `GENRE`).
 * **Zero Background Daemons**:
-  * 100% on-demand. When the application or batch script is closed, zero processes or background services remain active in Windows.
+  * 100% on-demand. When the application or launcher script is closed, zero processes or background services remain active on Linux and Windows.
 * **Strict Hierarchy Contract**:
   ```
-  D:\MUSICA\<Género>\<Artista>\[<Año>] <Álbum>\<Pista:02d> - <Artista> - <Título>.flac
+  <Biblioteca>\<Género>\<Artista>\[<Año>] <Álbum>\<Pista:02d> - <Artista> - <Título>.flac
   ```
+  Defaults to `D:\MUSICA` on Windows and to the configured `SPOTIFLAC_LIBRARY` (or `~/MUSICA`) on Linux.
 
 ---
 
@@ -66,7 +71,11 @@ flowchart TD
 
 ## 🖥️ Modern Audiophile Desktop GUI
 
-Launch the desktop interface with a single double-click on **`INICIAR_APP.bat`** (or execute `python app.py`).
+Launch the desktop interface with a single double-click on **`INICIAR_APP.bat`** (Windows) or **`INICIAR_APP.sh`** (Linux), or execute `python app.py` / `python3 app.py`.
+
+On Linux (CachyOS/KDE and other distributions) the app uses **PyQt6 + Qt WebEngine** through `QWebChannel`; on Windows it uses **pywebview**. Both backends expose the same `window.pywebview.api` bridge to the frontend.
+
+![SpotiFLAC Hi-Res Engine desktop interface](assets/ui-preview.png)
 
 ### Features:
 1. **Search & Download Tab**:
@@ -93,13 +102,49 @@ Launch the desktop interface with a single double-click on **`INICIAR_APP.bat`**
 ## 🚀 Quick Start & Usage
 
 ### 1. Requirements
-* Windows 10 / 11
+
+**Windows 10 / 11**
 * Python 3.10+
 * `ffmpeg` and `ffprobe` in system PATH
 * Install dependencies:
   ```bash
   pip install -r requirements.txt
   ```
+  (`requirements.txt` installs `mutagen`, `yt-dlp` and `pywebview` on Windows; on Linux it installs `PyQt6` and `PyQt6-WebEngine`.)
+
+**Linux (CachyOS / Arch-based, KDE Wayland tested)**
+* Python 3.10+, `ffmpeg`/`ffprobe`, `mutagen`
+  ```bash
+  sudo pacman -S ffmpeg python-mutagen
+  # PyQt6 + Qt WebEngine (solo si no están instalados)
+  sudo pacman -S python-pyqt6 python-pyqt6-webengine qt6-webchannel
+  ```
+* Or install Python packages with pip:
+  ```bash
+  pip install --user -r requirements.txt
+  ```
+* Optional: foobar2000 via wine at `~/.local/bin/foobar2000` (overridable with `SPOTIFLAC_PLAYER` or config `player`).
+
+### 1.1 Configuration (Linux & Windows)
+
+No hardcoded paths are required. Create `~/.config/spotiflac-hi-res-engine/config.json` on Linux (or `%APPDATA%\SpotiFLAC Hi-Res Engine\config.json` on Windows):
+
+```json
+{
+  "library_root": "/mnt/d/MUSICA",
+  "player": "/home/user/.local/bin/foobar2000",
+  "quarantine_dir": "/mnt/d/_CUARENTENA_INCOMPLETAS"
+}
+```
+
+Environment variables override the file: `SPOTIFLAC_LIBRARY`, `SPOTIFLAC_CONFIG`, `SPOTIFLAC_PLAYER`, `SPOTIFLAC_STATS_CACHE`.
+
+Install desktop launchers and icons for the current user (no sudo):
+
+```bash
+./instalar_linux.sh              # instala iconos y lanzador .desktop en ~/.local/share
+./instalar_linux.sh --desinstalar
+```
 
 ### 2. Launch GUI (Recommended)
 Double-click `INICIAR_APP.bat` or run:
@@ -145,6 +190,12 @@ python actualizar_biblioteca.py --auditar
 ```
 Detects ghost albums with only `cover.jpg`, sequence gaps (e.g. tracks 1, 3 present, 2 missing), and truncated downloads, and downloads only the missing tracks directly into their official library folders.
 
+### 7. Run Tests (synthetic data only)
+```bash
+python3 -m unittest discover -s tests -v
+```
+The suite builds throwaway FLAC albums in a temporary directory and never reads real music files.
+
 ---
 
 ## 📁 Repository Structure
@@ -152,6 +203,8 @@ Detects ghost albums with only `cover.jpg`, sequence gaps (e.g. tracks 1, 3 pres
 ```
 .
 ├── core/
+│   ├── __init__.py             # Version (2.0.0)
+│   ├── config.py               # Cross-platform config & derived paths
 │   ├── auditor.py              # Acoustic verification, integrity audit & Vorbis tagging
 │   └── engine.py               # Multi-source failover downloader & staging manager
 ├── data/
@@ -159,18 +212,29 @@ Detects ghost albums with only `cover.jpg`, sequence gaps (e.g. tracks 1, 3 pres
 ├── ui/
 │   ├── index.html              # Desktop GUI interface layout
 │   ├── style.css               # Glassmorphism dark theme styling
-│   └── app.js                  # Frontend bridge controller
-├── app.py                      # Desktop GUI application (PyWebView)
-├── INICIAR_APP.bat             # 1-click GUI desktop launcher
-├── DESCARGAR_DISCOGRAFIA.bat   # 1-click full discography downloader
+│   ├── app.js                  # Frontend bridge controller
+│   └── qt_bridge.js            # QWebChannel -> window.pywebview.api shim (Linux Qt)
+├── assets/
+│   ├── icon.svg                # Vinyl + amber wave icon source
+│   ├── icon.ico                # Multi-size Windows icon (16–256 px)
+│   ├── icon-preview.png        # Light/dark size preview sheet
+│   └── icons/                  # PNG icons 16–512 px
+├── tests/
+│   └── test_spotiflac.py       # Unit tests with synthetic libraries
+├── app.py                      # Desktop GUI application (PyQt6 WebEngine / pywebview)
+├── INICIAR_APP.bat / .sh       # 1-click GUI desktop launcher
+├── DESCARGAR_DISCOGRAFIA.bat / .sh
 ├── descargar_discografia.py    # Complete discography downloader script
-├── ACTUALIZAR_BIBLIOTECA.bat   # 1-click batch library updater
+├── ACTUALIZAR_BIBLIOTECA.bat / .sh
 ├── actualizar_biblioteca.py    # Library updater & incomplete repair script
-├── REPARAR_INCOMPLETOS.bat     # 1-click incomplete albums & track gap repair
-├── DESCARGAR_MUSICA.bat        # 1-click interactive CLI downloader
+├── REPARAR_INCOMPLETOS.bat / .sh
+├── DESCARGAR_MUSICA.bat / .sh
 ├── descargar_musica.py         # Interactive CLI downloader script
-├── _ALBUMES_INCOMPLETOS_DETECTADOS.txt # Live audit report of incomplete releases
-├── requirements.txt            # Python dependencies
+├── PROCESAR_DESCARGAS.bat / .sh
+├── procesar_descargas.py       # Download processor & quarantine reconciliation
+├── instalar_linux.sh           # User-level desktop entry + icon installer
+├── requirements.txt            # Python dependencies (per platform)
+├── CHANGELOG.md                # Version history
 ├── .gitignore                  # Audio, images, cache & local exclusion rules
 └── LICENSE                     # MIT License
 ```

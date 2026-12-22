@@ -62,6 +62,10 @@ __pycache__/
 # Local runtime state & personal queue files
 _MONITOR_LANZAMIENTOS.json
 HISTORIAL_ACTUALIZACIONES.txt
+_ALBUMES_INCOMPLETOS_DETECTADOS.txt
+_CUARENTENA_INCOMPLETAS/
+_CUARENTENA_RESUELTA/
+_REEMPLAZADOS_BACKUP/
 _ALBUMES_CON_PISTAS_FALTANTES.txt
 ENLACES_ALBUMES_PARA_DESCARGAR.txt
 _CATALOGO_GENEROS_Y_BANDAS.txt
@@ -87,3 +91,10 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# App icon assets (explicitly track the app's own icons despite *.png/*.ico)
+!assets/icon.ico
+!assets/icon-preview.png
+!assets/icons/
+!assets/icons/*.png
+!assets/ui-preview.png
