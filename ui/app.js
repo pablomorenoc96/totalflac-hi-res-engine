@@ -185,7 +185,7 @@ function updateSelectedCount() {
   checkboxes.forEach(c => { if (c.checked) selected++; });
   const btn = document.getElementById('btnDownloadSelectedDisco');
   if (btn) {
-    btn.innerText = `⚡ Descargar Seleccionados (${selected}) en Hi-Res`;
+    btn.innerText = `⚡ Descargar Seleccionados (${selected}) solo FLAC real`;
     btn.disabled = (selected === 0);
   }
 }
@@ -204,7 +204,7 @@ async function downloadSelectedDiscography() {
     return;
   }
 
-  const confirmDownload = confirm(`Se descargarán ${selectedAlbums.length} álbum(es) seleccionados de ${currentDiscographyData.artist}. ¿Deseas iniciar la descarga en Hi-Res?`);
+  const confirmDownload = confirm(`Se descargarán ${selectedAlbums.length} álbum(es) seleccionados de ${currentDiscographyData.artist}. ¿Deseas descargar solo pistas con FLAC sin pérdida real disponible?`);
   if (!confirmDownload) return;
 
   const btnSelected = document.getElementById('btnDownloadSelectedDisco');
@@ -241,13 +241,13 @@ async function downloadSelectedDiscography() {
     } else if (cardBadge) {
       cardBadge.style.background = 'rgba(239,68,68,0.2)';
       cardBadge.style.color = '#f87171';
-      cardBadge.innerText = '❌ Error';
+      cardBadge.innerText = '❌ Sin fuente lossless';
     }
   }
 
   btnSelected.disabled = false;
-  btnSelected.innerText = "⚡ Descargar Seleccionados en Hi-Res";
-  alert(`¡Descarga completada! Se integraron ${successCount} de ${selectedAlbums.length} álbumes en tu biblioteca.`);
+  btnSelected.innerText = "⚡ Descargar Seleccionados solo FLAC real";
+  alert(`Descarga finalizada: ${successCount} de ${selectedAlbums.length} álbumes quedaron con todas sus pistas en FLAC sin pérdida real.`);
   searchDiscography();
 }
 
@@ -341,13 +341,21 @@ function finishDownloadUI(res) {
   isDownloading = false;
   const btnDownload = document.getElementById('btnStartDownload');
   const count = res && res.completed != null ? res.completed : 0;
-  const total = res && res.total != null ? res.total : count;
-  document.getElementById('progressText').innerText = `✅ Completado con éxito: ${count}/${total} pistas verificadas.`;
+  const failed = res && res.failed != null ? res.failed : 0;
+  const total = res && res.total != null ? res.total : count + failed;
+  const progressText = document.getElementById('progressText');
+  if (count === 0 && failed > 0) {
+    progressText.innerText = `⚠️ Sin fuente FLAC sin pérdida real: ${count}/${total} pistas guardadas (${failed} sin fuente). No se convirtió audio con pérdida.`;
+  } else if (failed > 0) {
+    progressText.innerText = `⚠️ Parcial: ${count}/${total} pistas en FLAC sin pérdida (${failed} sin fuente lossless).`;
+  } else {
+    progressText.innerText = `✅ Completado: ${count}/${total} pistas FLAC sin pérdida verificadas.`;
+  }
   document.getElementById('progressBarFill').style.width = '100%';
   document.getElementById('progressPercent').innerText = '100%';
   if (btnDownload) {
     btnDownload.disabled = false;
-    btnDownload.innerHTML = '<span>✅</span> Álbum Descargado';
+    btnDownload.innerHTML = failed > 0 ? '<span>🔄</span> Reintentar Descarga' : '<span>✅</span> Álbum Descargado';
   }
   if (downloadCompletionResolver) {
     const resolve = downloadCompletionResolver;
@@ -393,7 +401,7 @@ async function startDownload() {
   progressCard.classList.add('active');
   document.getElementById('progressBarFill').style.width = '0%';
   document.getElementById('progressPercent').innerText = '0%';
-  document.getElementById('progressText').innerText = 'Iniciando descarga y auditoría Hi-Res...';
+  document.getElementById('progressText').innerText = 'Iniciando búsqueda de FLAC sin pérdida real y auditoría...';
 
   let resolveCompletion;
   const completion = new Promise(resolve => { resolveCompletion = resolve; });
@@ -441,12 +449,13 @@ window.onTrackProgress = function(idx, total, status, label, percent) {
       badge.innerText = '🛡️ Auditando ffmpeg...';
     } else if (status === 'completed') {
       badge.className = 'track-status-badge status-completed';
-      badge.innerText = label || '⭐ Hi-Res FLAC';
+      badge.innerText = label || '💿 FLAC sin pérdida';
     } else if (status === 'failed') {
       badge.className = 'track-status-badge';
       badge.style.backgroundColor = '#ef4444';
       badge.style.color = '#ffffff';
-      badge.innerText = '❌ Error';
+      badge.innerText = label ? `❌ ${label}` : '❌ Sin fuente lossless';
+      badge.title = label || 'No hay FLAC sin pérdida real disponible para esta pista';
     }
   }
 
@@ -543,6 +552,41 @@ async function runIntegrityAudit() {
   }
 }
 
+// 10a. Audit Fake FLACs (lossy-origin tags / fake 24-bit / non-FLAC container)
+async function runFakeFlacAudit() {
+  switchTab('audit');
+  appendAuditLog('[INFO] Auditando FLAC falsos (etiquetas, contenedor y 24-bit)...', 'info');
+
+  try {
+    const api = getApi();
+    if (!api) {
+      appendAuditLog('[ERROR] La API de SpotiFLAC Hi-Res Engine no está conectada.', 'error');
+      return;
+    }
+    const res = await api.audit_fake_flacs();
+    if (!res || !res.success) {
+      appendAuditLog(`[ERROR] Fallo en auditoría de FLAC falsos: ${res ? res.error : ''}`, 'error');
+      return;
+    }
+    appendAuditLog(`[INFO] FLAC revisados: ${res.total_flac} | correctos: ${res.ok_count} | falsos: ${res.fake_count} | sospechosos: ${res.suspicious_count}`, res.fake_count > 0 ? 'error' : 'success');
+    if (res.fake_count > 0 || res.suspicious_count > 0) {
+      const flagged = (res.sample_fakes || []).concat(res.sample_suspicious || []);
+      flagged.slice(0, 12).forEach(item => {
+        appendAuditLog(`   -> ${item.path} :: ${item.message || (item.reasons || []).join('; ')}`, 'error');
+      });
+      appendAuditLog('[ALERTA] Hay FLAC falsos/sospechosos. No se borran automáticamente. Revisa el informe y reemplázalos solo con FLAC nativo real.', 'error');
+    } else {
+      appendAuditLog('[PERFECTO] No se detectaron FLAC falsos por etiquetas/contenedor/24-bit.', 'success');
+    }
+    if (res.report_path) {
+      appendAuditLog(`[INFO] Informe: ${res.report_path}`, 'info');
+    }
+    appendAuditLog('[INFO] Para análisis espectral completo (detecta transcodes sin etiqueta): python3 auditar_flac_falsos.py', 'info');
+  } catch (e) {
+    appendAuditLog(`[ERROR] Fallo en auditoría de FLAC falsos: ${e}`, 'error');
+  }
+}
+
 // 10b. Run Repair on Incomplete Albums
 async function repairIncomplete(limit = 10) {
   switchTab('audit');
@@ -585,7 +629,7 @@ function updateRuntimeInfoUI(info) {
   if (playerInput && info && info.player) playerInput.value = info.player;
   const versionLabel = document.getElementById('appVersionLabel');
   if (versionLabel && info && info.version) {
-    versionLabel.innerText = `v${info.version} • Zero Daemons`;
+    versionLabel.innerText = `v${info.version} • Solo FLAC sin pérdida`;
   }
 }
 

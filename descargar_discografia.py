@@ -4,7 +4,9 @@ SpotiFLAC Hi-Res Engine - Descargador de Discografías Completas
 Descarga e integra automáticamente la discografía completa de un artista:
 * Resuelve todos los álbumes oficiales en Deezer Open API con anclaje de homónimos.
 * Compara contra D:\MUSICA para omitir lo que ya tienes completo (incluso si difiere el año de reedición).
-* Prioridad 1: ⭐ Hi-Res 24-bit / Prioridad 2: 💿 Lossless FLAC 16-bit (CD Quality).
+* Solo FLAC nativo sin pérdida: ⭐ Hi-Res 24-bit / 💿 Lossless 16-bit (CD Quality).
+* Fuentes: Internet Archive (etree / CC) y carpeta local de FLAC propio.
+* Nunca convierte Opus/AAC/MP3 a FLAC; sin fuente real no crea archivo falso.
 * Auditoría acústica estricta con ffmpeg (0 errores requeridos).
 * Carátula oficial HD 1000x1000 cover.jpg y tags Vorbis limpios.
 * Cero procesos en segundo plano.
@@ -230,7 +232,7 @@ def is_album_complete(album_dir, expected_tracks_count=None):
 def download_full_discography(artist_query):
     print("=" * 80)
     print("   SPOTIFLAC HI-RES ENGINE - DESCARGADOR DE DISCOGRAFÍAS COMPLETAS")
-    print("   Prioridad 1: ⭐ Hi-Res 24-bit | Prioridad 2: 💿 Lossless FLAC 16-bit")
+    print("   Solo FLAC nativo: ⭐ Hi-Res 24-bit | 💿 Lossless 16-bit (CD Quality)")
     print("   Auditoría Acústica ffmpeg (0 Errores) + Carátulas 1000x1000 HD")
     print("=" * 80)
 

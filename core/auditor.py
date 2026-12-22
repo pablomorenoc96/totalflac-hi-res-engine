@@ -1,5 +1,8 @@
+import array
 import json
+import math
 import os
+import sys
 import re
 import subprocess
 from datetime import datetime
@@ -113,7 +116,455 @@ def inspect_audio(filepath, is_native_lossless=None, stream_codec=None, stream_a
     return True, label, bits, sample_rate
 
 
-def apply_vorbis_tags(filepath, artist, album, title, track_pos, track_total, year, genre, source_codec=None, audio_fidelity=None):
+# Marcadores de origen con pérdida en etiquetas Vorbis de un FLAC.
+TAG_FIDELITY_MARKERS = (
+    "opus", "aac", "mp4a", "vorbis", "mp3",
+    "streaming hq", "audio oficial", "→ flac", "-> flac",
+    "transcod", "youtube",
+)
+
+
+def _probe_audio_basic(filepath):
+    """Devuelve (codec, sample_rate, bits, duration) con ffprobe."""
+    try:
+        probe = subprocess.run(
+            [
+                "ffprobe", "-v", "error", "-select_streams", "a:0",
+                "-show_entries",
+                "stream=codec_name,sample_rate,bits_per_raw_sample,bits_per_sample:format=duration",
+                "-of", "json", str(filepath),
+            ],
+            capture_output=True, text=True, timeout=30,
+        )
+        data = json.loads(probe.stdout or "{}")
+        streams = data.get("streams") or []
+        if not streams:
+            return "", 0, 0, 0.0
+        stream = streams[0]
+        codec = str(stream.get("codec_name") or "").strip().lower()
+        sr_raw = stream.get("sample_rate")
+        sample_rate = int(sr_raw) if str(sr_raw).isdigit() else 0
+        bits = 0
+        for key in ("bits_per_raw_sample", "bits_per_sample"):
+            raw = stream.get(key)
+            if str(raw).isdigit() and int(raw) > 0:
+                bits = int(raw)
+                break
+        dur_raw = (data.get("format") or {}).get("duration")
+        try:
+            duration = float(dur_raw) if dur_raw not in (None, "N/A", "") else 0.0
+        except (TypeError, ValueError):
+            duration = 0.0
+        return codec, sample_rate, bits, duration
+    except Exception:
+        return "", 0, 0, 0.0
+
+
+def _read_lossy_tags(filepath):
+    """
+    Devuelve (source_codec, fidelity, marcador) si las etiquetas delatan
+    origen con pérdida. marcador es None si las etiquetas están limpias.
+    """
+    source_codec = ""
+    fidelity = ""
+    try:
+        f = FLAC(str(filepath))
+        tags = f.tags or {}
+    except Exception:
+        return source_codec, fidelity, None
+
+    for key, value in tags.items():
+        low_key = str(key).lower()
+        text = " ".join(str(v) for v in (value if isinstance(value, (list, tuple)) else [value]))
+        if low_key == "source_codec":
+            source_codec = text.strip()
+        elif low_key == "audio_fidelity":
+            fidelity = text.strip()
+
+    codec_low = source_codec.lower()
+    for token in LOSSY_CODECS:
+        if token in codec_low:
+            return source_codec, fidelity, f"TAG_ORIGEN_{token.upper()}"
+    fid_low = fidelity.lower()
+    for marker in TAG_FIDELITY_MARKERS:
+        if marker in fid_low:
+            return source_codec, fidelity, f"TAG_FIDELIDAD_STREAMING"
+    return source_codec, fidelity, None
+
+
+def _has_zero_low_bits_24(filepath):
+    """
+    Detecta un FLAC de 24 bits cuyo byte bajo es siempre cero (relleno de
+    16 bits a 24 bits sin información real). Devuelve True si es relleno.
+    """
+    try:
+        pcm = subprocess.run(
+            [
+                "ffmpeg", "-v", "error", "-i", str(filepath), "-t", "2",
+                "-ac", "1", "-f", "s32le", "-",
+            ],
+            capture_output=True, timeout=30,
+        ).stdout
+        if len(pcm) < 4096:
+            return False
+        # Muestras 24-bit alineadas a la izquierda en s32: el byte de bits
+        # reales menos significativos es ((x >> 8) & 0xff).
+        count = len(pcm) // 4
+        low_nonzero = 0
+        checked = 0
+        for i in range(0, min(count, 96000)):
+            sample = int.from_bytes(pcm[i * 4:i * 4 + 4], "little", signed=True)
+            if sample == 0:
+                continue
+            checked += 1
+            if ((sample >> 8) & 0xff) != 0:
+                low_nonzero += 1
+                # Si ya hay muestras con bits bajos reales, no es relleno.
+                if low_nonzero > max(5, checked * 0.001):
+                    return False
+        if checked < 100:
+            return False
+        return low_nonzero == 0
+    except Exception:
+        return False
+
+
+def _segment_window(duration):
+    start = 0.0
+    seg_seconds = 20.0
+    if duration and duration > 90:
+        start = min(max(duration * 0.3, 0.0), duration - 20.0)
+    elif duration and duration > 30:
+        start = 5.0
+    return start, seg_seconds
+
+
+def _decode_mono_segment(filepath, sample_rate, duration):
+    """Decodifica un segmento mono float32 con ffmpeg; devuelve bytes o None."""
+    start, seg_seconds = _segment_window(duration)
+    cmd = ["ffmpeg", "-v", "error"]
+    if start > 0:
+        cmd += ["-ss", f"{start:.2f}"]
+    cmd += [
+        "-i", str(filepath), "-t", f"{seg_seconds:.2f}",
+        "-ac", "1", "-ar", str(sample_rate), "-f", "f32le", "-",
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, timeout=60)
+        if proc.returncode != 0 or len(proc.stdout) < max(4096 * 4, sample_rate * 4):
+            return None
+        return proc.stdout
+    except Exception:
+        return None
+
+
+def _spectral_profile_numpy(raw, sample_rate):
+    import numpy as np
+
+    samples = np.frombuffer(raw, dtype="<f4").astype(np.float32)
+    if samples.size < 4096:
+        return None
+    rms = float(np.sqrt(np.mean(np.square(samples)) + 1e-20))
+    if rms < 1e-5:
+        return {"rms": rms, "silent": True}
+    n = 4096 if sample_rate <= 48000 else 8192
+    if samples.size < n:
+        return None
+    win = np.hanning(n).astype(np.float32)
+    psd = np.zeros(n // 2 + 1, dtype=np.float64)
+    frames = 0
+    step = n // 2
+    for pos in range(0, samples.size - n + 1, step):
+        seg = samples[pos:pos + n]
+        if float(np.sqrt(np.mean(np.square(seg)) + 1e-20)) < 1e-5:
+            continue
+        psd += np.abs(np.fft.rfft(seg * win)) ** 2
+        frames += 1
+    if frames == 0:
+        return {"rms": rms, "silent": True}
+    psd /= frames
+    freqs = np.fft.rfftfreq(n, 1.0 / sample_rate)
+    return {"rms": rms, "silent": False, "freqs": freqs, "psd": psd}
+
+
+def _fft_in_place(re, im):
+    """FFT radix-2 iterativa en Python puro (fallback sin numpy)."""
+    n = len(re)
+    j = 0
+    for i in range(1, n):
+        bit = n >> 1
+        while j & bit:
+            j ^= bit
+            bit >>= 1
+        j ^= bit
+        if i < j:
+            re[i], re[j] = re[j], re[i]
+            im[i], im[j] = im[j], im[i]
+    length = 2
+    while length <= n:
+        angle = -2.0 * math.pi / length
+        wlen_re = math.cos(angle)
+        wlen_im = math.sin(angle)
+        half = length >> 1
+        for base in range(0, n, length):
+            wr, wi = 1.0, 0.0
+            for jj in range(base, base + half):
+                k = jj + half
+                ur, ui = re[jj], im[jj]
+                vr = re[k] * wr - im[k] * wi
+                vi = re[k] * wi + im[k] * wr
+                re[jj], im[jj] = ur + vr, ui + vi
+                re[k], im[k] = ur - vr, ui - vi
+                wr, wi = wr * wlen_re - wi * wlen_im, wr * wlen_im + wi * wlen_re
+        length <<= 1
+
+
+def _spectral_profile_python(raw, sample_rate):
+    """Perfil espectral con FFT en Python puro (sin numpy)."""
+    count = len(raw) // 4
+    if count < 4096:
+        return None
+    samples = array.array("f")
+    samples.frombytes(raw[: count * 4])
+    if sys.byteorder != "little":
+        samples.byteswap()
+    # RMS aproximado sobre la muestra completa
+    step_rms = max(1, count // 200000)
+    acc = 0.0
+    used = 0
+    for i in range(0, count, step_rms):
+        v = samples[i]
+        acc += v * v
+        used += 1
+    rms = math.sqrt(acc / max(used, 1) + 1e-20)
+    if rms < 1e-5:
+        return {"rms": rms, "silent": True}
+
+    n = 4096
+    if count < n:
+        return None
+    win = [0.5 - 0.5 * math.cos(2.0 * math.pi * i / (n - 1)) for i in range(n)]
+    max_frames = 16
+    max_start = count - n
+    frames_pos = [0] if max_start <= 0 else [
+        int(round(max_start * idx / max(max_frames - 1, 1))) for idx in range(max_frames)
+    ]
+    psd = [0.0] * (n // 2 + 1)
+    frames_ok = 0
+    for pos in frames_pos:
+        seg = samples[pos:pos + n]
+        if not seg:
+            continue
+        re = [float(seg[i]) * win[i] for i in range(n)]
+        # omitir silencios
+        frame_rms = math.sqrt(sum(v * v for v in re) / n + 1e-20)
+        if frame_rms < 1e-5:
+            continue
+        im = [0.0] * n
+        _fft_in_place(re, im)
+        for k in range(n // 2 + 1):
+            psd[k] += re[k] * re[k] + im[k] * im[k]
+        frames_ok += 1
+    if frames_ok == 0:
+        return {"rms": rms, "silent": True}
+    psd = [v / frames_ok for v in psd]
+    freqs = [k * sample_rate / n for k in range(n // 2 + 1)]
+    return {"rms": rms, "silent": False, "freqs": freqs, "psd": psd}
+
+
+def _spectral_profile(filepath, sample_rate, duration):
+    """
+    Decodifica un segmento con ffmpeg y calcula la densidad espectral media.
+    Usa numpy si está instalado; si no, FFT en Python puro (sin dependencias).
+    """
+    raw = _decode_mono_segment(filepath, sample_rate, duration)
+    if raw is None:
+        return None
+    try:
+        import numpy  # noqa: F401
+        return _spectral_profile_numpy(raw, sample_rate)
+    except Exception:
+        return _spectral_profile_python(raw, sample_rate)
+
+
+def _band_density(profile, lo, hi):
+    freqs = profile["freqs"]
+    psd = profile["psd"]
+    if hi <= lo:
+        return 0.0
+    total = 0.0
+    found = False
+    for f, p in zip(freqs, psd):
+        if lo <= f < hi:
+            total += float(p)
+            found = True
+    if not found:
+        return 0.0
+    return total / max(hi - lo, 1.0)
+
+
+def _estimate_cutoff_khz(profile, nyquist):
+    """Frecuencia aproximada donde la energía espectral cae a un acantilado."""
+    freqs = profile["freqs"]
+    psd = profile["psd"]
+    mid_vals = [
+        float(p) for f, p in zip(freqs, psd)
+        if 14000 <= f < min(18000, nyquist)
+    ]
+    if not mid_vals:
+        return 0.0
+    mid_vals.sort()
+    mid_level = mid_vals[len(mid_vals) // 2]
+    if mid_level <= 0:
+        return 0.0
+    threshold = mid_level * 0.02
+    band = 500.0
+    highest = 0.0
+    f = 8000.0
+    while f + band < nyquist * 0.99:
+        vals = [
+            float(p) for ff, p in zip(freqs, psd)
+            if f <= ff < f + band
+        ]
+        if vals and (sum(vals) / len(vals)) >= threshold:
+            highest = f + band / 2.0
+        f += band
+    return highest / 1000.0
+
+
+def detect_fake_flac(filepath, deep=True):
+    """
+    Audita si un archivo .flac es falso (no es FLAC, viene de códec con
+    pérdida, es 24-bit rellenado desde 16-bit o tiene corte espectral de
+    transcodificación / Hi-Res remuestreado).
+
+    Con deep=True realiza análisis espectral (ffmpeg + numpy si está, o FFT
+    en Python puro). Con deep=False solo revisa contenedor/codec y etiquetas
+    Vorbis (rápido).
+    """
+    path = str(filepath)
+    result = {
+        "path": path,
+        "name": os.path.basename(path),
+        "is_fake": False,
+        "is_suspicious": False,
+        "verdict": "ok",
+        "reasons": [],
+        "message": "",
+        "codec": "",
+        "sample_rate": 0,
+        "bits": 0,
+        "cutoff_khz": None,
+        "high_band_ratio": None,
+    }
+
+    if not os.path.isfile(path) or os.path.getsize(path) < 10000:
+        result.update(verdict="error", message="Archivo ausente, vacío o truncado")
+        return result
+
+    codec, sample_rate, bits, duration = _probe_audio_basic(path)
+    result.update(codec=codec, sample_rate=sample_rate, bits=bits)
+    if codec != "flac":
+        result["is_fake"] = True
+        result["reasons"].append(f"NO_ES_FLAC_REAL (codec={codec or 'desconocido'})")
+    else:
+        try:
+            with open(path, "rb") as fh:
+                magic = fh.read(4)
+            if magic != b"fLaC":
+                result["is_fake"] = True
+                result["reasons"].append("CABECERA_FLAC_INVALIDA")
+        except Exception:
+            pass
+
+    source_codec, fidelity, tag_marker = _read_lossy_tags(path)
+    if tag_marker:
+        result["is_fake"] = True
+        detail = f"SOURCE_CODEC={source_codec}" if source_codec else "AUDIO_FIDELITY"
+        if fidelity and not source_codec:
+            detail = "AUDIO_FIDELITY"
+        result["reasons"].append(f"{tag_marker} ({detail})")
+
+    if not result["is_fake"] and bits == 24 and _has_zero_low_bits_24(path):
+        result["is_fake"] = True
+        result["reasons"].append("24BIT_RELLENADO_DESDE_16BIT (bits bajos siempre 0)")
+
+    if deep and not result["is_fake"] and codec == "flac" and sample_rate > 0:
+        nyq = sample_rate / 2.0
+        cutoff = None
+        high_ratio = None
+        kind = "hires" if sample_rate >= 88200 else "cd"
+        profile = _spectral_profile(path, sample_rate, duration)
+        analysis_ok = False
+        if profile is None:
+            result["is_suspicious"] = True
+            result["reasons"].append("ESPECTRO_NO_ANALIZABLE")
+        elif profile.get("silent"):
+            result["is_suspicious"] = True
+            result["reasons"].append("SEGMENTO_SILENCIOSO_NO_VERIFICABLE")
+        else:
+            cutoff = _estimate_cutoff_khz(profile, nyq)
+            result["cutoff_khz"] = round(cutoff, 2)
+            if sample_rate >= 88200:
+                hi_lo = 24000.0
+                hi_hi = min(42000.0, nyq * 0.9)
+                high_ratio = _band_density(profile, hi_lo, hi_hi) / max(
+                    _band_density(profile, 17000.0, min(19000.0, nyq * 0.8)), 1e-20
+                )
+            else:
+                if sample_rate <= 44100:
+                    mid_lo, mid_hi = 17000.0, 19500.0
+                    top_lo, top_hi = 20000.0, min(21800.0, nyq * 0.99)
+                else:
+                    mid_lo, mid_hi = 17000.0, 20000.0
+                    top_lo, top_hi = 21500.0, min(23800.0, nyq * 0.99)
+                high_ratio = _band_density(profile, top_lo, top_hi) / max(
+                    _band_density(profile, mid_lo, mid_hi), 1e-20
+                )
+            analysis_ok = True
+
+        if analysis_ok and high_ratio is not None:
+            result["high_band_ratio"] = round(high_ratio, 4)
+            cut_text = f", corte ~{cutoff:.1f} kHz" if cutoff is not None else ""
+            if kind == "hires":
+                if high_ratio < 0.01 or (cutoff is not None and cutoff < 24.0):
+                    result["is_fake"] = True
+                    result["reasons"].append(
+                        f"HIRES_FALSO_O_REMUESTREADO (sin contenido real sobre 24 kHz{cut_text})"
+                    )
+                elif high_ratio < 0.02 or (cutoff is not None and cutoff < 30.0):
+                    result["is_suspicious"] = True
+                    result["reasons"].append(
+                        f"HIRES_SOSPECHOSO (poco contenido sobre 24 kHz, ratio {high_ratio:.3f}{cut_text})"
+                    )
+            else:
+                if high_ratio < 0.03 or (cutoff is not None and cutoff < 19.5):
+                    result["is_fake"] = True
+                    result["reasons"].append(
+                        f"CORTE_ESPECTRAL_LOSSY (ratio agudos {high_ratio:.3f}{cut_text})"
+                    )
+                elif high_ratio < 0.08 or (cutoff is not None and cutoff < 20.5):
+                    result["is_suspicious"] = True
+                    result["reasons"].append(
+                        f"AGUDOS_LIMITADOS_SOSPECHOSO (ratio {high_ratio:.3f}{cut_text})"
+                    )
+        elif not result["is_suspicious"]:
+            result["is_suspicious"] = True
+            result["reasons"].append("ESPECTRO_NO_ANALIZABLE")
+
+    if result["is_fake"]:
+        result["verdict"] = "falso"
+        result["message"] = "FLAC falso: " + "; ".join(result["reasons"])
+    elif result["is_suspicious"]:
+        result["verdict"] = "sospechoso"
+        result["message"] = "FLAC sospechoso: " + "; ".join(result["reasons"])
+    else:
+        result["verdict"] = "ok"
+        result["message"] = "FLAC nativo sin señales de pérdida detectadas"
+    return result
+
+
+def apply_vorbis_tags(filepath, artist, album, title, track_pos, track_total, year, genre, source_codec=None, audio_fidelity=None, source_provider=None, source_url=None):
     """
     Injects standardized Vorbis Comments using mutagen.flac.
     """
@@ -134,6 +585,10 @@ def apply_vorbis_tags(filepath, artist, album, title, track_pos, track_total, ye
             f["SOURCE_CODEC"] = [str(source_codec).upper()]
         if audio_fidelity:
             f["AUDIO_FIDELITY"] = [str(audio_fidelity)]
+        if source_provider:
+            f["LOSSLESS_SOURCE"] = [str(source_provider)]
+        if source_url:
+            f["SOURCE_URL"] = [str(source_url)]
         f.save()
         del f
         import gc
@@ -319,6 +774,134 @@ def audit_library_integrity(root_dir=None, check_audio_samples=False, progress_c
     }
 
     return result
+
+
+def audit_fake_flacs(root_dir=None, deep=False, progress_callback=None):
+    """
+    Audita todos los .flac de la biblioteca buscando FLAC falsos:
+    * Etiquetas que delatan origen con pérdida (SOURCE_CODEC/AUDIO_FIDELITY).
+    * Extensión .flac que no es contenedor FLAC real.
+    * 24-bit rellenado desde 16-bit (byte bajo siempre cero).
+    * Con deep=True: corte espectral de transcodificación / Hi-Res falso.
+    """
+    root = str(root_dir or config.get_library_root())
+    fakes = []
+    suspicious = []
+    errors = []
+    total = 0
+    ok = 0
+
+    if not os.path.isdir(root):
+        return {
+            "timestamp": datetime.now().isoformat(),
+            "root": root,
+            "deep": bool(deep),
+            "total_flac": 0,
+            "ok_count": 0,
+            "fake_count": 0,
+            "suspicious_count": 0,
+            "error_count": 1,
+            "fake_flacs": [],
+            "suspicious_flacs": [],
+            "errors": [{"path": root, "message": "La carpeta no existe"}],
+        }
+
+    for current_root, dirs, files in os.walk(root):
+        dirs[:] = sorted(
+            d for d in dirs
+            if not d.startswith((".", "_")) and d.lower() not in IGNORED_FOLDERS
+        )
+        for name in sorted(files):
+            if not name.lower().endswith(".flac"):
+                continue
+            filepath = os.path.join(current_root, name)
+            total += 1
+            try:
+                res = detect_fake_flac(filepath, deep=deep)
+            except Exception as exc:
+                res = {
+                    "path": filepath,
+                    "name": name,
+                    "verdict": "error",
+                    "is_fake": False,
+                    "is_suspicious": False,
+                    "reasons": [f"EXCEPCION_AUDITORIA: {exc}"],
+                    "message": f"Error auditando: {exc}",
+                }
+            if res.get("is_fake"):
+                fakes.append(res)
+            elif res.get("is_suspicious"):
+                suspicious.append(res)
+            elif res.get("verdict") == "error":
+                errors.append(res)
+            else:
+                ok += 1
+            if progress_callback and total % 100 == 0:
+                try:
+                    progress_callback(total)
+                except Exception:
+                    pass
+
+    return {
+        "timestamp": datetime.now().isoformat(),
+        "root": root,
+        "deep": bool(deep),
+        "total_flac": total,
+        "ok_count": ok,
+        "fake_count": len(fakes),
+        "suspicious_count": len(suspicious),
+        "error_count": len(errors),
+        "fake_flacs": fakes,
+        "suspicious_flacs": suspicious,
+        "errors": errors,
+    }
+
+
+def save_fake_flac_report(result, report_path=None):
+    """Escribe el informe legible de FLAC falsos/sospechosos detectados."""
+    if report_path is None:
+        report_path = os.path.join(str(result.get("root") or config.get_library_root()), "_FLAC_FALSOS_DETECTADOS.txt")
+    lines = [
+        "=" * 80,
+        "   SPOTIFLAC HI-RES ENGINE - INFORME DE AUDITORÍA DE FLAC FALSOS",
+        f"   Fecha: {result.get('timestamp')}",
+        f"   Carpeta auditada: {result.get('root')}",
+        f"   Modo: {'PROFUNDO (etiquetas + espectro)' if result.get('deep') else 'RÁPIDO (etiquetas / contenedor / 24-bit)'}",
+        f"   FLAC revisados: {result.get('total_flac', 0)}",
+        f"   FLAC falsos: {result.get('fake_count', 0)}",
+        f"   FLAC sospechosos: {result.get('suspicious_count', 0)}",
+        f"   Errores de lectura: {result.get('error_count', 0)}",
+        "=" * 80,
+        "",
+    ]
+    for group_title, key in (
+        ("FLAC FALSOS DETECTADOS", "fake_flacs"),
+        ("FLAC SOSPECHOSOS (revisar)", "suspicious_flacs"),
+        ("ERRORES DE LECTURA", "errors"),
+    ):
+        group = result.get(key) or []
+        if not group:
+            continue
+        lines.append("-" * 80)
+        lines.append(f"{group_title} ({len(group)}):")
+        lines.append("-" * 80)
+        for i, item in enumerate(group, 1):
+            lines.append(f"[{i:04d}] {item.get('path', '')}")
+            lines.append(f"       {item.get('message') or '; '.join(item.get('reasons') or [])}")
+            if item.get("cutoff_khz") is not None:
+                lines.append(
+                    f"       sample_rate={item.get('sample_rate')} bits={item.get('bits')} "
+                    f"corte≈{item.get('cutoff_khz')} kHz ratio_agudos={item.get('high_band_ratio')}"
+                )
+            lines.append("")
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(report_path)), exist_ok=True)
+        with open(report_path, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines))
+        return report_path
+    except Exception as exc:
+        print(f"[!] No se pudo guardar informe de FLAC falsos: {exc}")
+        return None
 
 
 def save_audit_report(audit_result, report_path=None):

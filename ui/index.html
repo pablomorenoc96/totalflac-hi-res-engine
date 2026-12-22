@@ -42,7 +42,7 @@
         <span>▶️</span> Abrir foobar2000
       </button>
       <div id="appVersionLabel" style="font-size: 11px; color: var(--text-muted); text-align: center;">
-        v2.0.0 • Zero Daemons
+        v2.1.0 • Solo FLAC sin pérdida
       </div>
     </div>
   </aside>
@@ -67,7 +67,7 @@
       </div>
 
       <div class="header-badges">
-        <span class="badge badge-hires">⭐ Hi-Res 24-bit Prioritario</span>
+        <span class="badge badge-hires">💿 Solo FLAC sin pérdida real</span>
         <span class="badge badge-audit">🛡️ ffmpeg 0 Errores</span>
       </div>
     </header>
@@ -108,7 +108,7 @@
             </button>
             <div class="quality-toggle">
               <span>Calidad:</span>
-              <strong style="color: #fbbf24;">⭐ Hi-Res / 💿 Lossless FLAC</strong>
+              <strong style="color: #fbbf24;">💿 FLAC real (sin conversión)</strong>
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@
               ⬜ Desmarcar
             </button>
             <button id="btnDownloadSelectedDisco" class="btn-gradient" onclick="downloadSelectedDiscography()">
-              ⚡ Descargar Seleccionados (0) en Hi-Res
+              ⚡ Descargar Seleccionados (0) solo FLAC real
             </button>
           </div>
         </div>
@@ -164,9 +164,9 @@
       <!-- Empty State Default -->
       <div id="emptySearchState" style="text-align: center; padding: 80px 20px;">
         <div style="font-size: 48px; margin-bottom: 16px;">💿</div>
-        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Descargador de Máxima Calidad</h3>
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Descargador FLAC sin pérdida real</h3>
         <p style="color: var(--text-muted); font-size: 14px; max-width: 500px; margin: 0 auto 24px;">
-          Pega un enlace de <strong>Spotify</strong>, <strong>Deezer</strong> o simplemente escribe <strong>Artista - Álbum</strong> en la barra superior para buscar metadatos y carátula oficial HD.
+          Pega un enlace de <strong>Spotify</strong>, <strong>Deezer</strong> o escribe <strong>Artista - Álbum</strong> en la barra superior.<br>Solo se guardan pistas con FLAC nativo sin pérdida real (Internet Archive o carpeta de entrada).
         </p>
         <div style="display: flex; gap: 10px; justify-content: center;">
           <button class="btn-foobar" onclick="document.getElementById('searchInput').value='Boris - ANOTHER NOISE'; searchAlbum();">
@@ -209,7 +209,7 @@
           <span class="stat-sub" id="statTracksSub">…</span>
         </div>
         <div class="stat-card">
-          <span class="stat-title">Fidelidad Hi-Res 24-bit</span>
+          <span class="stat-title">FLAC sin pérdida real</span>
           <span class="stat-number" style="color: #fbbf24;">…</span>
           <span class="stat-sub" style="color: #60a5fa;" id="statHiresSub">…</span>
         </div>
@@ -228,11 +228,14 @@
       <div class="banner-action-box" style="flex-wrap: wrap; gap: 16px;">
         <div class="banner-text" style="flex: 1; min-width: 280px;">
           <h3>Auditoría Acústica & Reparación de Integridad</h3>
-          <p>Detecta álbumes con solo carátula o sin audio, y descarga automáticamente sus pistas faltantes a máxima fidelidad (Hi-Res / FLAC Lossless).</p>
+          <p>Detecta álbumes con solo carátula o sin audio y descarga las pistas faltantes solo si hay FLAC nativo sin pérdida real (Internet Archive o carpeta local). Nunca convierte Opus/AAC a FLAC.</p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button class="btn-gradient" onclick="runIntegrityAudit()">
             🛡️ Ejecutar Auditoría
+          </button>
+          <button class="btn-gradient" onclick="runFakeFlacAudit()" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">
+            🔍 Auditar FLAC Falsos
           </button>
           <button class="btn-gradient" onclick="repairIncomplete(10)" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
             🔧 Reparar Lote (10 Álbumes)
@@ -267,12 +270,14 @@
 
         <div>
           <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">
-            Prioridad de Calidad
+            Política de Calidad
           </label>
           <select class="search-input" style="cursor: pointer;">
-            <option>⭐ Máxima Posible: Hi-Res 24-bit / Fallback FLAC 16-bit (Recomendado)</option>
-            <option>💿 Estricto Lossless 16-bit / 44.1 kHz (CD Quality)</option>
+            <option>💿 Estricto: solo FLAC nativo sin pérdida (16-bit CD / 24-bit Hi-Res)</option>
           </select>
+          <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 6px;">
+            Fuentes: Internet Archive (etree / Creative Commons) y FLAC propio en la carpeta de entrada.
+          </span>
         </div>
 
         <div>

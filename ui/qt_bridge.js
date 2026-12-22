@@ -24,6 +24,7 @@
       "open_foobar",
       "scan_library",
       "run_audit",
+      "audit_fake_flacs",
       "repair_incomplete_albums",
       "get_known_artists",
       "get_library_stats",

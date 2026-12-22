@@ -14,6 +14,29 @@ ICONS_DIR="$DATA_HOME/icons/hicolor"
 DESKTOP_FILE="$APPLICATIONS_DIR/spotiflac-hi-res-engine.desktop"
 SIZES=(16 24 32 48 64 128 256 512)
 
+# Acceso directo opcional en el escritorio del usuario (KDE/XFCE/GNOME)
+resolve_desktop_dir() {
+  if [[ -n "${XDG_DESKTOP_DIR:-}" ]]; then
+    echo "$XDG_DESKTOP_DIR"
+    return
+  fi
+  if command -v xdg-user-dir >/dev/null 2>&1; then
+    xdg-user-dir DESKTOP 2>/dev/null || true
+    return
+  fi
+  for d in "$HOME/Escritorio" "$HOME/Desktop"; do
+    if [[ -d "$d" ]]; then
+      echo "$d"
+      return
+    fi
+  done
+}
+DESKTOP_DIR="$(resolve_desktop_dir || true)"
+DESKTOP_SHORTCUT=""
+if [[ -n "$DESKTOP_DIR" && -d "$DESKTOP_DIR" && "$DESKTOP_DIR" != "$HOME" ]]; then
+  DESKTOP_SHORTCUT="$DESKTOP_DIR/SpotiFLAC-Hi-Res-Engine.desktop"
+fi
+
 refresh_caches() {
   if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database "$APPLICATIONS_DIR" >/dev/null 2>&1 || true
@@ -30,6 +53,7 @@ refresh_caches() {
 
 if [[ "${1:-}" == "--desinstalar" ]]; then
   rm -f "$DESKTOP_FILE"
+  [[ -n "$DESKTOP_SHORTCUT" ]] && rm -f "$DESKTOP_SHORTCUT"
   for size in "${SIZES[@]}"; do
     rm -f "$ICONS_DIR/${size}x${size}/apps/spotiflac-hi-res-engine.png"
   done
@@ -58,6 +82,10 @@ done
 sed "s|__APP_DIR__|$APP_DIR|g" \
   "$APP_DIR/assets/spotiflac-hi-res-engine.desktop" > "$DESKTOP_FILE"
 chmod 644 "$DESKTOP_FILE"
+if [[ -n "$DESKTOP_SHORTCUT" ]]; then
+  install -m 755 "$DESKTOP_FILE" "$DESKTOP_SHORTCUT"
+  gio set "$DESKTOP_SHORTCUT" metadata::trusted true >/dev/null 2>&1 || true
+fi
 
 chmod +x "$APP_DIR"/INICIAR_APP.sh \
   "$APP_DIR"/ACTUALIZAR_BIBLIOTECA.sh \
@@ -70,3 +98,4 @@ refresh_caches
 echo "[OK] Instalados iconos y lanzador de SpotiFLAC Hi-Res Engine"
 echo "     Lanzador: $DESKTOP_FILE"
 echo "     Iconos:   $ICONS_DIR/<tamaño>/apps/spotiflac-hi-res-engine.png"
+[[ -n "$DESKTOP_SHORTCUT" ]] && echo "     Escritorio: $DESKTOP_SHORTCUT"

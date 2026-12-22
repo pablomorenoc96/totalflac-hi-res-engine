@@ -29,7 +29,8 @@ def detect_genre_for_artist(artist_name):
 def main():
     print("=" * 80)
     print("   SPOTIFLAC HI-RES ENGINE - DESCARGADOR INTERACTIVO (1 CLIC)")
-    print("   Prioridad 1: Hi-Res 24-bit / Prioridad 2: Lossless FLAC 16-bit")
+    print("   Solo FLAC nativo sin pérdida real: 16-bit CD / 24-bit Hi-Res")
+    print("   Fuentes: Internet Archive (etiqueta permitida) y carpeta local de entrada")
     print("   Auditoría Acústica ffmpeg (0 Errores) + Carátula 1000x1000 HD")
     print("=" * 80)
 
@@ -102,8 +103,10 @@ def main():
     if lossless_count > 0:
         detalles.append(f"{lossless_count} Lossless CD Nativo")
     if streaming_count > 0:
-        detalles.append(f"{streaming_count} Audio Oficial HQ (Opus/AAC en FLAC 16-bit)")
+        detalles.append(f"{streaming_count} pista(s) con etiqueta no estándar")
     print(f"Calidad Real: {', '.join(detalles) if detalles else str(success) + ' pistas'}")
+    if success < total_tracks:
+        print(f"Sin fuente FLAC sin pérdida: {total_tracks - success} pista(s). No se convirtió audio con pérdida.")
     print(f"Destino: {target_dir}")
     print("=" * 80)
 

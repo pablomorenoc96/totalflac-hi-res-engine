@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.1.0 — 2026-12-22
+
+Descarga estricta de FLAC sin pérdida real, sin conversiones de fuentes con pérdida.
+
+### Añadido
+- **Motor lossless real** (`core/lossless_sources.py` + `core/engine.py`):
+  - Búsqueda y descarga de FLAC nativo desde **Internet Archive** (colección `etree` / Live Music Archive o licencias Creative Commons / dominio público), con validación de artista, título, licencia y calidad.
+  - Importación de **FLAC propio** desde carpeta local de entrada (`lossless_inbox`, `SPOTIFLAC_LOSSLESS_INBOX` o `_ENTRADA_DESCARGAS`).
+  - Verificación con `ffprobe` (codec FLAC nativo) y decodificación completa con `ffmpeg` (0 errores) antes de aceptar el archivo.
+  - Etiquetas de trazabilidad: `SOURCE_CODEC=FLAC`, `LOSSLESS_SOURCE` y `SOURCE_URL`; `AUDIO_FIDELITY` indica la resolución real (16-bit CD o 24-bit Hi-Res).
+- **Editor de configuración**: `get_lossless_inbox_dirs()` y variable `SPOTIFLAC_LOSSLESS_INBOX`.
+- **Auditoría anti-FLAC-falso** (`core/auditor.py`, `auditar_flac_falsos.py` y botón `🔍 Auditar FLAC Falsos`):
+  - Detecta etiquetas de origen con pérdida (`SOURCE_CODEC=OPUS/AAC/MP3/...`, `AUDIO_FIDELITY` de streaming/transcodificación), extensiones `.flac` que no son FLAC real y 24-bit rellenado desde 16-bit.
+  - Análisis espectral (numpy si está; FFT en Python puro como respaldo) para detectar transcodificaciones sin etiqueta con corte de agudos (~16–20 kHz) y Hi-Res falso remuestreado sin contenido real sobre 24 kHz.
+  - Informe `_FLAC_FALSOS_DETECTADOS.txt`; nunca borra ni mueve archivos.
+  - El motor aplica esta auditoría automáticamente a cada pista antes de aceptarla; si es falsa o sospechosa la descarta y devuelve `Sin fuente FLAC sin pérdida`.
+- Pruebas automáticas del motor lossless: 39 pruebas en total (rechazo de transcodificados etiquetados y sin etiqueta, detección de Hi-Res falso y 24-bit rellenado, importación local 16-bit y 24-bit/96 kHz, filtro de licencia/artista en Internet Archive, CLI de auditoría, ausencia total de `yt-dlp` en la descarga).
+
+### Cambiado
+- **Sin conversión con pérdida**: el motor ya no usa YouTube/`yt-dlp` para bajar audio ni convierte Opus/AAC/MP3 a FLAC. Si no hay FLAC nativo real, devuelve `Sin fuente FLAC sin pérdida` y no crea ningún archivo falso.
+- **Interfaz y scripts**: mensajes y estados honestos (`💿 Lossless CD`, `⭐ Hi-Res Master`, `❌ Sin fuente FLAC sin pérdida`); resumen de descarga con pistas completadas y pendientes sin fuente; scripts heredados de conversión de YouTube deshabilitados.
+- `actualizar_biblioteca.py` delega la descarga en el motor estricto y `download_album` ya no descarga álbumes completos desde YouTube.
+- `requirements.txt` sin `yt-dlp` para la aplicación principal.
+
 ## 2.0.0 — 2026-12-22
 
 Primera versión multiplataforma (Linux + Windows) con base sólida y sin procesos residentes.

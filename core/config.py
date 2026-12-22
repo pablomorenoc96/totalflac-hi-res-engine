@@ -82,6 +82,26 @@ def get_quarantine_resolved_dir():
     return _path_value(load_config().get("quarantine_resolved_dir"), get_library_root() / "_CUARENTENA_RESUELTA")
 
 
+def get_lossless_inbox_dirs():
+    """
+    Carpetas donde el usuario puede dejar FLAC sin pérdida propios
+    (compras, copias de CD, descargas legítimas) para que la app los importe.
+    Por defecto: <biblioteca>/_ENTRADA_DESCARGAS.
+    Configurable con SPOTIFLAC_LOSSLESS_INBOX (separado por os.pathsep) o
+    config.json -> "lossless_inbox": "ruta" | ["ruta1", "ruta2"].
+    """
+    raw = os.environ.get("SPOTIFLAC_LOSSLESS_INBOX")
+    if raw is None:
+        raw = load_config().get("lossless_inbox")
+    items = []
+    if isinstance(raw, (list, tuple)):
+        items = [str(item) for item in raw if item]
+    elif raw:
+        items = [part for part in str(raw).split(os.pathsep) if part]
+    dirs = [_path_value(item, get_entrada_dir()) for item in items]
+    return dirs or [get_entrada_dir()]
+
+
 def get_stats_cache_file():
     raw = os.environ.get("SPOTIFLAC_STATS_CACHE")
     if raw:
@@ -149,3 +169,36 @@ def get_player_command():
 def get_effective_library_root():
     """Alias corto para pruebas y código nuevo."""
     return get_library_root()
+
+
+def get_ytdlp_config_file():
+    """Archivo de configuración opcional de yt-dlp para Linux."""
+    env = os.environ.get("SPOTIFLAC_YTDLP_CONFIG")
+    if env:
+        return Path(env).expanduser()
+    if sys.platform == "win32":
+        return None
+    base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
+    return Path(base) / "spotiflac-hi-res-engine" / "yt-dlp.conf"
+
+
+def get_ytdlp_base_args():
+    """
+    Argumentos comunes para yt-dlp.
+
+    En Windows se conserva el comportamiento actual (yt-dlp lee yt-dlp.conf de
+    su carpeta local). En Linux se ignora esa configuración para no cargar
+    rutas de Windows (node.exe, perfil de Firefox de Windows) que hacían fallar
+    todas las descargas desde /mnt/d/MUSICA. Se puede usar una configuración
+    propia de Linux en ~/.config/spotiflac-hi-res-engine/yt-dlp.conf.
+    """
+    if sys.platform == "win32":
+        return []
+    args = ["--ignore-config"]
+    conf = get_ytdlp_config_file()
+    if conf is not None and conf.is_file():
+        args.extend(["--config-locations", str(conf)])
+    else:
+        # Resolvedor de retos de YouTube; node se detecta desde el PATH de Linux.
+        args.extend(["--remote-components", "ejs:github"])
+    return args

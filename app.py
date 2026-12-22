@@ -261,6 +261,7 @@ class SpotiFLACBridge(QObject):
                     download_cover(cover_url, cover_path)
 
             completed = 0
+            failed = 0
             for idx, t in enumerate(tracks):
                 pos = t.get("track_position", idx + 1)
                 t_title = t.get("title", "")
@@ -285,12 +286,13 @@ class SpotiFLACBridge(QObject):
                         f"{idx}, {total}, 'completed', {json.dumps(str(label))}, {end_pct});"
                     )
                 else:
+                    failed += 1
                     self._emit_js(
                         "window.onTrackProgress("
-                        f"{idx}, {total}, 'failed', 'Fallo', {end_pct});"
+                        f"{idx}, {total}, 'failed', {json.dumps(str(label))}, {end_pct});"
                     )
 
-            result = {"success": True, "completed": completed, "total": total}
+            result = {"success": True, "completed": completed, "failed": failed, "total": total}
         except Exception as exc:
             result = {"success": False, "error": str(exc)}
         finally:
@@ -391,6 +393,28 @@ class SpotiFLACBridge(QObject):
                 "partial_count": len(res["partial_albums"]),
                 "corrupted_count": len(res["corrupted_tracks"]),
                 "sample_incompletes": res["incomplete_albums"][:30],
+            }
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+    @pyqtSlot(result="QVariant")
+    def audit_fake_flacs(self):
+        """Auditoría rápida de FLAC falsos (etiquetas, contenedor y 24-bit)."""
+        from core.auditor import audit_fake_flacs, save_fake_flac_report
+        try:
+            root = str(config.get_library_root())
+            res = audit_fake_flacs(root, deep=False)
+            report_path = save_fake_flac_report(res)
+            return {
+                "success": True,
+                "total_flac": res["total_flac"],
+                "ok_count": res["ok_count"],
+                "fake_count": res["fake_count"],
+                "suspicious_count": res["suspicious_count"],
+                "error_count": res["error_count"],
+                "report_path": report_path or "",
+                "sample_fakes": res["fake_flacs"][:20],
+                "sample_suspicious": res["suspicious_flacs"][:20],
             }
         except Exception as e:
             return {"success": False, "error": str(e)}

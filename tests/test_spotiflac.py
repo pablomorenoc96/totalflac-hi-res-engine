@@ -49,6 +49,54 @@ def make_flac(path, seconds=2.0, sample_rate=44100, bits=16, freq=660):
     return path
 
 
+def make_lowpass_fake_flac(path, seconds=2.0, cutoff_hz=16000, sample_rate=44100):
+    """FLAC sintético que simula una conversión con pérdida (corte espectral)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-v", "error", "-y",
+            "-f", "lavfi", "-i",
+            f"anoisesrc=color=pink:duration={seconds}:sample_rate={sample_rate}",
+            "-af", f"lowpass=f={cutoff_hz}:poles=2",
+            "-c:a", "flac", "-sample_fmt", "s16", str(path),
+        ],
+        check=True, capture_output=True,
+    )
+    return path
+
+
+def make_fake_hires_flac(path, seconds=2.0):
+    """Simula 44.1 kHz con corte en 19 kHz reemuestreado como falso Hi-Res 24/96."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-v", "error", "-y",
+            "-f", "lavfi", "-i",
+            f"anoisesrc=color=pink:duration={seconds}:sample_rate=44100",
+            "-af", "lowpass=f=19000:poles=2,aresample=96000",
+            "-c:a", "flac", "-sample_fmt", "s32", str(path),
+        ],
+        check=True, capture_output=True,
+    )
+    return path
+
+
+def make_padded_24_flac(path, seconds=2.0):
+    """Simula un FLAC 24-bit que en realidad es un FLAC 16-bit rellenado."""
+    path = Path(path)
+    src = make_flac(path.parent / (path.stem + "_src16.flac"), seconds=seconds, bits=16)
+    subprocess.run(
+        [
+            "ffmpeg", "-v", "error", "-y", "-i", str(src),
+            "-c:a", "flac", "-sample_fmt", "s32", str(path),
+        ],
+        check=True, capture_output=True,
+    )
+    return path
+
+
 def touch_cover(album_dir, name="cover.jpg"):
     album_dir = Path(album_dir)
     album_dir.mkdir(parents=True, exist_ok=True)
@@ -69,12 +117,15 @@ class TempEnvMixin:
         self.lib.mkdir()
         self.cfg_file = self.tmp / "config.json"
         self.cache_file = self.tmp / "stats.json"
+        self.inbox = self.tmp / "inbox"
+        self.inbox.mkdir()
         self.env_patch = mock.patch.dict(
             os.environ,
             {
                 "SPOTIFLAC_LIBRARY": str(self.lib),
                 "SPOTIFLAC_CONFIG": str(self.cfg_file),
                 "SPOTIFLAC_STATS_CACHE": str(self.cache_file),
+                "SPOTIFLAC_LOSSLESS_INBOX": str(self.inbox),
             },
             clear=False,
         )
@@ -117,6 +168,12 @@ class TestConfig(TempEnvMixin, unittest.TestCase):
         self.cfg_file.write_text("{esto no es json", encoding="utf-8")
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(config.get_library_root(), self.lib)
+
+    def test_buzon_lossless_configurable_por_entorno(self):
+        custom = self.tmp / "entrada-lossless"
+        custom.mkdir()
+        with mock.patch.dict(os.environ, {"SPOTIFLAC_LOSSLESS_INBOX": str(custom)}):
+            self.assertEqual(config.get_lossless_inbox_dirs(), [custom])
 
 
 class TestAuditoria(TempEnvMixin, unittest.TestCase):
@@ -178,6 +235,109 @@ class TestAuditoria(TempEnvMixin, unittest.TestCase):
         self.assertIn("Lossless Nativo", label24)
         self.assertEqual((bits16, sr16), (16, 44100))
         self.assertEqual((bits24, sr24), (24, 96000))
+
+    def test_detecta_flac_falso_con_etiqueta_de_origen_opus(self):
+        import core.auditor as auditor
+        from mutagen.flac import FLAC
+
+        fake = self.tmp / "etiquetado_opus.flac"
+        make_flac(fake, seconds=2.0, bits=16)
+        tags = FLAC(fake)
+        tags["SOURCE_CODEC"] = ["OPUS"]
+        tags["AUDIO_FIDELITY"] = ["🎧 Opus 133k @ 48.0 kHz (Audio Oficial → FLAC 16-bit)"]
+        tags.save()
+
+        res = auditor.detect_fake_flac(fake, deep=False)
+        self.assertTrue(res["is_fake"], res)
+        self.assertEqual(res["verdict"], "falso")
+        self.assertTrue(any("TAG_ORIGEN" in r or "TAG_FIDELIDAD" in r for r in res["reasons"]), res["reasons"])
+
+    def test_detecta_flac_falso_sin_etiqueta_por_corte_espectral(self):
+        import core.auditor as auditor
+
+        fake = make_lowpass_fake_flac(self.tmp / "sin_etiqueta_lossy.flac", seconds=2.0, cutoff_hz=16000)
+        res = auditor.detect_fake_flac(fake, deep=True)
+        self.assertTrue(res["is_fake"], res)
+        self.assertIn("CORTE_ESPECTRAL_LOSSY", " ".join(res["reasons"]))
+
+    def test_detecta_hires_falso_remuestreado_y_24bit_rellenado(self):
+        import core.auditor as auditor
+
+        fake_hires = make_fake_hires_flac(self.tmp / "falso_hires.flac", seconds=2.0)
+        res_h = auditor.detect_fake_flac(fake_hires, deep=True)
+        self.assertTrue(res_h["is_fake"], res_h)
+        self.assertIn("HIRES_FALSO", " ".join(res_h["reasons"]))
+
+        padded = make_padded_24_flac(self.tmp / "falso_24bit.flac", seconds=2.0)
+        res_p = auditor.detect_fake_flac(padded, deep=False)
+        self.assertTrue(res_p["is_fake"], res_p)
+        self.assertIn("24BIT_RELLENADO", " ".join(res_p["reasons"]))
+
+    def test_analisis_espectral_funciona_sin_numpy(self):
+        import core.auditor as auditor
+
+        fake = make_lowpass_fake_flac(self.tmp / "fallback_sin_numpy.flac", seconds=2.0, cutoff_hz=16000)
+        with mock.patch.dict(sys.modules, {"numpy": None}):
+            res = auditor.detect_fake_flac(fake, deep=True)
+        self.assertTrue(res["is_fake"], res)
+        self.assertIn("CORTE_ESPECTRAL_LOSSY", " ".join(res["reasons"]))
+
+    def test_flac_nativo_real_no_se_marca_falso(self):
+        import core.auditor as auditor
+
+        real16 = make_flac(self.tmp / "nativo_ok16.flac", seconds=2.0, bits=16, sample_rate=44100)
+        real24 = make_flac(self.tmp / "nativo_ok24.flac", seconds=1.0, bits=24, sample_rate=96000)
+        self.assertFalse(auditor.detect_fake_flac(real16, deep=True)["is_fake"])
+        self.assertFalse(auditor.detect_fake_flac(real24, deep=True)["is_fake"])
+
+    def test_auditoria_flac_falsos_genera_informe_y_no_borra_nada(self):
+        import core.auditor as auditor
+        from mutagen.flac import FLAC
+
+        scan_dir = self.tmp / "scan-flac"
+        scan_dir.mkdir()
+        real = make_flac(scan_dir / "real.flac", seconds=2.0, bits=16)
+        fake = make_flac(scan_dir / "falso.flac", seconds=2.0, bits=16)
+        tags = FLAC(fake)
+        tags["SOURCE_CODEC"] = ["AAC"]
+        tags["AUDIO_FIDELITY"] = ["AAC 128k Streaming HQ → FLAC 16-bit"]
+        tags.save()
+
+        result = auditor.audit_fake_flacs(scan_dir, deep=False)
+        self.assertEqual(result["total_flac"], 2)
+        self.assertEqual(result["ok_count"], 1)
+        self.assertEqual(result["fake_count"], 1)
+        self.assertEqual(os.path.basename(result["fake_flacs"][0]["path"]), "falso.flac")
+        self.assertTrue(real.exists() and fake.exists(), "La auditoría no debe borrar archivos")
+
+        report = auditor.save_fake_flac_report(result, scan_dir / "informe.txt")
+        self.assertTrue(Path(report).is_file())
+        text = Path(report).read_text(encoding="utf-8")
+        self.assertIn("FLAC falsos: 1", text)
+        self.assertIn("falso.flac", text)
+
+    def test_cli_auditar_flac_falsos_detecta_y_devuelve_codigo_1(self):
+        import core.auditor as auditor  # noqa: F401
+        from mutagen.flac import FLAC
+
+        scan_dir = self.tmp / "cli-fake"
+        scan_dir.mkdir()
+        fake = make_flac(scan_dir / "fake_cli.flac", seconds=2.0, bits=16)
+        tags = FLAC(fake)
+        tags["SOURCE_CODEC"] = ["OPUS"]
+        tags.save()
+
+        proc = subprocess.run(
+            [
+                sys.executable, str(ROOT / "auditar_flac_falsos.py"),
+                "--ruta", str(scan_dir), "--rapido", "--json", "--sin-informe",
+            ],
+            capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(proc.returncode, 1, proc.stderr + proc.stdout)
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["fake_count"], 1)
+        self.assertEqual(data["total_flac"], 1)
 
     def test_compute_library_stats_cuenta_hires_real(self):
         import core.auditor as auditor
@@ -379,17 +539,18 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
         self.assertNotIn("630+", html)
         self.assertNotIn("74.4", html)
 
-    def test_version_2_0_0_coherente_en_codigo_ui_docs(self):
+    def test_version_2_1_0_coherente_en_codigo_ui_docs(self):
         from core import __version__
-        self.assertEqual(__version__, "2.0.0")
+        self.assertEqual(__version__, "2.1.0")
         html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("v2.0.0", html)
+        self.assertIn("v2.1.0", html)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("2.0.0", readme)
+        self.assertIn("2.1.0", readme)
         self.assertIn("PyQt6", readme)
         self.assertIn("instalar_linux.sh", readme)
+        self.assertIn("lossless_inbox", readme)
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertIn("2.0.0", changelog)
+        self.assertIn("2.1.0", changelog)
 
     def test_iconos_existen_con_tamanos_reales(self):
         import struct
@@ -443,6 +604,8 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
         env = dict(os.environ)
         env["HOME"] = str(fake_home)
         env["XDG_DATA_HOME"] = str(data_home)
+        env["XDG_DESKTOP_DIR"] = str(fake_home / "Escritorio")
+        (fake_home / "Escritorio").mkdir()
 
         proc = subprocess.run(
             ["bash", str(ROOT / "instalar_linux.sh")],
@@ -460,6 +623,9 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
         for size in (16, 24, 32, 48, 64, 128, 256, 512):
             icon = data_home / "icons" / "hicolor" / f"{size}x{size}" / "apps" / "spotiflac-hi-res-engine.png"
             self.assertTrue(icon.is_file(), f"No se instaló icono {size}")
+        shortcut = fake_home / "Escritorio" / "SpotiFLAC-Hi-Res-Engine.desktop"
+        self.assertTrue(shortcut.is_file(), "No se creó el acceso directo del escritorio")
+        self.assertTrue(os.access(shortcut, os.X_OK))
 
         proc = subprocess.run(
             ["bash", str(ROOT / "instalar_linux.sh"), "--desinstalar"],
@@ -470,9 +636,220 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
         self.assertFalse(desktop_file.exists())
+        self.assertFalse(shortcut.exists())
         self.assertFalse(
             (data_home / "icons" / "hicolor" / "256x256" / "apps" / "spotiflac-hi-res-engine.png").exists()
         )
+
+    def test_ytdlp_en_linux_ignora_config_de_windows(self):
+        args = config.get_ytdlp_base_args()
+        self.assertIn("--ignore-config", args)
+        self.assertNotIn("C:\\", " ".join(args))
+        self.assertNotIn("node.exe", " ".join(args).lower())
+
+    def test_ytdlp_detecta_codec_lossy_y_no_lo_disfraza_de_hires(self):
+        # Un FLAC 16-bit convertido desde Opus debe etiquetarse como conversión.
+        from core.auditor import inspect_audio
+
+        sample = make_flac(self.tmp / "probe.flac", seconds=1.0, bits=16)
+        valid, label, bits, sr = inspect_audio(
+            sample,
+            is_native_lossless=False,
+            stream_codec="opus",
+            stream_abr="133.4",
+        )
+        self.assertTrue(valid)
+        self.assertEqual(bits, 16)
+        self.assertIn("Opus", label)
+        self.assertIn("FLAC 16-bit", label)
+        self.assertNotIn("Hi-Res", label)
+
+
+class TestLosslessReal(TempEnvMixin, unittest.TestCase):
+    def test_motor_no_convierte_ni_inventa_flac_sin_fuente_lossless(self):
+        import core.engine as engine
+
+        target = self.lib / "Rock & Classic Rock" / "Artista" / "[2024] Album"
+        with mock.patch.object(engine, "find_local_candidates", return_value=[]), \
+             mock.patch.object(engine, "find_archive_candidates", return_value=[]), \
+             mock.patch.object(engine.subprocess, "run", side_effect=AssertionError("No debe invocar yt-dlp/ffmpeg")):
+            ok, label = engine.download_single_track(
+                "Artista", "Album", "Tema", 1, 1, "2024", "Rock & Classic Rock",
+                str(target), staging_dir=str(self.tmp / "staging"),
+            )
+        self.assertFalse(ok)
+        self.assertEqual(label, engine.NO_LOSSLESS_LABEL)
+        self.assertFalse(list(target.glob("*.flac")))
+
+    def test_motor_importa_flac_nativo_local_y_conserva_calidad_real(self):
+        import core.engine as engine
+        from mutagen.flac import FLAC
+
+        src = make_flac(self.inbox / "Artista - Tema.flac", seconds=2.0, bits=16, sample_rate=44100)
+        f = FLAC(src)
+        f["artist"] = ["Artista"]
+        f["title"] = ["Tema"]
+        f.save()
+
+        target = self.lib / "Rock & Classic Rock" / "Artista" / "[2024] Album"
+        ok, label = engine.download_single_track(
+            "Artista", "Album", "Tema", 1, 1, "2024", "Rock & Classic Rock",
+            str(target), staging_dir=str(self.tmp / "staging"),
+        )
+        self.assertTrue(ok, label)
+        self.assertIn("Lossless Nativo", label)
+        final = target / "01 - Artista - Tema.flac"
+        self.assertTrue(final.is_file())
+        self.assertTrue(src.is_file(), "El original del usuario no debe borrarse")
+        tags = FLAC(final)
+        self.assertEqual(tags.get("SOURCE_CODEC"), ["FLAC"])
+        self.assertEqual(tags.get("LOSSLESS_SOURCE"), ["Carpeta local"])
+        self.assertEqual(tags.get("TITLE"), ["Tema"])
+
+    def test_motor_detecta_hires_24bit_real_sin_recodificar(self):
+        import core.engine as engine
+        from mutagen.flac import FLAC
+
+        src = make_flac(self.inbox / "Artista - Tema HiRes.flac", seconds=1.0, bits=24, sample_rate=96000)
+        f = FLAC(src)
+        f["artist"] = ["Artista"]
+        f["title"] = ["Tema HiRes"]
+        f.save()
+        target = self.lib / "Electronic & Synthwave" / "Artista" / "[2025] Album HiRes"
+        ok, label = engine.download_single_track(
+            "Artista", "Album HiRes", "Tema HiRes", 1, 1, "2025", "Electronic & Synthwave",
+            str(target), staging_dir=str(self.tmp / "staging"),
+        )
+        self.assertTrue(ok, label)
+        self.assertIn("Hi-Res Master", label)
+        final = FLAC(target / "01 - Artista - Tema HiRes.flac")
+        self.assertEqual(final.info.bits_per_sample, 24)
+        self.assertEqual(final.info.sample_rate, 96000)
+
+    def test_motor_rechaza_flac_transcodificado_desde_opus(self):
+        import core.engine as engine
+        from mutagen.flac import FLAC
+
+        fake = self.inbox / "Artista - Tema Falso.flac"
+        make_flac(fake, seconds=2.0, bits=16)
+        f = FLAC(fake)
+        f["artist"] = ["Artista"]
+        f["title"] = ["Tema Falso"]
+        f["SOURCE_CODEC"] = ["OPUS"]
+        f["AUDIO_FIDELITY"] = ["🎧 Opus 133k @ 48.0 kHz (Audio Oficial → FLAC 16-bit)"]
+        f.save()
+
+        target = self.lib / "Rock & Classic Rock" / "Artista" / "[2024] Album"
+        with mock.patch.object(engine, "find_archive_candidates", return_value=[]):
+            ok, label = engine.download_single_track(
+                "Artista", "Album", "Tema Falso", 1, 1, "2024", "Rock & Classic Rock",
+                str(target), staging_dir=str(self.tmp / "staging"),
+            )
+        self.assertFalse(ok)
+        self.assertEqual(label, engine.NO_LOSSLESS_LABEL)
+        self.assertFalse((target / "01 - Artista - Tema Falso.flac").exists())
+
+    def test_archivo_existente_transcodificado_no_se_da_por_bueno_ni_se_borra(self):
+        import core.engine as engine
+        from mutagen.flac import FLAC
+
+        target = self.lib / "Rock & Classic Rock" / "Artista" / "[2024] Album"
+        target.mkdir(parents=True)
+        final = target / "01 - Artista - Tema.flac"
+        make_flac(final, seconds=2.0, bits=16)
+        f = FLAC(final)
+        f["SOURCE_CODEC"] = ["OPUS"]
+        f["AUDIO_FIDELITY"] = ["🎧 Opus 133k @ 48.0 kHz (Audio Oficial → FLAC 16-bit)"]
+        f.save()
+        before = final.read_bytes()
+        with mock.patch.object(engine, "find_local_candidates", return_value=[]), \
+             mock.patch.object(engine, "find_archive_candidates", return_value=[]):
+            ok, label = engine.download_single_track(
+                "Artista", "Album", "Tema", 1, 1, "2024", "Rock & Classic Rock",
+                str(target), staging_dir=str(self.tmp / "staging"),
+            )
+        self.assertFalse(ok)
+        self.assertEqual(label, engine.NO_LOSSLESS_LABEL)
+        self.assertTrue(final.is_file())
+        self.assertEqual(final.read_bytes(), before)
+
+    def test_motor_rechaza_flac_local_falso_sin_etiqueta_por_espectro(self):
+        import core.engine as engine
+        from mutagen.flac import FLAC
+
+        src = make_lowpass_fake_flac(self.inbox / "Artista - Tema Sospechoso.flac", seconds=2.0, cutoff_hz=16000)
+        tags = FLAC(src)
+        tags["artist"] = ["Artista"]
+        tags["title"] = ["Tema Sospechoso"]
+        tags.save()
+        target = self.lib / "Rock & Classic Rock" / "Artista" / "[2024] Album"
+        with mock.patch.object(engine, "find_archive_candidates", return_value=[]):
+            ok, label = engine.download_single_track(
+                "Artista", "Album", "Tema Sospechoso", 1, 1, "2024", "Rock & Classic Rock",
+                str(target), staging_dir=str(self.tmp / "staging"),
+            )
+        self.assertFalse(ok)
+        self.assertEqual(label, engine.NO_LOSSLESS_LABEL)
+        self.assertFalse((target / "01 - Artista - Tema Sospechoso.flac").exists())
+        self.assertTrue(src.exists(), "El original del usuario no debe borrarse")
+
+    def test_archive_filtra_licencia_artista_y_prioriza_flac_nativo(self):
+        import core.lossless_sources as ls
+
+        ls.clear_caches()
+        metadata = {
+            "bien": {
+                "metadata": {
+                    "title": "Artista - Album",
+                    "creator": "Artista",
+                    "collection": ["opensource_audio"],
+                    "licenseurl": "https://creativecommons.org/licenses/by/4.0/",
+                },
+                "files": [
+                    {"name": "Artista - Tema.mp3", "format": "VBR MP3", "title": "Tema", "artist": "Artista", "size": "1000"},
+                    {"name": "Artista - Tema.flac", "format": "24bit Flac", "title": "Tema", "artist": "Artista", "size": "20000"},
+                ],
+            },
+            "sin_licencia": {
+                "metadata": {"title": "Tema", "creator": "Artista", "collection": ["opensource_audio"]},
+                "files": [
+                    {"name": "Tema.flac", "format": "Flac", "title": "Tema", "artist": "Artista", "size": "20000"},
+                ],
+            },
+            "otro_artista": {
+                "metadata": {
+                    "title": "Tema",
+                    "creator": "Otro Artista",
+                    "licenseurl": "https://creativecommons.org/licenses/by/4.0/",
+                },
+                "files": [
+                    {"name": "Tema.flac", "format": "Flac", "title": "Tema", "artist": "Otro Artista", "size": "20000"},
+                ],
+            },
+        }
+        docs = [{"identifier": key} for key in metadata]
+        fake_search = lambda query, rows=8: docs
+        fake_meta = lambda ident: metadata[ident]
+        with mock.patch.object(ls, "search_archive_items", side_effect=fake_search), \
+             mock.patch.object(ls, "fetch_archive_metadata", side_effect=fake_meta):
+            candidates = ls.find_archive_candidates("Artista", "Album", "Tema")
+        self.assertEqual(len(candidates), 1, candidates)
+        cand = candidates[0]
+        self.assertEqual(cand["identifier"], "bien")
+        self.assertEqual(cand["filename"], "Artista - Tema.flac")
+        self.assertEqual(cand["bits"], 24)
+        self.assertEqual(cand["provider"], "Internet Archive")
+        self.assertIn("Artista%20-%20Tema.flac", cand["url"])
+
+        url = ls.archive_download_url("id con espacio", "Carpeta/Espresso Brown (Lluvia).flac")
+        self.assertIn("id%20con%20espacio", url)
+        self.assertIn("Espresso%20Brown%20%28Lluvia%29.flac", url)
+
+    def test_engine_sin_ytdlp_en_codigo_de_descarga(self):
+        engine_src = (ROOT / "core" / "engine.py").read_text(encoding="utf-8")
+        self.assertNotIn("yt-dlp", engine_src)
+        self.assertNotIn("--audio-format", engine_src)
+        self.assertIn("find_archive_candidates", engine_src)
 
 
 if __name__ == "__main__":

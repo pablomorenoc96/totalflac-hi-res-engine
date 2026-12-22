@@ -1,9 +1,10 @@
 r"""
 SPOTIFLAC HI-RES ENGINE - MONITOR Y ACTUALIZADOR DE BIBLIOTECA AUTOMÁTICO (1 CLIC)
 ===================================================================================
-* Prioriza siempre MÁXIMA CALIDAD (Hi-Res 24-bit / 48-192 kHz).
-* Fallback automático a MÍNIMO LOSSLESS (FLAC 16-bit / 44.1 kHz, calidad CD).
-* Rechazo absoluto de pistas corruptas, cortadas o lossy (auditoría ffmpeg 0 errores).
+* Descarga SOLO FLAC nativo sin pérdida real (16-bit CD / 24-bit Hi-Res).
+* Fuentes: carpeta local de entrada (FLAC propio) e Internet Archive (etree / CC).
+* Nunca convierte Opus/AAC/MP3 a FLAC ni inventa archivos Hi-Res.
+* Rechazo absoluto de pistas corruptas, cortadas o sin fuente lossless real.
 * Integración bidireccional:
     1. Procesa, audita y organiza descargas entrantes de SpotiFLAC (D:\MUSICA\Album).
     2. Escanea toda la biblioteca (630+ artistas) en paralelo con anclaje de discografía.
@@ -148,7 +149,7 @@ def save_cache(cache):
         print(f"[!] Error guardando cache: {e}")
 
 # =============================================================================
-# MOTOR DE AUDITORÍA DE CALIDAD Y RESOLUCIÓN (MÁXIMA CALIDAD / LOSSLESS MÍNIMO)
+# MOTOR DE AUDITORÍA DE CALIDAD Y RESOLUCIÓN (SOLO FLAC NATIVO SIN PÉRDIDA)
 # =============================================================================
 
 def inspect_and_verify_audio(filepath, is_native_lossless=None, stream_codec=None, stream_abr=None):
@@ -156,7 +157,7 @@ def inspect_and_verify_audio(filepath, is_native_lossless=None, stream_codec=Non
     1. Decodifica 100% del archivo con ffmpeg (0 errores de decodificación).
     2. Comprueba que el archivo no esté truncado ni lleno de ceros.
     3. Inspecciona la resolución real con mutagen (bits_per_sample y sample_rate).
-    4. Garantiza fidelidad auditada distinguiendo Hi-Res nativo, Lossless CD y transcodificación de streaming.
+    4. Solo acepta FLAC nativo verificado (Hi-Res 24-bit / Lossless CD 16-bit); rechaza transcodificaciones.
     
     Retorna: (is_valid, is_hires, quality_label)
     """
@@ -248,7 +249,7 @@ def inspect_and_verify_audio(filepath, is_native_lossless=None, stream_codec=Non
 def process_inbox(artists_map):
     r"""
     Revisa si hay descargas terminadas en D:\MUSICA\Album o D:\MUSICA\_ENTRADA_DESCARGAS,
-    las audita en máxima calidad / lossless y las organiza automáticamente en D:\MUSICA.
+    las audita y las organiza automáticamente en la biblioteca configurada.
     """
     processed_count = 0
     for inbox in INBOX_DIRS:
@@ -594,167 +595,44 @@ def resolve_album_deezer_id(artist_name, album_title):
     return None, None
 
 # =============================================================================
-# DESCARGA PISTA POR PISTA (MÁXIMA CALIDAD / LOSSLESS MÍNIMO)
+# DESCARGA PISTA POR PISTA (SOLO FLAC NATIVO SIN PÉRDIDA)
 # =============================================================================
 
 def download_track(artist_name, genre, album_title, track_title, track_pos, track_total, release_year, target_dir, track_artist=None):
     r"""
-    Descarga una pista individual priorizando MÁXIMA CALIDAD (Hi-Res / 24-bit),
-    con fallback automático a MÍNIMO LOSSLESS (FLAC 16-bit / 44.1 kHz).
-    Audita con ffmpeg (0 errores) y le inyecta Vorbis tags completos con mutagen.
+    Descarga una pista SOLO en FLAC nativo sin pérdida real mediante el motor
+    estricto `core.engine.download_single_track` (carpeta local o Internet
+    Archive con licencia permitida). Nunca convierte Opus/AAC/MP3 a FLAC.
     """
-    clean_artist = sanitize_filename(artist_name)
-    clean_title = sanitize_filename(track_title)
-    out_filename = f"{track_pos:02d} - {clean_artist} - {clean_title}.flac"
-    final_path = os.path.join(target_dir, out_filename)
-    
-    # Si ya existe en disco y está íntegro, no volver a descargar
-    if os.path.exists(final_path):
-        valid, is_hires, q_label = inspect_and_verify_audio(final_path)
-        if valid:
-            return True, q_label
-            
-    os.makedirs(STAGING_DIR, exist_ok=True)
-    staging_file = os.path.join(STAGING_DIR, f"track_{clean_artist}_{track_pos:02d}.flac")
-    out_tmpl = os.path.join(STAGING_DIR, f"track_{clean_artist}_{track_pos:02d}.%(ext)s")
-    
-    if os.path.exists(staging_file):
-        try:
-            os.remove(staging_file)
-        except Exception:
-            pass
-        
-    # Normalización de textos para búsquedas de alta precisión
-    norm_artist = re.sub(r'\s+', ' ', artist_name).strip()
-    norm_title = re.sub(r'\s+', ' ', track_title).strip()
-    norm_album = re.sub(r'\s+', ' ', album_title).strip()
-    base_title = re.sub(r'[\(\[].*?[\)\]]', '', norm_title).strip()
-    search_artist = norm_artist.replace("+", " ")
-
-    # Estrategia de búsqueda escalonada y resiliente
-    queries = []
-    if track_artist and track_artist.lower() != artist_name.lower():
-        norm_t_artist = re.sub(r'\s+', ' ', track_artist).strip().replace("+", " ")
-        queries.append(f'ytsearch1:"{norm_t_artist}" "{norm_title}"')
-        queries.append(f"ytsearch1:{norm_t_artist} {norm_title}")
-        if base_title and base_title != norm_title:
-            queries.append(f"ytsearch1:{norm_t_artist} {base_title}")
-
-    queries.extend([
-        f'ytsearch1:"{norm_artist}" "{norm_title}"',
-        f"ytsearch1:{search_artist} {norm_title} (Official Audio)",
-        f"ytsearch1:{search_artist} - Topic {norm_title}",
-        f"ytsearch1:{search_artist} {norm_album} {norm_title}",
-        f"ytsearch1:{search_artist} {norm_title}"
-    ])
-
-    if base_title and base_title != norm_title:
-        queries.append(f"ytsearch1:{search_artist} {base_title}")
-
-    downloaded = False
-    stream_codec = "flac"
-    stream_abr = None
-    stream_asr = 48000
-    stream_ext = "webm"
-
-    for q in queries:
-        cmd = [
-            "yt-dlp",
-            "--no-simulate",
-            "--no-playlist",
-            "-f", "bestaudio[ext=flac]/bestaudio[acodec=flac]/bestaudio/best",
-            "-x",
-            "--audio-format", "flac",
-            "--audio-quality", "0",
-            "--postprocessor-args", "ffmpeg:-sample_fmt s16 -compression_level 8",
-            "--print", "STREAM_INFO:%(acodec)s|%(abr)s|%(asr)s|%(ext)s",
-            "-o", out_tmpl,
-            q
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
-        if os.path.exists(staging_file) and os.path.getsize(staging_file) > 10000:
-            downloaded = True
-            m = re.search(r'STREAM_INFO:([^|\r\n]+)\|([^|\r\n]+)\|([^|\r\n]+)\|([^\r\n]+)', res.stdout)
-            if m:
-                stream_codec, stream_abr, stream_asr, stream_ext = m.groups()
-            break
-        # Breve pausa para no saturar conexiones
-        time.sleep(0.5)
-            
-    if not downloaded:
-        print(f"  [X] No se pudo obtener la pista: {out_filename}")
-        return False, "Fallo de descarga"
-        
-    is_native_lossless = stream_codec.lower() in ("flac", "alac", "wav") or stream_ext.lower() == "flac"
-
-    # Si el stream original NO era FLAC nativo (ej. Opus o AAC de YouTube),
-    # y por alguna razón no se convirtió en s16 en el primer paso, recodificar de respaldo
-    if not is_native_lossless:
-        probe_cmd = ["ffprobe", "-v", "error", "-show_entries", "stream=bits_per_raw_sample", "-of", "default=noprint_wrappers=1:nokey=1", staging_file]
-        pr = subprocess.run(probe_cmd, capture_output=True, text=True)
-        bits_raw = pr.stdout.strip()
-        if bits_raw.isdigit() and int(bits_raw) > 16:
-            temp_16 = staging_file + ".16.flac"
-            recode_cmd = [
-                "ffmpeg", "-y", "-v", "error",
-                "-i", staging_file,
-                "-c:a", "flac",
-                "-sample_fmt", "s16",
-                "-compression_level", "8",
-                temp_16
-            ]
-            subprocess.run(recode_cmd, capture_output=True, text=True)
-            if os.path.exists(temp_16) and os.path.getsize(temp_16) > 10000:
-                safe_move(temp_16, staging_file)
-
-    # Auditoría estricta de calidad e integridad con fidelidad real
-    valid, is_hires, q_label = inspect_and_verify_audio(staging_file, is_native_lossless=is_native_lossless, stream_codec=stream_codec, stream_abr=stream_abr)
-    if not valid:
-        print(f"  [ERROR] Pista corrupta detectada ({q_label}). Descartada.")
-        if os.path.exists(staging_file):
-            try:
-                os.remove(staging_file)
-            except Exception:
-                pass
-        return False, q_label
-        
-    # Inyección de metadatos Vorbis completos con fidelidad real
     try:
-        f = FLAC(staging_file)
-        f["artist"] = [track_artist if track_artist else artist_name]
-        f["albumartist"] = [artist_name]
-        f["album"] = [album_title]
-        f["title"] = [track_title]
-        f["tracknumber"] = [str(track_pos)]
-        f["tracktotal"] = [str(track_total)]
-        f["date"] = [str(release_year)]
-        f["genre"] = [genre]
-        f["SOURCE_CODEC"] = [stream_codec.upper() if stream_codec else "OPUS"]
-        f["AUDIO_FIDELITY"] = [q_label]
-        f.save()
-        del f
-        import gc
-        gc.collect()
-    except Exception as e:
-        print(f"  [!] Aviso tags: {e}")
-        
-    safe_move(staging_file, final_path)
-    if is_hires:
-        tag_badge = "⭐ [HI-RES NATIVO]"
-    elif is_native_lossless:
-        tag_badge = "💿 [LOSSLESS CD]"
+        from core.engine import download_single_track as _download_lossless_track
+
+        ok, q_label = _download_lossless_track(
+            artist_name,
+            album_title,
+            track_title,
+            track_pos,
+            track_total,
+            release_year,
+            genre,
+            target_dir,
+            track_artist=track_artist,
+        )
+    except Exception as exc:
+        print(f"  [ERROR] Motor lossless: {exc}")
+        return False, f"Error: {exc}"
+
+    if ok:
+        print(f"  [OK] Pista {track_pos:02d}/{track_total}: {sanitize_filename(track_title)} | {q_label}")
     else:
-        tag_badge = "🎧 [CALIDAD REAL]"
-    print(f"  [OK] Pista {track_pos:02d}/{track_total}: {clean_title} | {tag_badge} {q_label}")
-    # Pausa de cortesía para ritmo constante sin disparar bot checks
-    time.sleep(1.0)
-    return True, q_label
+        print(f"  [X] Sin FLAC sin pérdida para: {artist_name} - {track_title} | {q_label}")
+    return ok, q_label
 
 def download_album(artist_name, genre, album_title, release_year, deezer_id=None, target_dir=None):
     r"""
-    Descarga un álbum completo en máxima calidad / lossless:
+    Descarga un álbum completo solo con pistas FLAC nativas sin pérdida:
     1. Descarga la carátula oficial en alta resolución (1000x1000 cover.jpg).
-    2. Descarga pista por pista en FLAC Lossless / Hi-Res con tags completos.
+    2. Descarga pista por pista solo si existe FLAC nativo sin pérdida real.
     3. Audita cada pista con ffmpeg (0 errores).
     4. Lo organiza en D:\MUSICA\<Género>\<Artista>\[<Año>] <Álbum>\.
     """
@@ -838,50 +716,22 @@ def download_album(artist_name, genre, album_title, release_year, deezer_id=None
         if lossless_count > 0:
             detalles.append(f"{lossless_count} Lossless CD Nativo")
         if streaming_count > 0:
-            detalles.append(f"{streaming_count} Audio Oficial HQ (Opus/AAC en FLAC 16-bit)")
+            detalles.append(f"{streaming_count} pista(s) con etiqueta no estándar")
         calidad_resumen = ", ".join(detalles) if detalles else f"{success_tracks} pistas guardadas"
-        print(f"[+] Álbum completado: {success_tracks}/{total_tracks} pistas ({calidad_resumen}).")
+        print(f"[+] Álbum: {success_tracks}/{total_tracks} pistas con FLAC sin pérdida ({calidad_resumen}).")
     else:
-        # Fallback a búsqueda continua
-        search_query = f"ytsearch1:{artist_name} {album_title} full album"
-        out_tmpl = os.path.join(STAGING_DIR, f"{artist_name} - {clean_title}.%(ext)s")
-        cmd = [
-            "yt-dlp",
-            "--no-playlist",
-            "-f", "bestaudio[ext=flac]/bestaudio[acodec=flac]/bestaudio/best",
-            "-x",
-            "--audio-format", "flac",
-            "--audio-quality", "0",
-            "--postprocessor-args", "ffmpeg:-compression_level 8",
-            "-o", out_tmpl,
-            search_query
-        ]
-        subprocess.run(cmd, capture_output=True, text=True)
-        staging_file = os.path.join(STAGING_DIR, f"{artist_name} - {clean_title}.flac")
-        if os.path.exists(staging_file):
-            valid, is_hires, q_label = inspect_and_verify_audio(staging_file)
-            if valid:
-                f = FLAC(staging_file)
-                f["artist"] = [artist_name]
-                f["album"] = [clean_title]
-                f["date"] = [str(release_year)]
-                f["genre"] = [genre]
-                f.save()
-                del f
-                import gc
-                gc.collect()
-                final_flac = os.path.join(target_dir, f"{artist_name} - {clean_title}.flac")
-                safe_move(staging_file, final_flac)
-                print(f"[OK] Álbum incorporado: {final_flac} ({q_label})")
-                
-    log_event(f"NUEVO ÁLBUM INCORPORADO: {artist_name} - [{release_year}] {clean_title} ({genre})")
-    return True
+        print(f"[!] Deezer no devolvió lista de pistas para {artist_name} - {clean_title}.")
+        print("    No se descarga nada: sin lista de pistas no se puede garantizar FLAC sin pérdida real.")
+        return False
+
+    log_event(f"ÁLBUM PROCESADO: {artist_name} - [{release_year}] {clean_title} ({genre})")
+    return bool(tracks) and success_tracks == total_tracks
 
 
 def repair_incomplete_albums(incomplete_list, limit=None, specific_artist=None):
     r"""
     Toma la lista de álbumes incompletos (solo portada o 0 canciones) y descarga
-    todas las pistas faltantes en calidad Hi-Res / Lossless FLAC con verificación ffmpeg 0 errores.
+    las pistas faltantes solo cuando existe un FLAC nativo sin pérdida real.
     """
     if specific_artist:
         norm_spec = normalize_str(specific_artist)
@@ -896,7 +746,7 @@ def repair_incomplete_albums(incomplete_list, limit=None, specific_artist=None):
 
     print("\n" + "=" * 80)
     print(f"   REPARACIÓN DE ÁLBUMES INCOMPLETOS: {len(to_process)} de {total_count} seleccionados")
-    print("   Prioridad 1: ⭐ Hi-Res 24-bit | Prioridad 2: 💿 Lossless FLAC 16-bit")
+    print("   Solo FLAC nativo sin pérdida: ⭐ Hi-Res 24-bit | 💿 Lossless 16-bit")
     print("   Auditoría Acústica ffmpeg (0 Errores) + Carátulas 1000x1000")
     print("=" * 80)
 
@@ -991,7 +841,7 @@ def check_and_update(artists, auto_download=True, specific_artist=None):
     r"""
     1. Procesa cualquier descarga previa en el buzón.
     2. Comprueba novedades para los artistas locales en paralelo.
-    3. Descarga las novedades priorizando Máxima Calidad / Lossless Mínimo.
+    3. Descarga las novedades solo desde fuentes FLAC sin pérdida real.
     """
     cache = load_cache()
     
@@ -1030,7 +880,7 @@ def check_and_update(artists, auto_download=True, specific_artist=None):
         print(f"  * [{r['genre']}] {r['artist']} -> [{r['year']}] {r['title']} ({r['type']}, {r['date']}) [En disco: {r['local_max_year']}]")
         
     if auto_download and new_releases:
-        print(f"\n[*] Iniciando descarga automática a MÁXIMA CALIDAD (Hi-Res / Lossless)...")
+        print(f"\n[*] Iniciando descarga automática solo de pistas con FLAC sin pérdida real...")
         for r in new_releases:
             download_album(r["artist"], r["genre"], r["title"], r["year"], r["deezer_id"])
             
@@ -1043,14 +893,14 @@ def check_and_update(artists, auto_download=True, specific_artist=None):
     return new_releases
 
 def main():
-    print(r"""
+    print("""
 ========================================================================
    SPOTIFLAC HI-RES ENGINE - MONITOR Y ACTUALIZADOR DE BIBLIOTECA (1 CLIC)
 ========================================================================
- * Prioridad 1: MÁXIMA CALIDAD POSIBLE (Hi-Res 24-bit / 48-192 kHz).
- * Prioridad 2: MÍNIMO LOSSLESS (FLAC 16-bit / 44.1 kHz, calidad CD).
- * Rechazo absoluto de pistas corruptas, truncadas o lossy.
- * Anclaje de discografía inteligente (Cero homónimos erróneos).
+ * Solo FLAC nativo sin pérdida real: 16-bit CD (44.1 kHz) / 24-bit Hi-Res.
+ * Fuentes: carpeta local de entrada e Internet Archive (etree / CC).
+ * Nunca convierte Opus/AAC/MP3 a FLAC; sin fuente lossless no crea archivo.
+ * Auditoría ffmpeg 0 errores y anclaje de discografía (cero homónimos).
  * Detección y reparación de álbumes incompletos (solo portada o 0 audio).
  * Sin procesos ni servicios residentes en segundo plano.
 ========================================================================
