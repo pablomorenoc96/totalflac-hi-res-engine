@@ -17,6 +17,7 @@ Descarga estricta de FLAC sin pérdida real, sin conversiones de fuentes con pé
   - Informe `_FLAC_FALSOS_DETECTADOS.txt`; nunca borra ni mueve archivos.
   - El motor aplica esta auditoría automáticamente a cada pista antes de aceptarla; si es falsa o sospechosa la descarta y devuelve `Sin fuente FLAC sin pérdida`.
 - Pruebas automáticas del motor lossless: 39 pruebas en total (rechazo de transcodificados etiquetados y sin etiqueta, detección de Hi-Res falso y 24-bit rellenado, importación local 16-bit y 24-bit/96 kHz, filtro de licencia/artista en Internet Archive, CLI de auditoría, ausencia total de `yt-dlp` en la descarga).
+- **Corrección de resumen de descarga (v2.1.0):** un álbum solo cuenta como completado si todas sus pistas se guardaron en FLAC sin pérdida real. Si no hay fuente lossless, la interfaz y la CLI lo indican claramente (0/N, sin fuente) y ya no muestran un falso «3 de 3 álbumes completos». 40 pruebas en total.
 
 ### Cambiado
 - **Sin conversión con pérdida**: el motor ya no usa YouTube/`yt-dlp` para bajar audio ni convierte Opus/AAC/MP3 a FLAC. Si no hay FLAC nativo real, devuelve `Sin fuente FLAC sin pérdida` y no crea ningún archivo falso.

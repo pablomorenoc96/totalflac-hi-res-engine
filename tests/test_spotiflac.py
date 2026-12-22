@@ -531,6 +531,58 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
         self.assertNotIn("onclick=\"document.getElementById('searchInput').value='${data.artist}", app_js)
         self.assertIn("window.onDownloadComplete", app_js)
         self.assertIn("function getApi()", app_js)
+        self.assertIn("res.total != null && res.completed != null", app_js)
+        self.assertIn("if (successCount === totalAlbums)", app_js)
+        self.assertIn("const saved = downloadResult && downloadResult.completed", app_js)
+        discografia = (ROOT / "descargar_discografia.py").read_text(encoding="utf-8")
+        self.assertNotIn("DISCOGRAFÍA PROCESADA EXITOSAMENTE", discografia)
+        self.assertIn("RESUMEN DE LA DISCOGRAFÍA", discografia)
+
+    def test_album_solo_es_exito_si_todas_las_pistas_quedan_en_flac_real(self):
+        import app
+
+        alb = {
+            "artist": "Artista",
+            "title": "Álbum",
+            "year": "2024",
+            "genre": "Rock",
+            "tracks": [
+                {"track_position": 1, "title": "Uno", "artist": {"name": "Artista"}},
+                {"track_position": 2, "title": "Dos", "artist": {"name": "Artista"}},
+            ],
+        }
+        bridge = app.SpotiFLACBridge()
+        emitted = []
+        bridge._emit_js = lambda script: emitted.append(script)
+
+        def last_payload():
+            raw = emitted[-1].split("window.onDownloadComplete(", 1)[1].rsplit(");", 1)[0]
+            return json.loads(raw)
+
+        with mock.patch.object(app, "download_single_track", return_value=(False, "Sin fuente FLAC sin pérdida")):
+            bridge._download_album_worker(alb)
+        payload = last_payload()
+        self.assertFalse(payload["success"])
+        self.assertEqual((payload["completed"], payload["failed"], payload["total"]), (0, 2, 2))
+        self.assertIn("Sin fuente FLAC sin pérdida", payload["error"])
+
+        emitted.clear()
+        with mock.patch.object(
+            app, "download_single_track",
+            side_effect=[(True, "Lossless CD 16-bit / 44.1 kHz"), (False, "Sin fuente FLAC sin pérdida")],
+        ):
+            bridge._download_album_worker(alb)
+        partial = last_payload()
+        self.assertFalse(partial["success"])
+        self.assertEqual((partial["completed"], partial["failed"], partial["total"]), (1, 1, 2))
+        self.assertIn("Parcial", partial["error"])
+
+        emitted.clear()
+        with mock.patch.object(app, "download_single_track", return_value=(True, "Lossless CD 16-bit / 44.1 kHz")):
+            bridge._download_album_worker(alb)
+        full = last_payload()
+        self.assertTrue(full["success"])
+        self.assertEqual((full["completed"], full["failed"], full["total"]), (2, 0, 2))
 
     def test_html_carga_puente_qt_y_no_tiene_ruta_windows_fija(self):
         html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")

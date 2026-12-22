@@ -292,7 +292,20 @@ class SpotiFLACBridge(QObject):
                         f"{idx}, {total}, 'failed', {json.dumps(str(label))}, {end_pct});"
                     )
 
-            result = {"success": True, "completed": completed, "failed": failed, "total": total}
+            result = {
+                "success": total > 0 and completed == total and failed == 0,
+                "completed": completed,
+                "failed": failed,
+                "total": total,
+            }
+            if not result["success"]:
+                if completed == 0:
+                    result["error"] = "Sin fuente FLAC sin pérdida real para ninguna pista"
+                else:
+                    result["error"] = (
+                        f"Parcial: {completed}/{total} pistas en FLAC sin pérdida "
+                        f"({failed} sin fuente lossless)"
+                    )
         except Exception as exc:
             result = {"success": False, "error": str(exc)}
         finally:

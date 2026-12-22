@@ -292,6 +292,8 @@ def download_full_discography(artist_query):
     # Process download queue
     total_downloaded_tracks = 0
     total_downloaded_albums = 0
+    total_partial_albums = 0
+    total_empty_albums = 0
 
     for item_idx, (alb, target_dir, year, album_title) in enumerate(queue, 1):
         alb_id = alb.get("id")
@@ -337,15 +339,26 @@ def download_full_discography(artist_query):
             else:
                 print(f" [FALLO] ❌")
 
-        if album_success > 0:
+        if total_tracks > 0 and album_success == total_tracks:
             total_downloaded_albums += 1
             print(f"  ✅ Álbum completado: {album_success}/{total_tracks} pistas guardadas en {target_dir}")
+        elif album_success > 0:
+            total_partial_albums += 1
+            print(f"  ⚠️ Álbum parcial: {album_success}/{total_tracks} pistas en FLAC sin pérdida en {target_dir}")
+        else:
+            total_empty_albums += 1
+            print("  ❌ Sin fuente FLAC sin pérdida real para este álbum. No se guardó ni convirtió audio con pérdida.")
 
     print("\n" + "=" * 80)
-    print("   DISCOGRAFÍA PROCESADA EXITOSAMENTE")
-    print(f"   Álbumes nuevos integrados: {total_downloaded_albums}")
+    print("   RESUMEN DE LA DISCOGRAFÍA")
+    print(f"   Álbumes completos (todas las pistas en FLAC sin pérdida): {total_downloaded_albums}/{len(queue)}")
+    if total_partial_albums > 0:
+        print(f"   Álbumes parciales (faltan pistas sin fuente lossless): {total_partial_albums}")
+    if total_empty_albums > 0:
+        print(f"   Álbumes sin ninguna fuente FLAC sin pérdida: {total_empty_albums}")
     print(f"   Total de pistas añadidas: {total_downloaded_tracks}")
-    print(f"   Auditoría Acústica ffmpeg: 0 ERRORES GARANTIZADOS")
+    print("   Auditoría Acústica ffmpeg: 0 errores en los archivos guardados")
+    print("   No se convirtió ni guardó audio con pérdida.")
     print("=" * 80 + "\n")
 
 

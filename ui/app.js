@@ -210,6 +210,7 @@ async function downloadSelectedDiscography() {
   const btnSelected = document.getElementById('btnDownloadSelectedDisco');
   btnSelected.disabled = true;
   let successCount = 0;
+  let partialCount = 0;
 
   for (let i = 0; i < selectedAlbums.length; i++) {
     const alb = selectedAlbums[i];
@@ -231,12 +232,21 @@ async function downloadSelectedDiscography() {
     const downloadResult = await startDownload();
 
     const cardBadge = card ? card.querySelector('.badge') : null;
+    const saved = downloadResult && downloadResult.completed != null ? downloadResult.completed : 0;
+    const totalTracks = downloadResult && downloadResult.total != null ? downloadResult.total : 0;
     if (downloadResult && downloadResult.success) {
       successCount++;
       if (cardBadge) {
         cardBadge.style.background = 'rgba(16,185,129,0.2)';
         cardBadge.style.color = '#34d399';
         cardBadge.innerText = '✅ En Biblioteca';
+      }
+    } else if (downloadResult && saved > 0) {
+      partialCount++;
+      if (cardBadge) {
+        cardBadge.style.background = 'rgba(245,158,11,0.2)';
+        cardBadge.style.color = '#fbbf24';
+        cardBadge.innerText = `⚠️ Parcial (${saved}/${totalTracks})`;
       }
     } else if (cardBadge) {
       cardBadge.style.background = 'rgba(239,68,68,0.2)';
@@ -247,7 +257,18 @@ async function downloadSelectedDiscography() {
 
   btnSelected.disabled = false;
   btnSelected.innerText = "⚡ Descargar Seleccionados solo FLAC real";
-  alert(`Descarga finalizada: ${successCount} de ${selectedAlbums.length} álbumes quedaron con todas sus pistas en FLAC sin pérdida real.`);
+  const totalAlbums = selectedAlbums.length;
+  if (successCount === totalAlbums) {
+    alert(`Descarga finalizada: ${successCount} de ${totalAlbums} álbumes quedaron con todas sus pistas en FLAC sin pérdida real.`);
+  } else {
+    const failedAlbums = totalAlbums - successCount;
+    const emptyAlbums = failedAlbums - partialCount;
+    let resumen = `Descarga finalizada: ${successCount} de ${totalAlbums} álbumes completos en FLAC sin pérdida real.`;
+    if (partialCount > 0) resumen += ` ${partialCount} quedaron parciales.`;
+    if (emptyAlbums > 0) resumen += ` ${emptyAlbums} no tenían fuente FLAC sin pérdida.`;
+    resumen += ' No se guardó ni convirtió audio con pérdida.';
+    alert(resumen);
+  }
   searchDiscography();
 }
 
@@ -433,8 +454,15 @@ async function startDownload() {
 }
 
 window.onDownloadComplete = function(res) {
-  if (res && res.success) finishDownloadUI(res);
-  else failDownloadUI(res && res.error ? res.error : 'Error en la descarga');
+  if (res && res.total != null && res.completed != null) {
+    // Hay recuento real de pistas: muestra el resultado honesto aunque
+    // no se haya encontrado ninguna fuente lossless (success=false).
+    finishDownloadUI(res);
+  } else if (res && res.success) {
+    finishDownloadUI(res);
+  } else {
+    failDownloadUI(res && res.error ? res.error : 'Error en la descarga');
+  }
 };
 
 // 7. Realtime Callback from Python Bridge

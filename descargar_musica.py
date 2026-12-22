@@ -96,7 +96,12 @@ def main():
             print(f"      -> ERROR al descargar")
 
     print("\n" + "=" * 80)
-    print(f"DESCARGA COMPLETADA: {success}/{total_tracks} pistas guardadas.")
+    if total_tracks > 0 and success == total_tracks:
+        print(f"DESCARGA COMPLETADA: {success}/{total_tracks} pistas guardadas.")
+    elif success > 0:
+        print(f"DESCARGA PARCIAL: {success}/{total_tracks} pistas guardadas.")
+    else:
+        print(f"SIN FUENTE FLAC SIN PÉRDIDA: 0/{total_tracks} pistas guardadas.")
     detalles = []
     if hires_count > 0:
         detalles.append(f"{hires_count} Hi-Res Nativo")
