@@ -1,10 +1,10 @@
 @echo off
-title SPOTIFLAC HI-RES ENGINE - DESCARGADOR DE DISCOGRAFÍAS COMPLETAS
+title TOTALFLAC HI-RES ENGINE - DESCARGADOR DE DISCOGRAFÍAS COMPLETAS
 chcp 65001 >nul
 cd /d "D:\MUSICA"
 
 echo ===============================================================================
-echo      SPOTIFLAC HI-RES ENGINE - DESCARGADOR DE DISCOGRAFÍAS COMPLETAS
+echo      TOTALFLAC HI-RES ENGINE - DESCARGADOR DE DISCOGRAFÍAS COMPLETAS
 echo ===============================================================================
 echo  * Descarga toda la discografía de estudio de un artista en 1 solo comando.
 echo  * Prioridad 1: ⭐ Hi-Res 24-bit / Prioridad 2: 💿 FLAC 16-bit Lossless.

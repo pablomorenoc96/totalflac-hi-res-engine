@@ -1,14 +1,14 @@
-# 🎵 SpotiFLAC Hi-Res Engine
+# 🎵 TotalFLAC Hi-Res Engine
 
 [![Audio Quality](https://img.shields.io/badge/Quality-Strict%20FLAC%20%7C%20No%20Lossy%20Conversion-blue.svg)](#-calidad-real-y-fuentes-sin-pérdida)
 [![Audited Integrity](https://img.shields.io/badge/FFmpeg%20Audit-0%20Errors%20Guaranteed-brightgreen.svg)](#-calidad-real-y-fuentes-sin-pérdida)
 [![GUI](https://img.shields.io/badge/GUI-Linux%20Qt6%20%7C%20Windows%20WebView2-purple.svg)](#-modern-audiophile-desktop-gui)
-[![Version](https://img.shields.io/badge/Version-2.1.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-3.0.0-blue.svg)](CHANGELOG.md)
 [![Zero Daemons](https://img.shields.io/badge/Architecture-Zero%20Background%20Daemons-success.svg)](#zero-daemon-philosophy)
 [![Player](https://img.shields.io/badge/Player-foobar2000%20Georgia--ReBORN-orange.svg)](#foobar2000-integration)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**SpotiFLAC Hi-Res Engine** is an audiophile-grade library manager and **strict lossless FLAC downloader**. It only accepts native FLAC streams from legitimate sources — never Opus/AAC/MP3 transcodes — and verifies every track end-to-end with `ffmpeg` before it enters the vault. If no true lossless source exists for a track, the app reports it honestly and creates **no fake FLAC file**.
+**TotalFLAC Hi-Res Engine** is an audiophile-grade library manager and **strict lossless FLAC downloader**. It only accepts native FLAC streams from legitimate sources — never Opus/AAC/MP3 transcodes — and verifies every track end-to-end with `ffmpeg` before it enters the vault. If no true lossless source exists for a track, the app reports it honestly and creates **no fake FLAC file**.
 
 ---
 
@@ -16,11 +16,15 @@
 
 * **Regla estricta**: solo entra audio en **FLAC nativo** (16-bit CD 44.1 kHz o 24-bit Hi-Res 48–192 kHz). Está prohibido convertir audio con pérdida a FLAC o “inflar” un archivo a 24-bit.
 * **Fuentes automáticas**:
-  1. **Carpeta local de entrada** (`lossless_inbox` / `SPOTIFLAC_LOSSLESS_INBOX`, por defecto `<biblioteca>/_ENTRADA_DESCARGAS`): coloca ahí tus FLAC comprados (Bandcamp, Qobuz, 7digital, etc.) o copias de CD y el programa los importa, etiqueta y organiza.
+  1. **Carpeta local de entrada** (`lossless_inbox` / `TOTALFLAC_LOSSLESS_INBOX`, por defecto `<biblioteca>/_ENTRADA_DESCARGAS`): coloca ahí tus FLAC comprados (Bandcamp, Qobuz, 7digital, etc.) o copias de CD y el programa los importa, etiqueta y organiza.
   2. **Internet Archive**: solo ítems de la colección **Live Music Archive (`etree`)** o con licencia **Creative Commons / dominio público** y archivos FLAC reales.
 * **Sin fuente lossless**: si la pista no está en una fuente permitida, se marca `Sin fuente FLAC sin pérdida` en la interfaz. No se descarga nada falso ni se usa YouTube como sustituto.
 * **Etiquetas honestas**: cada archivo nuevo guarda `SOURCE_CODEC=FLAC`, `LOSSLESS_SOURCE` (proveedor), `SOURCE_URL` y `AUDIO_FIDELITY` con la resolución real. Los FLAC antiguos marcados con `SOURCE_CODEC=OPUS/AAC` ya no se dan por buenos y se reemplazan solo si se encuentra un FLAC nativo real.
 * **Música comercial**: no existe una API gratuita y legítima que entregue FLAC/Hi-Res de todo el catálogo comercial. Para esos álbumes hay que aportar el FLAC comprado/ripeado a la carpeta de entrada.
+
+### Motor Hi-Res opcional (Flacora)
+
+La interfaz incluye un botón **Hi-Res** que se apoya en una instalación local opcional de **Flacora** (`~/Descargas/Flacora-1.0.9-linux-x64.AppImage`). TotalFLAC lo inicia de forma gestionada, se comunica con él por JSON-RPC sobre socket Unix y lo cierra al salir. Si el binario no está instalado, el botón queda desactivado y el resto de la aplicación sigue funcionando solo con FLAC nativo verificado. Las descargas de Flacora las gestiona esa aplicación externa con sus propias fuentes y controles de calidad, por lo que quedan fuera de la auditoría estricta del motor local.
 
 ---
 
@@ -41,7 +45,7 @@
   * **Surgical Auto-Repair Engine**: Resolves metadata and downloads exclusively the missing songs directly into the album's folder, but only from verified native FLAC sources; if unavailable, it reports the track as `Sin fuente FLAC sin pérdida`.
 * **Modern Desktop GUI (Linux Qt WebEngine & Windows Edge WebView2)**:
   * Misma interfaz en Linux (PyQt6 + Qt WebEngine) y Windows (pywebview).
-  * Glassmorphism dark theme inspired by Spotify and SpotiFLAC.
+  * Glassmorphism dark theme inspired by Spotify and audiophile hi-fi interfaces.
   * Interactive Discography Explorer with smart local library diffing and checkbox multi-selection.
   * Real-time download progress bar and per-track acoustic verification status badges (`💿 Lossless CD`, `⭐ Hi-Res Master`, or `❌ Sin fuente FLAC sin pérdida`).
   * 1000x1000 HD cover art previews and album metadata inspection.
@@ -56,12 +60,12 @@
   * Automatically fetches 1000x1000 pixel `cover.jpg` for every release.
   * Injects complete Vorbis Comments (`TITLE`, `ARTIST`, `ALBUM`, `DATE`, `TRACKNUMBER`, `TRACKTOTAL`, `GENRE`).
 * **Zero Background Daemons**:
-  * 100% on-demand. When the application or launcher script is closed, zero processes or background services remain active on Linux and Windows.
+  * 100% on-demand. Al cerrar la aplicación también se detiene el subproceso gestionado de Flacora; no quedan procesos ni servicios residentes en Linux o Windows.
 * **Strict Hierarchy Contract**:
   ```
   <Biblioteca>\<Género>\<Artista>\[<Año>] <Álbum>\<Pista:02d> - <Artista> - <Título>.flac
   ```
-  Defaults to `D:\MUSICA` on Windows and to the configured `SPOTIFLAC_LIBRARY` (or `~/MUSICA`) on Linux.
+  Defaults to `D:\MUSICA` on Windows and to the configured `TOTALFLAC_LIBRARY` (or `~/MUSICA`) on Linux.
 
 ---
 
@@ -90,13 +94,14 @@ Launch the desktop interface with a single double-click on **`INICIAR_APP.bat`**
 
 On Linux (CachyOS/KDE and other distributions) the app uses **PyQt6 + Qt WebEngine** through `QWebChannel`; on Windows it uses **pywebview**. Both backends expose the same `window.pywebview.api` bridge to the frontend.
 
-![SpotiFLAC Hi-Res Engine desktop interface](assets/ui-preview.png)
+![TotalFLAC Hi-Res Engine desktop interface](assets/ui-preview.png)
 
 ### Features:
 1. **Search & Download Tab**:
    * Accepts Spotify album/track URLs, Deezer URLs, or plain text (`Artist - Album`).
    * Fetches official tracklists, release year, genre, and 1000x1000 artwork.
    * Real-time progress bar with per-track status badges (`⏳ Pendiente`, `⬇️ Descargando...`, `💿 Lossless CD 16-bit / 44.1 kHz`, `⭐ Hi-Res Master 24-bit`, or `❌ Sin fuente FLAC sin pérdida`).
+   * Optional **Hi-Res** button backed by Flacora (external engine), with connection indicator and download log.
 2. **Interactive Discography Explorer & Multi-Select Batch Downloader**:
    * Discover complete studio discographies with one click using the dedicated **`Discografía`** search button or by clicking any artist card in the Library Monitor.
    * **Smart Library Diffing**: Instantly compares online catalogs against your local music vault, marking existing albums as `✅ En Biblioteca` (with audited track counts) and pending releases as `⏳ Pendiente`.
@@ -139,11 +144,11 @@ On Linux (CachyOS/KDE and other distributions) the app uses **PyQt6 + Qt WebEngi
   ```bash
   pip install --user -r requirements.txt
   ```
-* Optional: foobar2000 via wine at `~/.local/bin/foobar2000` (overridable with `SPOTIFLAC_PLAYER` or config `player`).
+* Optional: foobar2000 via wine at `~/.local/bin/foobar2000` (overridable with `TOTALFLAC_PLAYER` or config `player`).
 
 ### 1.1 Configuration (Linux & Windows)
 
-No hardcoded paths are required. Create `~/.config/spotiflac-hi-res-engine/config.json` on Linux (or `%APPDATA%\SpotiFLAC Hi-Res Engine\config.json` on Windows):
+No hardcoded paths are required. Create `~/.config/totalflac-hi-res-engine/config.json` on Linux (or `%APPDATA%\TotalFLAC Hi-Res Engine\config.json` on Windows):
 
 ```json
 {
@@ -156,7 +161,7 @@ No hardcoded paths are required. Create `~/.config/spotiflac-hi-res-engine/confi
 
 `lossless_inbox` puede ser una ruta o una lista de rutas. Si se omite, se usa `<biblioteca>/_ENTRADA_DESCARGAS`.
 
-Environment variables override the file: `SPOTIFLAC_LIBRARY`, `SPOTIFLAC_CONFIG`, `SPOTIFLAC_PLAYER`, `SPOTIFLAC_STATS_CACHE`, `SPOTIFLAC_LOSSLESS_INBOX` (varias rutas separadas por `:` en Linux o `;` en Windows).
+Environment variables override the file: `TOTALFLAC_LIBRARY`, `TOTALFLAC_CONFIG`, `TOTALFLAC_PLAYER`, `TOTALFLAC_STATS_CACHE`, `TOTALFLAC_LOSSLESS_INBOX` (varias rutas separadas por `:` en Linux o `;` en Windows).
 
 Install desktop launchers and icons for the current user (no sudo):
 
@@ -241,10 +246,11 @@ The suite builds throwaway FLAC albums in a temporary directory and never reads 
 ```
 .
 ├── core/
-│   ├── __init__.py             # Version (2.1.0)
+│   ├── __init__.py             # Version (3.0.0)
 │   ├── config.py               # Cross-platform config & derived paths
 │   ├── auditor.py              # Acoustic verification, integrity audit & Vorbis tagging
 │   ├── lossless_sources.py     # Internet Archive / local inbox native FLAC resolver
+│   ├── flacora.py              # Optional managed Flacora Hi-Res engine (JSON-RPC)
 │   └── engine.py               # Strict lossless downloader & staging manager
 ├── data/
 │   └── known_artists.json      # Disambiguation catalog for homonyms
@@ -259,7 +265,7 @@ The suite builds throwaway FLAC albums in a temporary directory and never reads 
 │   ├── icon-preview.png        # Light/dark size preview sheet
 │   └── icons/                  # PNG icons 16–512 px
 ├── tests/
-│   └── test_spotiflac.py       # Unit tests with synthetic libraries
+│   └── test_totalflac.py       # Unit tests with synthetic libraries
 ├── app.py                      # Desktop GUI application (PyQt6 WebEngine / pywebview)
 ├── INICIAR_APP.bat / .sh       # 1-click GUI desktop launcher
 ├── DESCARGAR_DISCOGRAFIA.bat / .sh

@@ -863,7 +863,7 @@ def save_fake_flac_report(result, report_path=None):
         report_path = os.path.join(str(result.get("root") or config.get_library_root()), "_FLAC_FALSOS_DETECTADOS.txt")
     lines = [
         "=" * 80,
-        "   SPOTIFLAC HI-RES ENGINE - INFORME DE AUDITORÍA DE FLAC FALSOS",
+        "   TOTALFLAC HI-RES ENGINE - INFORME DE AUDITORÍA DE FLAC FALSOS",
         f"   Fecha: {result.get('timestamp')}",
         f"   Carpeta auditada: {result.get('root')}",
         f"   Modo: {'PROFUNDO (etiquetas + espectro)' if result.get('deep') else 'RÁPIDO (etiquetas / contenedor / 24-bit)'}",
@@ -916,7 +916,7 @@ def save_audit_report(audit_result, report_path=None):
 
     lines = []
     lines.append("=" * 80)
-    lines.append("   SPOTIFLAC HI-RES ENGINE - INFORME DE AUDITORÍA DE BIBLIOTECA")
+    lines.append("   TOTALFLAC HI-RES ENGINE - INFORME DE AUDITORÍA DE BIBLIOTECA")
     lines.append(f"   Fecha de análisis: {audit_result.get('timestamp')}")
     lines.append(f"   Artistas indexados: {audit_result.get('total_artists')}")
     lines.append(f"   Álbumes completos con audio y portada: {audit_result.get('complete_albums_count')}")

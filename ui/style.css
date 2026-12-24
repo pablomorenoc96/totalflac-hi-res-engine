@@ -12,6 +12,7 @@
   --accent-green: #10b981;
   --accent-gold: #f59e0b;
   --accent-cyan: #06b6d4;
+  --accent-flacora: #1DB954;
   --radius-lg: 14px;
   --radius-md: 10px;
   --radius-sm: 6px;
@@ -189,12 +190,12 @@ body {
   display: flex;
   align-items: center;
   position: relative;
-  width: 480px;
+  width: 580px;
 }
 
 .search-input {
   width: 100%;
-  padding: 11px 16px 11px 42px;
+  padding: 11px 190px 11px 42px;
   background-color: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 24px;
@@ -215,22 +216,29 @@ body {
   font-size: 16px;
 }
 
-.btn-search-go {
+.search-btn-group {
   position: absolute;
   right: 6px;
-  padding: 6px 14px;
-  background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+  display: flex;
+  gap: 4px;
+}
+
+.btn-search {
+  padding: 6px 12px;
   border: none;
-  border-radius: 18px;
+  border-radius: 16px;
   color: white;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: opacity 0.2s ease;
 }
-.btn-search-go:hover {
-  opacity: 0.9;
-}
+.btn-search:hover { opacity: 0.85; }
+.btn-search:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-flacora { background: var(--accent-flacora); }
+.btn-disco { background: #3b82f6; }
+.btn-album { background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink)); }
 
 .header-badges {
   display: flex;
@@ -641,4 +649,64 @@ body {
   font-size: 12px;
   color: var(--text-muted);
   margin-bottom: 12px;
+}
+
+/* Flacora Hi-Res section */
+.flacora-banner {
+  margin-bottom: 20px;
+  border-left: 3px solid var(--accent-flacora);
+}
+.flacora-banner .banner-text { flex: 1; }
+
+.flacora-title { color: var(--accent-flacora); }
+
+.flacora-spinner {
+  font-size: 24px;
+  animation: spin 1s linear infinite;
+}
+
+.flacora-log {
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  color: var(--text-muted);
+  max-height: 300px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* Flacora status indicator */
+.flacora-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-dot-ok { background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.5); }
+.status-dot-off { background: #6b7280; }
+.status-dot-loading { background: #fbbf24; animation: pulse-dot 1.2s ease-in-out infinite; }
+.status-dot-error { background: #f87171; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }

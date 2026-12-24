@@ -1,5 +1,5 @@
 r"""
-SpotiFLAC Hi-Res Engine - Audiophile Desktop GUI
+TotalFLAC Hi-Res Engine - Audiophile Desktop GUI
 ================================================
 Interfaz de escritorio multiplataforma:
 * Linux (CachyOS/KDE y otras): PyQt6 + Qt WebEngine (QtWebChannel).
@@ -108,7 +108,7 @@ def detect_genre_for_artist(artist_name):
     return "Doom & Stoner Metal"
 
 
-class SpotiFLACBridge(QObject):
+class TotalFLACBridge(QObject):
     js_message = pyqtSignal(str)
 
     def __init__(self):
@@ -116,7 +116,8 @@ class SpotiFLACBridge(QObject):
         self._window = None
         self._qt_backend = False
         self._current_album = None
-        self._is_downloading = False
+        self._deezer_downloading = False
+        self._flacora_downloading = False
         if HAS_QT:
             self.js_message.connect(self._eval_js)
 
@@ -222,13 +223,13 @@ class SpotiFLACBridge(QObject):
         Inicia la descarga del álbum actual en un hilo aparte para no congelar
         la interfaz. El resultado final se notifica con window.onDownloadComplete.
         """
-        if self._is_downloading:
-            return {"success": False, "error": "Ya hay una descarga en curso."}
+        if self._deezer_downloading:
+            return {"success": False, "error": "Ya hay una descarga Deezer en curso."}
         if not self._current_album or not self._current_album.get("tracks"):
             return {"success": False, "error": "No hay álbum seleccionado."}
 
         album_snapshot = dict(self._current_album)
-        self._is_downloading = True
+        self._deezer_downloading = True
         threading.Thread(
             target=self._download_album_worker,
             args=(album_snapshot,),
@@ -309,7 +310,7 @@ class SpotiFLACBridge(QObject):
         except Exception as exc:
             result = {"success": False, "error": str(exc)}
         finally:
-            self._is_downloading = False
+            self._deezer_downloading = False
             self._emit_js(f"window.onDownloadComplete({json.dumps(result)});")
 
     # ------------------------------------------------------------------
@@ -551,6 +552,67 @@ class SpotiFLACBridge(QObject):
             "platform": sys.platform,
         }
 
+    # ------------------------------------------------------------------
+    # Flacora — motor Hi-Res gestionado (Tidal/Qobuz/Deezer/Amazon)
+    # ------------------------------------------------------------------
+    @pyqtSlot(result="QVariant")
+    def flacora_status(self):
+        from core.flacora import is_alive, FLACORA_BIN
+        return {"installed": FLACORA_BIN.exists(), "running": is_alive()}
+
+    @pyqtSlot(result="QVariant")
+    def flacora_ensure(self):
+        from core.flacora import launch
+        ok = launch()
+        return {"success": ok, "error": "" if ok else "No se pudo iniciar Flacora."}
+
+    @pyqtSlot(str, result="QVariant")
+    def flacora_search(self, artist_name):
+        from core.flacora import search_artist
+        try:
+            tracks = search_artist(str(artist_name).strip())
+            return {"success": True, "artist": artist_name, "tracks": tracks, "count": len(tracks)}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+    @pyqtSlot(str, result="QVariant")
+    def flacora_download(self, artist_name):
+        if self._flacora_downloading:
+            return {"success": False, "error": "Ya hay una descarga Hi-Res en curso."}
+
+        artist_name = str(artist_name).strip()
+        if not artist_name:
+            return {"success": False, "error": "Nombre de artista vacío."}
+
+        self._flacora_downloading = True
+        threading.Thread(
+            target=self._flacora_download_worker,
+            args=(artist_name,),
+            daemon=True,
+        ).start()
+        return {"success": True, "started": True}
+
+    def _flacora_download_worker(self, artist_name):
+        from core.flacora import download_artist
+        result = {"success": False, "error": "Descarga sin finalizar."}
+        try:
+            def on_progress(msg):
+                self._emit_js(f"window.onFlacoraProgress({json.dumps(msg)});")
+            res = download_artist(artist_name, on_progress=on_progress)
+            result = {
+                "success": res["matched"] > 0,
+                "matched": res["matched"],
+                "queued": res["queued"],
+                "artist": artist_name,
+            }
+            if res["matched"] == 0:
+                result["error"] = f"No se encontraron tracks de «{artist_name}» en Tidal."
+        except Exception as exc:
+            result = {"success": False, "error": str(exc)}
+        finally:
+            self._flacora_downloading = False
+            self._emit_js(f"window.onFlacoraComplete({json.dumps(result)});")
+
     @pyqtSlot(result="QVariant")
     def close_app(self):
         try:
@@ -579,13 +641,13 @@ if HAS_QT:
         def __init__(self, bridge, title, html_path, width=1180, height=780):
             self._bridge = bridge
             self._app = QApplication.instance() or QApplication(sys.argv[:1])
-            self._app.setApplicationName("SpotiFLAC Hi-Res Engine")
+            self._app.setApplicationName("TotalFLAC Hi-Res Engine")
             self._app.setApplicationVersion(__version__)
             app_icon = (
                 Path(__file__).resolve().parent
                 / "assets"
                 / "icons"
-                / "spotiflac-hi-res-engine-256.png"
+                / "totalflac-hi-res-engine-256.png"
             )
             if app_icon.exists():
                 icon = QIcon(str(app_icon))
@@ -661,9 +723,9 @@ if HAS_QT:
 
 
 def _use_qt_backend():
-    if os.environ.get("SPOTIFLAC_UI") == "webview":
+    if os.environ.get("TOTALFLAC_UI") == "webview":
         return False
-    if os.environ.get("SPOTIFLAC_UI") == "qt":
+    if os.environ.get("TOTALFLAC_UI") == "qt":
         return HAS_QT
     if sys.platform != "win32" and HAS_QT:
         return True
@@ -672,10 +734,23 @@ def _use_qt_backend():
     return False
 
 
+def _launch_flacora_background():
+    """Lanza Flacora en segundo plano para que esté listo cuando el usuario lo necesite."""
+    import atexit
+    from core.flacora import launch, FLACORA_BIN
+    if not FLACORA_BIN.exists():
+        print("[INFO] Flacora no encontrado; las descargas Hi-Res no estarán disponibles.", file=sys.stderr)
+        return
+    atexit.register(_shutdown_flacora)
+    threading.Thread(target=launch, daemon=True).start()
+
+
 def main():
-    bridge = SpotiFLACBridge()
+    bridge = TotalFLACBridge()
     html_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui", "index.html")
-    title = "SpotiFLAC Hi-Res Engine - Audiophile Lossless Curator"
+    title = "TotalFLAC Hi-Res Engine - Audiophile Lossless Curator"
+
+    _launch_flacora_background()
 
     if _use_qt_backend():
         try:
@@ -707,6 +782,14 @@ def main():
     bridge.set_window(window)
     webview.start(debug=False)
     sys.exit(0)
+
+
+def _shutdown_flacora():
+    try:
+        from core.flacora import shutdown
+        shutdown()
+    except Exception:
+        pass
 
 
 if __name__ == "__main__":

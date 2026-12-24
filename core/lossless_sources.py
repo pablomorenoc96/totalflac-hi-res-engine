@@ -1,5 +1,5 @@
 r"""
-Fuentes de audio FLAC sin pérdida real para SpotiFLAC Hi-Res Engine.
+Fuentes de audio FLAC sin pérdida real para TotalFLAC Hi-Res Engine.
 
 Reglas estrictas:
 * Solo se aceptan streams FLAC nativos (codec FLAC real, sin recodificar).
@@ -24,7 +24,7 @@ from pathlib import Path
 
 from core import config
 
-USER_AGENT = "SpotiFLAC-HiRes-Engine/2.1 (FLAC-lossless-only)"
+USER_AGENT = "TotalFLAC-HiRes-Engine/3.0 (FLAC-lossless-only)"
 ARCHIVE_SEARCH_URL = "https://archive.org/advancedsearch.php"
 ARCHIVE_METADATA_URL = "https://archive.org/metadata/{identifier}"
 ARCHIVE_DOWNLOAD_URL = "https://archive.org/download/{identifier}/{filename}"
@@ -449,7 +449,7 @@ def _local_artist_candidates(filepath):
 def find_local_candidates(artist, album, title, track_artist=None):
     """
     Busca FLAC nativos aportados por el usuario en la carpeta de entrada
-    (config `lossless_inbox`, `SPOTIFLAC_LOSSLESS_INBOX` o `_ENTRADA_DESCARGAS`).
+    (config `lossless_inbox`, `TOTALFLAC_LOSSLESS_INBOX` o `_ENTRADA_DESCARGAS`).
     """
     wanted_artists = [a for a in (artist, track_artist) if a]
     wanted_titles = _title_variants(title)

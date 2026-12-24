@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
-title SpotiFLAC Hi-Res Engine - Audiophile Curator
+title TotalFLAC Hi-Res Engine - Audiophile Curator
 
 echo ===============================================================================
-echo                SPOTIFLAC HI-RES ENGINE - AUDIOPHILE DESKTOP GUI
+echo                TOTALFLAC HI-RES ENGINE - AUDIOPHILE DESKTOP GUI
 echo ===============================================================================
 echo  Iniciando interfaz visual de alta fidelidad...
 echo  Prioridad: ⭐ Hi-Res 24-bit / 💿 FLAC 16-bit Lossless

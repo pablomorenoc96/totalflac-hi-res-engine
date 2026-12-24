@@ -1,5 +1,5 @@
 r"""
-SpotiFLAC Hi-Res Engine - Descargador de Discografías Completas
+TotalFLAC Hi-Res Engine - Descargador de Discografías Completas
 ==============================================================
 Descarga e integra automáticamente la discografía completa de un artista:
 * Resuelve todos los álbumes oficiales en Deezer Open API con anclaje de homónimos.
@@ -231,7 +231,7 @@ def is_album_complete(album_dir, expected_tracks_count=None):
 
 def download_full_discography(artist_query):
     print("=" * 80)
-    print("   SPOTIFLAC HI-RES ENGINE - DESCARGADOR DE DISCOGRAFÍAS COMPLETAS")
+    print("   TOTALFLAC HI-RES ENGINE - DESCARGADOR DE DISCOGRAFÍAS COMPLETAS")
     print("   Solo FLAC nativo: ⭐ Hi-Res 24-bit | 💿 Lossless 16-bit (CD Quality)")
     print("   Auditoría Acústica ffmpeg (0 Errores) + Carátulas 1000x1000 HD")
     print("=" * 80)

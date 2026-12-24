@@ -258,7 +258,7 @@ def process_downloads():
         print("\n[INFO] No se encontraron canciones nuevas en las carpetas de entrada:")
         for idir in INPUT_DIRS:
             print(f"       - {idir}")
-        print("\nPara procesar pistas, descárgalas con SpotiFLAC o colócalas en _ENTRADA_DESCARGAS.")
+        print("\nPara procesar pistas, descárgalas con TotalFLAC o colócalas en _ENTRADA_DESCARGAS.")
         return
 
     print(f"\nSe encontraron {len(candidates)} archivos de audio para auditar.\n")
@@ -290,7 +290,7 @@ def process_downloads():
         for cf, err in corrupt_files:
             print(f"  [ERROR] {cf.name}")
             print(f"     -> {err}")
-        print("\nRecomendación: Vuelve a descargar estas pistas en SpotiFLAC de forma individual.\n")
+        print("\nRecomendación: Vuelve a descargar estas pistas en TotalFLAC de forma individual.\n")
 
     if not valid_files:
         print("[INFO] No hay archivos sanos listos para sustituir.")

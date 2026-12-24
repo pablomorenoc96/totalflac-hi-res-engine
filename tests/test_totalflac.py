@@ -1,4 +1,4 @@
-"""Pruebas automáticas de SpotiFLAC Hi-Res Engine.
+"""Pruebas automáticas de TotalFLAC Hi-Res Engine.
 
 Todas usan bibliotecas sintéticas en carpetas temporales: nunca tocan la
 biblioteca real de música ni archivos personales.
@@ -112,7 +112,7 @@ def load_module(name):
 
 class TempEnvMixin:
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp(prefix="spotiflac-test-"))
+        self.tmp = Path(tempfile.mkdtemp(prefix="totalflac-test-"))
         self.lib = self.tmp / "MUSICA"
         self.lib.mkdir()
         self.cfg_file = self.tmp / "config.json"
@@ -122,10 +122,10 @@ class TempEnvMixin:
         self.env_patch = mock.patch.dict(
             os.environ,
             {
-                "SPOTIFLAC_LIBRARY": str(self.lib),
-                "SPOTIFLAC_CONFIG": str(self.cfg_file),
-                "SPOTIFLAC_STATS_CACHE": str(self.cache_file),
-                "SPOTIFLAC_LOSSLESS_INBOX": str(self.inbox),
+                "TOTALFLAC_LIBRARY": str(self.lib),
+                "TOTALFLAC_CONFIG": str(self.cfg_file),
+                "TOTALFLAC_STATS_CACHE": str(self.cache_file),
+                "TOTALFLAC_LOSSLESS_INBOX": str(self.inbox),
             },
             clear=False,
         )
@@ -172,7 +172,7 @@ class TestConfig(TempEnvMixin, unittest.TestCase):
     def test_buzon_lossless_configurable_por_entorno(self):
         custom = self.tmp / "entrada-lossless"
         custom.mkdir()
-        with mock.patch.dict(os.environ, {"SPOTIFLAC_LOSSLESS_INBOX": str(custom)}):
+        with mock.patch.dict(os.environ, {"TOTALFLAC_LOSSLESS_INBOX": str(custom)}):
             self.assertEqual(config.get_lossless_inbox_dirs(), [custom])
 
 
@@ -475,8 +475,8 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
     def test_app_sin_webview_usa_qt_o_falla_con_mensaje_claro(self):
         import app
 
-        self.assertTrue(hasattr(app, "SpotiFLACBridge"))
-        info = app.SpotiFLACBridge().get_runtime_info()
+        self.assertTrue(hasattr(app, "TotalFLACBridge"))
+        info = app.TotalFLACBridge().get_runtime_info()
         self.assertEqual(info["library_root"], str(self.lib))
         self.assertIn("version", info)
 
@@ -495,7 +495,7 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
             }),
             encoding="utf-8",
         )
-        stats = app.SpotiFLACBridge().get_library_stats()
+        stats = app.TotalFLACBridge().get_library_stats()
         self.assertEqual(stats["artists"], "7")
         self.assertEqual(stats["albums"], "9")
         self.assertEqual(stats["tracks"], "42")
@@ -517,7 +517,7 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
                 ]
             },
         }
-        bridge = app.SpotiFLACBridge()
+        bridge = app.TotalFLACBridge()
         with mock.patch.object(app, "fetch_deezer_metadata", return_value=raw):
             result = bridge.search("Banda - Disco")
         self.assertTrue(result["success"])
@@ -551,7 +551,7 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
                 {"track_position": 2, "title": "Dos", "artist": {"name": "Artista"}},
             ],
         }
-        bridge = app.SpotiFLACBridge()
+        bridge = app.TotalFLACBridge()
         emitted = []
         bridge._emit_js = lambda script: emitted.append(script)
 
@@ -591,25 +591,34 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
         self.assertNotIn("630+", html)
         self.assertNotIn("74.4", html)
 
-    def test_version_2_1_0_coherente_en_codigo_ui_docs(self):
+    def test_version_3_0_0_coherente_en_codigo_ui_docs(self):
         from core import __version__
-        self.assertEqual(__version__, "2.1.0")
+        self.assertEqual(__version__, "3.0.0")
         html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("v2.1.0", html)
+        self.assertIn("TotalFLAC Hi-Res Engine", html)
+        self.assertIn("v3.0.0", html)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("2.1.0", readme)
+        self.assertIn("3.0.0", readme)
+        self.assertIn("Flacora", readme)
         self.assertIn("PyQt6", readme)
         self.assertIn("instalar_linux.sh", readme)
         self.assertIn("lossless_inbox", readme)
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertIn("2.1.0", changelog)
+        self.assertIn("3.0.0", changelog)
+
+    def test_flacora_sin_binario_no_falla(self):
+        from core import flacora
+
+        with mock.patch.object(flacora, "FLACORA_BIN", self.tmp / "no-existe"), \
+                mock.patch.object(flacora, "RPC_SOCK", self.tmp / "no.sock"):
+            self.assertFalse(flacora.launch())
 
     def test_iconos_existen_con_tamanos_reales(self):
         import struct
 
         icons_dir = ROOT / "assets" / "icons"
         for size in (16, 24, 32, 48, 64, 128, 256, 512):
-            png = icons_dir / f"spotiflac-hi-res-engine-{size}.png"
+            png = icons_dir / f"totalflac-hi-res-engine-{size}.png"
             self.assertTrue(png.is_file(), f"Falta {png}")
             header = png.read_bytes()[:24]
             self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
@@ -644,10 +653,10 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
             proc = subprocess.run(["bash", "-n", str(path)], capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
 
-        desktop = (ROOT / "assets" / "spotiflac-hi-res-engine.desktop").read_text(encoding="utf-8")
+        desktop = (ROOT / "assets" / "totalflac-hi-res-engine.desktop").read_text(encoding="utf-8")
         self.assertIn("[Desktop Entry]", desktop)
         self.assertIn("Exec=__APP_DIR__/INICIAR_APP.sh", desktop)
-        self.assertIn("Icon=spotiflac-hi-res-engine", desktop)
+        self.assertIn("Icon=totalflac-hi-res-engine", desktop)
 
     def test_instalador_linux_en_home_sintetico(self):
         fake_home = self.tmp / "home-falso"
@@ -667,15 +676,15 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
             cwd=str(ROOT),
         )
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
-        desktop_file = data_home / "applications" / "spotiflac-hi-res-engine.desktop"
+        desktop_file = data_home / "applications" / "totalflac-hi-res-engine.desktop"
         self.assertTrue(desktop_file.is_file())
         content = desktop_file.read_text(encoding="utf-8")
         self.assertNotIn("__APP_DIR__", content)
         self.assertIn(f"Exec={ROOT}/INICIAR_APP.sh", content)
         for size in (16, 24, 32, 48, 64, 128, 256, 512):
-            icon = data_home / "icons" / "hicolor" / f"{size}x{size}" / "apps" / "spotiflac-hi-res-engine.png"
+            icon = data_home / "icons" / "hicolor" / f"{size}x{size}" / "apps" / "totalflac-hi-res-engine.png"
             self.assertTrue(icon.is_file(), f"No se instaló icono {size}")
-        shortcut = fake_home / "Escritorio" / "SpotiFLAC-Hi-Res-Engine.desktop"
+        shortcut = fake_home / "Escritorio" / "TotalFLAC-Hi-Res-Engine.desktop"
         self.assertTrue(shortcut.is_file(), "No se creó el acceso directo del escritorio")
         self.assertTrue(os.access(shortcut, os.X_OK))
 
@@ -690,7 +699,7 @@ class TestInterfaz(TempEnvMixin, unittest.TestCase):
         self.assertFalse(desktop_file.exists())
         self.assertFalse(shortcut.exists())
         self.assertFalse(
-            (data_home / "icons" / "hicolor" / "256x256" / "apps" / "spotiflac-hi-res-engine.png").exists()
+            (data_home / "icons" / "hicolor" / "256x256" / "apps" / "totalflac-hi-res-engine.png").exists()
         )
 
     def test_ytdlp_en_linux_ignora_config_de_windows(self):

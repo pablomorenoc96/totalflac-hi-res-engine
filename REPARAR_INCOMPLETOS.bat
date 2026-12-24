@@ -1,10 +1,10 @@
 @echo off
-title SPOTIFLAC HI-RES ENGINE - REPARADOR DE ALBUMES INCOMPLETOS
+title TOTALFLAC HI-RES ENGINE - REPARADOR DE ALBUMES INCOMPLETOS
 color 0E
 cd /d "D:\MUSICA"
 
 echo ===============================================================================
-echo    SPOTIFLAC HI-RES ENGINE - REPARACION DE ALBUMES INCOMPLETOS
+echo    TOTALFLAC HI-RES ENGINE - REPARACION DE ALBUMES INCOMPLETOS
 echo ===============================================================================
 echo  Detecta albumes con solo portada (cover.jpg) o pistas faltantes en secuencia
 echo  y descarga automaticamente las pistas que faltan a maxima calidad FLAC.

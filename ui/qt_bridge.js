@@ -30,6 +30,10 @@
       "get_library_stats",
       "get_runtime_info",
       "close_app",
+      "flacora_status",
+      "flacora_ensure",
+      "flacora_search",
+      "flacora_download",
     ];
 
     const api = {};

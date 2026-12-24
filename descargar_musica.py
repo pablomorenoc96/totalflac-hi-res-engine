@@ -28,7 +28,7 @@ def detect_genre_for_artist(artist_name):
 
 def main():
     print("=" * 80)
-    print("   SPOTIFLAC HI-RES ENGINE - DESCARGADOR INTERACTIVO (1 CLIC)")
+    print("   TOTALFLAC HI-RES ENGINE - DESCARGADOR INTERACTIVO (1 CLIC)")
     print("   Solo FLAC nativo sin pérdida real: 16-bit CD / 24-bit Hi-Res")
     print("   Fuentes: Internet Archive (etiqueta permitida) y carpeta local de entrada")
     print("   Auditoría Acústica ffmpeg (0 Errores) + Carátula 1000x1000 HD")

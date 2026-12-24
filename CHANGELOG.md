@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.0.0 — 2026-12-23
+
+Rebranding a **TotalFLAC Hi-Res Engine** e integración del motor Hi-Res opcional Flacora.
+
+### Añadido
+- **Integración Flacora** (`core/flacora.py` + puente `TotalFLACBridge` en `app.py` + sección de progreso en la interfaz):
+  - Botón **Hi-Res** en la barra de búsqueda, indicador de conexión y registro de progreso.
+  - Lanzamiento gestionado del binario local de Flacora (`~/Descargas/Flacora-1.0.9-linux-x64.AppImage`) con bloqueo para evitar arranques duplicados y cierre ordenado al salir de la aplicación.
+  - Comunicación JSON-RPC por socket Unix; si Flacora no está instalado, el botón queda desactivado sin afectar al motor lossless local.
+- **Rebranding TotalFLAC**: clase `TotalFLACBridge`, variables de entorno `TOTALFLAC_*`, configuración en `~/.config/totalflac-hi-res-engine/config.json`, iconos, lanzadores, instalador y accesos de escritorio renombrados.
+
+### Cambiado
+- `core/lossless_sources.py` usa el User-Agent de TotalFLAC 3.0.
+- Documentación, README y pruebas renombradas/actualizadas a `tests/test_totalflac.py` y versión 3.0.0.
+
+### Corregido
+- La prueba de coherencia de versión y las referencias a la versión anterior quedaron alineadas con 3.0.0.
+- La interfaz tolera respuestas nulas del puente Flacora sin lanzar errores.
+- `core/flacora.py` comprueba que el binario exista antes de lanzarlo y evita procesos huérfanos o duplicados.
+
 ## 2.1.0 — 2026-12-22
 
 Descarga estricta de FLAC sin pérdida real, sin conversiones de fuentes con pérdida.

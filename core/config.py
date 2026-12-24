@@ -1,10 +1,10 @@
 r"""
-Configuración central multiplataforma de SpotiFLAC Hi-Res Engine.
+Configuración central multiplataforma de TotalFLAC Hi-Res Engine.
 
 Prioridad:
-1. Variables de entorno (útil para pruebas): SPOTIFLAC_LIBRARY, SPOTIFLAC_CONFIG.
-2. Archivo ~/.config/spotiflac-hi-res-engine/config.json (Linux)
-   o %APPDATA%\spotiflac-hi-res-engine\config.json (Windows).
+1. Variables de entorno (útil para pruebas): TOTALFLAC_LIBRARY, TOTALFLAC_CONFIG.
+2. Archivo ~/.config/totalflac-hi-res-engine/config.json (Linux)
+   o %APPDATA%\totalflac-hi-res-engine\config.json (Windows).
 3. Valores por defecto según el sistema.
 """
 
@@ -20,14 +20,14 @@ APP_DIR = Path(__file__).resolve().parent.parent
 
 def config_file():
     """Devuelve la ruta del archivo de configuración del usuario."""
-    env = os.environ.get("SPOTIFLAC_CONFIG")
+    env = os.environ.get("TOTALFLAC_CONFIG")
     if env:
         return Path(env).expanduser()
     if sys.platform == "win32":
         base = os.environ.get("APPDATA") or str(Path.home())
-        return Path(base) / "spotiflac-hi-res-engine" / "config.json"
+        return Path(base) / "totalflac-hi-res-engine" / "config.json"
     base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
-    return Path(base) / "spotiflac-hi-res-engine" / "config.json"
+    return Path(base) / "totalflac-hi-res-engine" / "config.json"
 
 
 def load_config():
@@ -51,7 +51,7 @@ def _path_value(value, default):
 
 
 def default_library_root():
-    env = os.environ.get("SPOTIFLAC_LIBRARY")
+    env = os.environ.get("TOTALFLAC_LIBRARY")
     if env:
         return Path(env).expanduser()
     if sys.platform == "win32":
@@ -87,10 +87,10 @@ def get_lossless_inbox_dirs():
     Carpetas donde el usuario puede dejar FLAC sin pérdida propios
     (compras, copias de CD, descargas legítimas) para que la app los importe.
     Por defecto: <biblioteca>/_ENTRADA_DESCARGAS.
-    Configurable con SPOTIFLAC_LOSSLESS_INBOX (separado por os.pathsep) o
+    Configurable con TOTALFLAC_LOSSLESS_INBOX (separado por os.pathsep) o
     config.json -> "lossless_inbox": "ruta" | ["ruta1", "ruta2"].
     """
-    raw = os.environ.get("SPOTIFLAC_LOSSLESS_INBOX")
+    raw = os.environ.get("TOTALFLAC_LOSSLESS_INBOX")
     if raw is None:
         raw = load_config().get("lossless_inbox")
     items = []
@@ -103,14 +103,14 @@ def get_lossless_inbox_dirs():
 
 
 def get_stats_cache_file():
-    raw = os.environ.get("SPOTIFLAC_STATS_CACHE")
+    raw = os.environ.get("TOTALFLAC_STATS_CACHE")
     if raw:
         return Path(raw).expanduser()
     if sys.platform == "win32":
         base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
     else:
         base = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
-    return Path(base) / "spotiflac-hi-res-engine" / "stats.json"
+    return Path(base) / "totalflac-hi-res-engine" / "stats.json"
 
 
 def get_cache_file():
@@ -139,7 +139,7 @@ def get_known_artists_file():
 def get_player_command():
     """Devuelve una lista con el comando del reproductor, o [] si no se encontró."""
     cfg = load_config()
-    raw = os.environ.get("SPOTIFLAC_PLAYER") or cfg.get("player")
+    raw = os.environ.get("TOTALFLAC_PLAYER") or cfg.get("player")
     if raw:
         if isinstance(raw, list):
             return [str(part) for part in raw]
@@ -173,13 +173,13 @@ def get_effective_library_root():
 
 def get_ytdlp_config_file():
     """Archivo de configuración opcional de yt-dlp para Linux."""
-    env = os.environ.get("SPOTIFLAC_YTDLP_CONFIG")
+    env = os.environ.get("TOTALFLAC_YTDLP_CONFIG")
     if env:
         return Path(env).expanduser()
     if sys.platform == "win32":
         return None
     base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
-    return Path(base) / "spotiflac-hi-res-engine" / "yt-dlp.conf"
+    return Path(base) / "totalflac-hi-res-engine" / "yt-dlp.conf"
 
 
 def get_ytdlp_base_args():
@@ -190,7 +190,7 @@ def get_ytdlp_base_args():
     su carpeta local). En Linux se ignora esa configuración para no cargar
     rutas de Windows (node.exe, perfil de Firefox de Windows) que hacían fallar
     todas las descargas desde /mnt/d/MUSICA. Se puede usar una configuración
-    propia de Linux en ~/.config/spotiflac-hi-res-engine/yt-dlp.conf.
+    propia de Linux en ~/.config/totalflac-hi-res-engine/yt-dlp.conf.
     """
     if sys.platform == "win32":
         return []

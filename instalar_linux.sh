@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SpotiFLAC Hi-Res Engine - Instalador de accesos e iconos para el usuario (Linux)
+# TotalFLAC Hi-Res Engine - Instalador de accesos e iconos para el usuario (Linux)
 # No usa sudo: todo se instala en ~/.local/share (o $XDG_DATA_HOME).
 #
 # Uso:
@@ -11,7 +11,7 @@ APP_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 APPLICATIONS_DIR="$DATA_HOME/applications"
 ICONS_DIR="$DATA_HOME/icons/hicolor"
-DESKTOP_FILE="$APPLICATIONS_DIR/spotiflac-hi-res-engine.desktop"
+DESKTOP_FILE="$APPLICATIONS_DIR/totalflac-hi-res-engine.desktop"
 SIZES=(16 24 32 48 64 128 256 512)
 
 # Acceso directo opcional en el escritorio del usuario (KDE/XFCE/GNOME)
@@ -34,7 +34,7 @@ resolve_desktop_dir() {
 DESKTOP_DIR="$(resolve_desktop_dir || true)"
 DESKTOP_SHORTCUT=""
 if [[ -n "$DESKTOP_DIR" && -d "$DESKTOP_DIR" && "$DESKTOP_DIR" != "$HOME" ]]; then
-  DESKTOP_SHORTCUT="$DESKTOP_DIR/SpotiFLAC-Hi-Res-Engine.desktop"
+  DESKTOP_SHORTCUT="$DESKTOP_DIR/TotalFLAC-Hi-Res-Engine.desktop"
 fi
 
 refresh_caches() {
@@ -55,10 +55,10 @@ if [[ "${1:-}" == "--desinstalar" ]]; then
   rm -f "$DESKTOP_FILE"
   [[ -n "$DESKTOP_SHORTCUT" ]] && rm -f "$DESKTOP_SHORTCUT"
   for size in "${SIZES[@]}"; do
-    rm -f "$ICONS_DIR/${size}x${size}/apps/spotiflac-hi-res-engine.png"
+    rm -f "$ICONS_DIR/${size}x${size}/apps/totalflac-hi-res-engine.png"
   done
   refresh_caches
-  echo "[OK] Accesos e iconos de SpotiFLAC Hi-Res Engine desinstalados de $DATA_HOME"
+  echo "[OK] Accesos e iconos de TotalFLAC Hi-Res Engine desinstalados de $DATA_HOME"
   exit 0
 fi
 
@@ -69,18 +69,18 @@ fi
 
 mkdir -p "$APPLICATIONS_DIR"
 for size in "${SIZES[@]}"; do
-  src="$APP_DIR/assets/icons/spotiflac-hi-res-engine-${size}.png"
+  src="$APP_DIR/assets/icons/totalflac-hi-res-engine-${size}.png"
   if [[ ! -f "$src" ]]; then
     echo "[ERROR] Falta el icono $src" >&2
     exit 1
   fi
   dest_dir="$ICONS_DIR/${size}x${size}/apps"
   mkdir -p "$dest_dir"
-  install -m 644 "$src" "$dest_dir/spotiflac-hi-res-engine.png"
+  install -m 644 "$src" "$dest_dir/totalflac-hi-res-engine.png"
 done
 
 sed "s|__APP_DIR__|$APP_DIR|g" \
-  "$APP_DIR/assets/spotiflac-hi-res-engine.desktop" > "$DESKTOP_FILE"
+  "$APP_DIR/assets/totalflac-hi-res-engine.desktop" > "$DESKTOP_FILE"
 chmod 644 "$DESKTOP_FILE"
 if [[ -n "$DESKTOP_SHORTCUT" ]]; then
   install -m 755 "$DESKTOP_FILE" "$DESKTOP_SHORTCUT"
@@ -95,7 +95,7 @@ chmod +x "$APP_DIR"/INICIAR_APP.sh \
   "$APP_DIR"/PROCESAR_DESCARGAS.sh 2>/dev/null || true
 
 refresh_caches
-echo "[OK] Instalados iconos y lanzador de SpotiFLAC Hi-Res Engine"
+echo "[OK] Instalados iconos y lanzador de TotalFLAC Hi-Res Engine"
 echo "     Lanzador: $DESKTOP_FILE"
-echo "     Iconos:   $ICONS_DIR/<tamaño>/apps/spotiflac-hi-res-engine.png"
+echo "     Iconos:   $ICONS_DIR/<tamaño>/apps/totalflac-hi-res-engine.png"
 [[ -n "$DESKTOP_SHORTCUT" ]] && echo "     Escritorio: $DESKTOP_SHORTCUT"

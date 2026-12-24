@@ -1,12 +1,12 @@
 r"""
-SPOTIFLAC HI-RES ENGINE - MONITOR Y ACTUALIZADOR DE BIBLIOTECA AUTOMÁTICO (1 CLIC)
+TOTALFLAC HI-RES ENGINE - MONITOR Y ACTUALIZADOR DE BIBLIOTECA AUTOMÁTICO (1 CLIC)
 ===================================================================================
 * Descarga SOLO FLAC nativo sin pérdida real (16-bit CD / 24-bit Hi-Res).
 * Fuentes: carpeta local de entrada (FLAC propio) e Internet Archive (etree / CC).
 * Nunca convierte Opus/AAC/MP3 a FLAC ni inventa archivos Hi-Res.
 * Rechazo absoluto de pistas corruptas, cortadas o sin fuente lossless real.
 * Integración bidireccional:
-    1. Procesa, audita y organiza descargas entrantes de SpotiFLAC (D:\MUSICA\Album).
+    1. Procesa, audita y organiza descargas entrantes de TotalFLAC (D:\MUSICA\Album).
     2. Escanea toda la biblioteca (630+ artistas) en paralelo con anclaje de discografía.
     3. Descarga novedades oficiales con carátulas en alta resolución (1000x1000 cover.jpg).
     4. 100% Automático. Cero procesos o servicios residentes en segundo plano.
@@ -243,7 +243,7 @@ def inspect_and_verify_audio(filepath, is_native_lossless=None, stream_codec=Non
         return False, False, f"Error leyendo cabecera FLAC: {e}"
 
 # =============================================================================
-# PROCESAMIENTO DE DESCARGAS ENTRANTE (BUZÓN / SPOTIFLAC)
+# PROCESAMIENTO DE DESCARGAS ENTRANTE (BUZÓN / TOTALFLAC)
 # =============================================================================
 
 def process_inbox(artists_map):
@@ -895,7 +895,7 @@ def check_and_update(artists, auto_download=True, specific_artist=None):
 def main():
     print("""
 ========================================================================
-   SPOTIFLAC HI-RES ENGINE - MONITOR Y ACTUALIZADOR DE BIBLIOTECA (1 CLIC)
+   TOTALFLAC HI-RES ENGINE - MONITOR Y ACTUALIZADOR DE BIBLIOTECA (1 CLIC)
 ========================================================================
  * Solo FLAC nativo sin pérdida real: 16-bit CD (44.1 kHz) / 24-bit Hi-Res.
  * Fuentes: carpeta local de entrada e Internet Archive (etree / CC).

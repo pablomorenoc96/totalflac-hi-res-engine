@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SpotiFLAC Hi-Res Engine - Auditor de FLAC falsos.
+TotalFLAC Hi-Res Engine - Auditor de FLAC falsos.
 
 Revisa una carpeta (por defecto la biblioteca configurada) buscando:
   * Etiquetas SOURCE_CODEC/AUDIO_FIDELITY que delaten Opus/AAC/MP3/streaming.
@@ -64,7 +64,7 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         print("=" * 78)
-        print(" AUDITORIA DE FLAC FALSOS - SpotiFLAC Hi-Res Engine")
+        print(" AUDITORIA DE FLAC FALSOS - TotalFLAC Hi-Res Engine")
         print(f" Carpeta: {root}")
         print(f" Modo: {'PROFUNDO (etiquetas + espectro)' if deep else 'RAPIDO (etiquetas/contenedor/24-bit)'}")
         print("=" * 78)

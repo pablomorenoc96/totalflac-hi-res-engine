@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>SpotiFLAC Hi-Res Engine - Audiophile Curator</title>
-  <link rel="icon" type="image/png" href="../assets/icons/spotiflac-hi-res-engine-64.png">
+  <title>TotalFLAC Hi-Res Engine - Audiophile Curator</title>
+  <link rel="icon" type="image/png" href="../assets/icons/totalflac-hi-res-engine-64.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,9 +11,9 @@
   <!-- Left Sidebar -->
   <aside class="sidebar">
     <div class="brand">
-      <img class="brand-icon" src="../assets/icons/spotiflac-hi-res-engine-64.png" alt="SpotiFLAC Hi-Res Engine" style="object-fit: cover; background: transparent; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);" />
+      <img class="brand-icon" src="../assets/icons/totalflac-hi-res-engine-64.png" alt="TotalFLAC Hi-Res Engine" style="object-fit: cover; background: transparent; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);" />
       <div class="brand-text">
-        <h1>SpotiFLAC</h1>
+        <h1>TotalFLAC</h1>
         <span>Hi-Res Engine</span>
       </div>
     </div>
@@ -41,8 +41,12 @@
       <button class="btn-foobar" onclick="openFoobar()">
         <span>▶️</span> Abrir foobar2000
       </button>
+      <div id="flacoraStatusBar" class="flacora-status">
+        <span id="flacoraStatusDot" class="status-dot status-dot-loading"></span>
+        <span id="flacoraStatusText">Flacora: iniciando...</span>
+      </div>
       <div id="appVersionLabel" style="font-size: 11px; color: var(--text-muted); text-align: center;">
-        v2.1.0 • Solo FLAC sin pérdida
+        v3.0.0 • Solo FLAC sin pérdida
       </div>
     </div>
   </aside>
@@ -52,18 +56,20 @@
 
     <!-- Top Search Header -->
     <header class="top-header">
-      <div class="search-box-container" style="width: 540px;">
+      <div class="search-box-container">
         <span class="search-icon-btn">🔍</span>
-        <input 
-          type="text" 
-          id="searchInput" 
-          class="search-input" 
-          placeholder="Busca Artista, Álbum o pega URL de Spotify/Deezer..." 
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Artista, Álbum o URL de Spotify/Deezer..."
           onkeydown="if(event.key === 'Enter') searchAlbum()"
-          style="padding-right: 175px;"
         />
-        <button class="btn-search-go" style="right: 76px; background: #3b82f6;" onclick="searchDiscography()">Discografía</button>
-        <button class="btn-search-go" onclick="searchAlbum()">Álbum</button>
+        <div class="search-btn-group">
+          <button class="btn-search btn-flacora" onclick="flacoraDownload()">Hi-Res</button>
+          <button class="btn-search btn-disco" onclick="searchDiscography()">Disco</button>
+          <button class="btn-search btn-album" onclick="searchAlbum()">Álbum</button>
+        </div>
       </div>
 
       <div class="header-badges">
@@ -159,6 +165,18 @@
         <div id="discoAlbumsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px;">
           <!-- Populated by JS -->
         </div>
+      </div>
+
+      <!-- Flacora Hi-Res Download Progress -->
+      <div id="flacoraSection" style="display: none;">
+        <div class="banner-action-box flacora-banner">
+          <div class="banner-text">
+            <h3 id="flacoraTitle" class="flacora-title">Descarga Hi-Res</h3>
+            <p id="flacoraStatus">Iniciando...</p>
+          </div>
+          <div id="flacoraSpinner" class="flacora-spinner">&#9881;</div>
+        </div>
+        <div id="flacoraLog" class="flacora-log"></div>
       </div>
 
       <!-- Empty State Default -->

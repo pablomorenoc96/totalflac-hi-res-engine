@@ -1,5 +1,5 @@
 /**
- * SpotiFLAC Hi-Res Engine - Audiophile Frontend Controller
+ * TotalFLAC Hi-Res Engine - Audiophile Frontend Controller
  * Communicates with PyWebView Python Bridge
  */
 
@@ -60,15 +60,14 @@ async function searchDiscography() {
   const query = document.getElementById('searchInput').value.trim();
   if (!query) return;
 
-  const btnDisco = document.querySelectorAll('.btn-search-go')[0];
-  const origText = btnDisco.innerText;
-  btnDisco.innerText = "Cargando...";
-  btnDisco.disabled = true;
+  const btnDisco = document.querySelector('.btn-disco');
+  const origText = btnDisco ? btnDisco.innerText : 'Disco';
+  if (btnDisco) { btnDisco.innerText = "..."; btnDisco.disabled = true; }
 
   try {
     const api = getApi();
     if (!api) {
-      alert("La API de SpotiFLAC Hi-Res Engine no está conectada.");
+      alert("La API de TotalFLAC Hi-Res Engine no está conectada.");
       return;
     }
 
@@ -84,8 +83,7 @@ async function searchDiscography() {
     console.error("Error al buscar discografía:", err);
     alert("Error al buscar discografía: " + err);
   } finally {
-    btnDisco.innerText = origText;
-    btnDisco.disabled = false;
+    if (btnDisco) { btnDisco.innerText = origText; btnDisco.disabled = false; }
   }
 }
 
@@ -277,15 +275,14 @@ async function searchAlbum() {
   const query = document.getElementById('searchInput').value.trim();
   if (!query) return;
 
-  const btnSearch = document.querySelector('.btn-search-go');
-  const originalText = btnSearch.innerText;
-  btnSearch.innerText = "Buscando...";
-  btnSearch.disabled = true;
+  const btnSearch = document.querySelector('.btn-album');
+  const originalText = btnSearch ? btnSearch.innerText : 'Álbum';
+  if (btnSearch) { btnSearch.innerText = "..."; btnSearch.disabled = true; }
 
   try {
     const api = getApi();
     if (!api) {
-      alert("La API de SpotiFLAC Hi-Res Engine no está conectada.");
+      alert("La API de TotalFLAC Hi-Res Engine no está conectada.");
       return;
     }
 
@@ -310,8 +307,7 @@ async function searchAlbum() {
     console.error("Error al buscar:", err);
     alert("Error interno al buscar: " + err);
   } finally {
-    btnSearch.innerText = originalText;
-    btnSearch.disabled = false;
+    if (btnSearch) { btnSearch.innerText = originalText; btnSearch.disabled = false; }
   }
 }
 
@@ -408,7 +404,7 @@ async function startDownload() {
   }
   const api = getApi();
   if (!api) {
-    alert("La API de SpotiFLAC Hi-Res Engine no está conectada.");
+    alert("La API de TotalFLAC Hi-Res Engine no está conectada.");
     return { success: false, error: 'API no conectada.' };
   }
 
@@ -588,7 +584,7 @@ async function runFakeFlacAudit() {
   try {
     const api = getApi();
     if (!api) {
-      appendAuditLog('[ERROR] La API de SpotiFLAC Hi-Res Engine no está conectada.', 'error');
+      appendAuditLog('[ERROR] La API de TotalFLAC Hi-Res Engine no está conectada.', 'error');
       return;
     }
     const res = await api.audit_fake_flacs();
@@ -661,8 +657,32 @@ function updateRuntimeInfoUI(info) {
   }
 }
 
+function updateFlacoraStatus(state, text) {
+  const dot = document.getElementById('flacoraStatusDot');
+  const label = document.getElementById('flacoraStatusText');
+  if (dot) { dot.className = 'status-dot status-dot-' + state; }
+  if (label) { label.innerText = text; }
+  const btn = document.querySelector('.btn-flacora');
+  if (btn) { btn.disabled = (state !== 'ok'); }
+}
+
+async function pollFlacoraStatus() {
+  const api = getApi();
+  if (!api || !api.flacora_ensure) return;
+  try {
+    const res = await api.flacora_ensure();
+    if (res && res.success) {
+      updateFlacoraStatus('ok', 'Hi-Res: conectado');
+    } else {
+      updateFlacoraStatus('error', (res && res.error) || 'Hi-Res: sin conexión');
+    }
+  } catch (e) {
+    updateFlacoraStatus('error', 'Hi-Res: sin conexión');
+  }
+}
+
 window.addEventListener('pywebviewready', async () => {
-  appendAuditLog('[INFO] Interfaz inicializada. Motor SpotiFLAC Hi-Res listo.', 'info');
+  appendAuditLog('[INFO] Interfaz inicializada. Motor TotalFLAC Hi-Res listo.', 'info');
 
   try {
     const api = getApi();
@@ -675,9 +695,9 @@ window.addEventListener('pywebviewready', async () => {
       renderKnownArtists(artists);
 
       const stats = await api.get_library_stats();
-      if (stats) {
-        updateStatsUI(stats);
-      }
+      if (stats) { updateStatsUI(stats); }
+
+      pollFlacoraStatus();
     }
   } catch (e) {
     console.error("Error al cargar datos iniciales:", e);
@@ -742,3 +762,77 @@ function updateStatsUI(stats) {
     hiresSub.innerText = `${rest}% Lossless 16-bit`;
   }
 }
+
+// ==================================================================
+// Flacora Integration — Hi-Res download via Tidal/Qobuz/Deezer/Amazon
+// ==================================================================
+const fEl = {
+  get section()  { return document.getElementById('flacoraSection'); },
+  get title()    { return document.getElementById('flacoraTitle'); },
+  get status()   { return document.getElementById('flacoraStatus'); },
+  get log()      { return document.getElementById('flacoraLog'); },
+  get spinner()  { return document.getElementById('flacoraSpinner'); },
+  get btn()      { return document.querySelector('.btn-flacora'); },
+};
+
+async function flacoraDownload() {
+  const query = document.getElementById('searchInput').value.trim();
+  if (!query) {
+    alert("Escribe el nombre del artista para buscar con Hi-Res.");
+    return;
+  }
+
+  const api = getApi();
+  if (!api) { alert("La API no está conectada."); return; }
+
+  if (fEl.btn) { fEl.btn.disabled = true; fEl.btn.innerText = '...'; }
+
+  switchTab('download');
+  document.getElementById('emptySearchState').style.display = 'none';
+  document.getElementById('albumHero').style.display = 'none';
+  document.getElementById('tracklistSection').style.display = 'none';
+  document.getElementById('discographySection').style.display = 'none';
+  fEl.section.style.display = 'block';
+
+  fEl.title.innerText = `Descargando «${query}» en Hi-Res`;
+  fEl.status.innerText = 'Conectando con motor Hi-Res...';
+  fEl.log.innerText = '';
+  fEl.spinner.style.display = 'inline-block';
+
+  try {
+    const result = await api.flacora_download(query);
+    if (!result || !result.success) {
+      if (!result || !result.started) {
+        fEl.status.innerText = (result && result.error) || 'Error al iniciar.';
+        fEl.spinner.style.display = 'none';
+      }
+    }
+  } catch (err) {
+    fEl.status.innerText = 'Error: ' + err;
+    fEl.spinner.style.display = 'none';
+  }
+}
+
+window.onFlacoraProgress = function(msg) {
+  if (fEl.status) fEl.status.innerText = msg;
+  if (fEl.log) {
+    fEl.log.innerText += msg + '\n';
+    fEl.log.scrollTop = fEl.log.scrollHeight;
+  }
+};
+
+window.onFlacoraComplete = function(result) {
+  if (fEl.spinner) fEl.spinner.style.display = 'none';
+  if (fEl.btn) { fEl.btn.disabled = false; fEl.btn.innerText = 'Hi-Res'; }
+  result = result || {};
+
+  if (result.success) {
+    const msg = `Listo: ${result.matched} tracks de «${result.artist}» en cola Hi-Res (${result.queued} tracks).`;
+    if (fEl.status) fEl.status.innerText = msg;
+    if (fEl.log) fEl.log.innerText += '\n' + msg + '\n';
+  } else {
+    const msg = result.error || 'Descarga fallida.';
+    if (fEl.status) fEl.status.innerText = 'Error: ' + msg;
+    if (fEl.log) fEl.log.innerText += '\nError: ' + msg + '\n';
+  }
+};
