@@ -1,0 +1,1837 @@
+{
+  "timestamp": "2026-12-24T23:36:35.870821",
+  "total_moves": 176,
+  "total_errors": 0,
+  "total_skipped": 0,
+  "moves": [
+    {
+      "artist": "AYAT",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Ammit",
+      "from": "Black Metal",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Angizia",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Pop",
+        "Pop Internacional"
+      ]
+    },
+    {
+      "artist": "Anguished",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Azarath",
+      "from": "Black Metal",
+      "to": "Death Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Alternativo",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Bestial Mockery",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Bestial Warlust",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Metal",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Black Autumn",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Blasphemy",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro",
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Ces Cadaveres",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Cruel Force",
+      "from": "Black Metal",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "DESTRUCTION",
+      "from": "Black Metal",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Deathhammer",
+      "from": "Black Metal",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Diocletian",
+      "from": "Black Metal",
+      "to": "Death Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Elysian Blaze",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Emit",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Pop",
+        "Rap/Hip Hop",
+        "Singer & Songwriter"
+      ]
+    },
+    {
+      "artist": "Feigur",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Filmy Ghost",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Películas/Juegos"
+      ]
+    },
+    {
+      "artist": "Forgotten Ruin",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Goat Rider",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Grisatre",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Isak Roen",
+      "from": "Black Metal",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Pop",
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Kalmah",
+      "from": "Black Metal",
+      "to": "Death Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Lustre",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Moonspell",
+      "from": "Black Metal",
+      "to": "Doom & Stoner Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Morgul",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Photophobia",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Rock",
+        "Trance"
+      ]
+    },
+    {
+      "artist": "Saccage",
+      "from": "Black Metal",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Metal",
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Shining",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Sodom",
+      "from": "Black Metal",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Svampe Alkemi",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Sólstafir",
+      "from": "Black Metal",
+      "to": "Doom & Stoner Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "THE GATES",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Hard Rock",
+        "Metal",
+        "Rock",
+        "Rock Indie/Pop Rock"
+      ]
+    },
+    {
+      "artist": "The Bishop of Hexen",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Trist",
+      "from": "Black Metal",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rap/Hip Hop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Ulver",
+      "from": "Black Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Vampyress",
+      "from": "Black Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Witchery",
+      "from": "Black Metal",
+      "to": "Death Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Rondò Veneziano",
+      "from": "Clásica, Folk & Bandas Sonoras",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Pop",
+        "Pop Internacional",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Arch Enemy",
+      "from": "Death Metal",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Gojira",
+      "from": "Death Metal",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Hymenotomy",
+      "from": "Death Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Incinerated",
+      "from": "Death Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Matango",
+      "from": "Death Metal",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rap/Hip Hop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Opeth",
+      "from": "Death Metal",
+      "to": "Doom & Stoner Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "SKyfire",
+      "from": "Death Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Country",
+        "Cristiana",
+        "Góspel"
+      ]
+    },
+    {
+      "artist": "UNDEAD CORPORATION DOUJIN WORKS",
+      "from": "Death Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Vader",
+      "from": "Death Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Acid Bath",
+      "from": "Doom & Stoner Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Agrupacion Ilegal Los Imparciales",
+      "from": "Doom & Stoner Metal",
+      "to": "Salsa & Música Latina",
+      "source": "deezer",
+      "deezer_genres": [
+        "Cumbia",
+        "Latino"
+      ]
+    },
+    {
+      "artist": "Blackthorn",
+      "from": "Doom & Stoner Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Casa De Brujas",
+      "from": "Doom & Stoner Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Pop",
+        "Indie Rock",
+        "Rock",
+        "Rock Indie/Pop Rock"
+      ]
+    },
+    {
+      "artist": "Castle Rat",
+      "from": "Doom & Stoner Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Draconian",
+      "from": "Doom & Stoner Metal",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Emmanuel",
+      "from": "Doom & Stoner Metal",
+      "to": "Salsa & Música Latina",
+      "source": "deezer",
+      "deezer_genres": [
+        "Latino",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Friedhof",
+      "from": "Doom & Stoner Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Inteus",
+      "from": "Doom & Stoner Metal",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "José José",
+      "from": "Doom & Stoner Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Bolero",
+        "Pop",
+        "Pop latino"
+      ]
+    },
+    {
+      "artist": "Leo Dan",
+      "from": "Doom & Stoner Metal",
+      "to": "Salsa & Música Latina",
+      "source": "deezer",
+      "deezer_genres": [
+        "Banda/Grupero",
+        "Bolero",
+        "Latino",
+        "Pop",
+        "Pop latino"
+      ]
+    },
+    {
+      "artist": "Los Mirlos",
+      "from": "Doom & Stoner Metal",
+      "to": "Salsa & Música Latina",
+      "source": "deezer",
+      "deezer_genres": [
+        "Cumbia",
+        "Latino",
+        "Salsa"
+      ]
+    },
+    {
+      "artist": "Love Your Witch",
+      "from": "Doom & Stoner Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Hard Rock",
+        "Indie Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Manuel Turizo",
+      "from": "Doom & Stoner Metal",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Pop",
+        "Pop latino",
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Nazghor",
+      "from": "Doom & Stoner Metal",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Purson",
+      "from": "Doom & Stoner Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Stoned Brain",
+      "from": "Doom & Stoner Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "The Sword",
+      "from": "Doom & Stoner Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rock",
+        "Rock Indie/Pop Rock"
+      ]
+    },
+    {
+      "artist": "Tristania",
+      "from": "Doom & Stoner Metal",
+      "to": "Heavy & Power Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Trollheim",
+      "from": "Doom & Stoner Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Películas/Juegos",
+        "Pop",
+        "Scores de Películas"
+      ]
+    },
+    {
+      "artist": "Vampirska",
+      "from": "Doom & Stoner Metal",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Alternativo",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Yuri",
+      "from": "Doom & Stoner Metal",
+      "to": "Salsa & Música Latina",
+      "source": "deezer",
+      "deezer_genres": [
+        "Banda/Grupero",
+        "Latino",
+        "Música Mexicana",
+        "Pop",
+        "Pop latino"
+      ]
+    },
+    {
+      "artist": "Yuridia",
+      "from": "Doom & Stoner Metal",
+      "to": "Salsa & Música Latina",
+      "source": "deezer",
+      "deezer_genres": [
+        "Latino",
+        "Música Mexicana",
+        "Pop",
+        "Pop latino",
+        "Ranchera"
+      ]
+    },
+    {
+      "artist": "friedhof",
+      "from": "Doom & Stoner Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Igorrr",
+      "from": "Electronic & Synthwave",
+      "to": "Death Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "And One",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Blutengel",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Boy Harsher",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Brutalismus 3000",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Calabrese",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Rock",
+        "Rock Indie/Pop Rock"
+      ]
+    },
+    {
+      "artist": "Corpo-Mente",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Depeche Mode",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Dance",
+        "Electro",
+        "Pop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Die Antwoord",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Equinoxious",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Hocico",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Inhalt",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Indie Rock"
+      ]
+    },
+    {
+      "artist": "Joy Division",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Pop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "La Femme",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Lacrimas Profundere",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Alternativo",
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Lebanon Hanover",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Rock",
+        "Rock Indie/Pop Rock"
+      ]
+    },
+    {
+      "artist": "Lindemann",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Heavy & Power Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Lingua Ignota",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Mind.in.a.box",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "New Order",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Nine Inch Nails",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Pastel Ghost",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Ritualz",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Schneewittchen",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Hard Rock",
+        "Infantil",
+        "Pop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Siouxsie and the Banshees",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Pop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Sopor Aeternus & The Ensemble Of Shadows",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Clásica, Folk & Bandas Sonoras",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Hard Rock",
+        "Películas/Juegos",
+        "Rock",
+        "Scores de Películas"
+      ]
+    },
+    {
+      "artist": "Sturm Café",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Techniques Berlin",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Dance",
+        "Electro",
+        "Pop",
+        "Rock",
+        "Rock Indie/Pop Rock"
+      ]
+    },
+    {
+      "artist": "The Old Dead Tree",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Death Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "The Sins Of Thy Beloved",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Doom & Stoner Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Vive La Fête",
+      "from": "Gothic, Darkwave & Industrial",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Amon Amarth",
+      "from": "Heavy & Power Metal",
+      "to": "Death Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Blind Illusion",
+      "from": "Heavy & Power Metal",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Dark",
+      "from": "Heavy & Power Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro",
+        "Musicales",
+        "Películas/Juegos",
+        "Scores de Películas"
+      ]
+    },
+    {
+      "artist": "Dokken",
+      "from": "Heavy & Power Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Einherjer",
+      "from": "Heavy & Power Metal",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Elektradrive",
+      "from": "Heavy & Power Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Pop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Exciter",
+      "from": "Heavy & Power Metal",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "King Kobra",
+      "from": "Heavy & Power Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro",
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Motörhead",
+      "from": "Heavy & Power Metal",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Pathfinder",
+      "from": "Heavy & Power Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Folk"
+      ]
+    },
+    {
+      "artist": "Virtue",
+      "from": "Heavy & Power Metal",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Cristiana",
+        "Góspel",
+        "Indie Rock"
+      ]
+    },
+    {
+      "artist": "ATLXS",
+      "from": "Hip Hop & Phonk",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Adi T",
+      "from": "Hip Hop & Phonk",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Gloomcvlt",
+      "from": "Hip Hop & Phonk",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "IC3PEAK",
+      "from": "Hip Hop & Phonk",
+      "to": "Gothic, Darkwave & Industrial",
+      "source": "related",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Pop",
+        "Indie Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "LONOWN",
+      "from": "Hip Hop & Phonk",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Wilee",
+      "from": "Hip Hop & Phonk",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Música Brasileña",
+        "Soul & Funk"
+      ]
+    },
+    {
+      "artist": "Absurd",
+      "from": "NSBM",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Disco",
+        "Electro",
+        "Techno/House"
+      ]
+    },
+    {
+      "artist": "Billy Odal",
+      "from": "NSBM",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Goatmoon",
+      "from": "NSBM",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Moonblood",
+      "from": "NSBM",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "THOR'S HAMMER",
+      "from": "NSBM",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Acidez",
+      "from": "Punk & Hardcore",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Cross Examination",
+      "from": "Punk & Hardcore",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Hard Rock",
+        "Indie Rock",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "L.O.T.I.O.N. Multinational Corporation",
+      "from": "Punk & Hardcore",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Ramones",
+      "from": "Punk & Hardcore",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Sekta Core",
+      "from": "Punk & Hardcore",
+      "to": "Salsa & Música Latina",
+      "source": "deezer",
+      "deezer_genres": [
+        "Hard Rock",
+        "Latino",
+        "Reggae",
+        "Rock",
+        "Ska"
+      ]
+    },
+    {
+      "artist": "Black 'N Blue",
+      "from": "Rock & Classic Rock",
+      "to": "Heavy & Power Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Black Sabbath",
+      "from": "Rock & Classic Rock",
+      "to": "Heavy & Power Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Danzig",
+      "from": "Rock & Classic Rock",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Evanescence",
+      "from": "Rock & Classic Rock",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Gwar",
+      "from": "Rock & Classic Rock",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Manu Chao",
+      "from": "Rock & Classic Rock",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Michael Jackson",
+      "from": "Rock & Classic Rock",
+      "to": "Clásica, Folk & Bandas Sonoras",
+      "source": "deezer",
+      "deezer_genres": [
+        "Películas/Juegos",
+        "Pop",
+        "Scores de Películas"
+      ]
+    },
+    {
+      "artist": "Mr. Bungle",
+      "from": "Rock & Classic Rock",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Mötley Crüe",
+      "from": "Rock & Classic Rock",
+      "to": "Heavy & Power Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Nina Hagen",
+      "from": "Rock & Classic Rock",
+      "to": "Clásica, Folk & Bandas Sonoras",
+      "source": "deezer",
+      "deezer_genres": [
+        "Clásica",
+        "Pop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "TOOL",
+      "from": "Rock & Classic Rock",
+      "to": "Thrash Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Hard Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Tame Impala",
+      "from": "Rock & Classic Rock",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Dance",
+        "Indie Pop",
+        "Indie Rock"
+      ]
+    },
+    {
+      "artist": "Exorcist",
+      "from": "Thrash Metal",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Indie Pop",
+        "Pop",
+        "Rap/Hip Hop",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Razor",
+      "from": "Thrash Metal",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Sadistik Exekution",
+      "from": "Thrash Metal",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Whipstriker",
+      "from": "Thrash Metal",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Alternativo",
+        "Indie Rock",
+        "Metal",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "(((())))",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Pop"
+      ]
+    },
+    {
+      "artist": "BEGOTTEN",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "Blank Banshee",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Techno/House"
+      ]
+    },
+    {
+      "artist": "Chinese Hackers",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Chungking Mansions",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Doon Kanda",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Gaby Moreno",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Clásica, Folk & Bandas Sonoras",
+      "source": "deezer",
+      "deezer_genres": [
+        "Folk",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "HKE",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Hong Kong Express",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Iammanolis",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Jeff Newmann",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro",
+        "Pop"
+      ]
+    },
+    {
+      "artist": "Luxury Elite",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Monodrone",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rock"
+      ]
+    },
+    {
+      "artist": "Mortiis",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Gothic, Darkwave & Industrial",
+      "source": "related",
+      "deezer_genres": [
+        "Alternativo",
+        "Electro",
+        "Metal"
+      ]
+    },
+    {
+      "artist": "No More Lullabies",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Alternativo",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "NxxxxxS",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro",
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "Sangam",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Secrets",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Hard Rock",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "VHS Dreams",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Virtual Mage",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Windows 96",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "Yabujin",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Hip Hop & Phonk",
+      "source": "deezer",
+      "deezer_genres": [
+        "Rap/Hip Hop"
+      ]
+    },
+    {
+      "artist": "iCON",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Salsa & Música Latina",
+      "source": "deezer",
+      "deezer_genres": [
+        "Latino",
+        "Rap/Hip Hop",
+        "Reggaetón"
+      ]
+    },
+    {
+      "artist": "service provider",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro",
+        "Techno/House"
+      ]
+    },
+    {
+      "artist": "snafu",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro",
+        "Rock"
+      ]
+    },
+    {
+      "artist": "t e l e p a t h テレパシー能力者",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Rock & Classic Rock",
+      "source": "deezer",
+      "deezer_genres": [
+        "Pop"
+      ]
+    },
+    {
+      "artist": "weirdo girl",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Dance",
+        "Electro",
+        "Infantil"
+      ]
+    },
+    {
+      "artist": "구룡",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Black Metal",
+      "source": "related",
+      "deezer_genres": [
+        "Metal"
+      ]
+    },
+    {
+      "artist": "ＤＲＯＩＤＲＯＹ",
+      "from": "Vaporwave, Ambient & Experimental",
+      "to": "Electronic & Synthwave",
+      "source": "deezer",
+      "deezer_genres": [
+        "Electro"
+      ]
+    },
+    {
+      "artist": "LA LOM",
+      "from": "Album",
+      "to": "Salsa & Música Latina",
+      "source": "cleanup"
+    }
+  ],
+  "errors": [],
+  "skipped": []
+}

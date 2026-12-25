@@ -33,6 +33,7 @@ from core.engine import (
 )
 from core.auditor import compute_library_stats
 from core import hires
+from core.genres import detect_genre
 
 try:
     import webview  # pywebview (Windows / opcional)
@@ -70,37 +71,9 @@ except ImportError:
 
 
 def detect_genre_for_artist(artist_name):
-    r"""
-    Resuelve la carpeta de género para un artista usando:
-    1. data/known_artists.json (o .memory/known_artists.json).
-    2. Carpetas existentes de la biblioteca.
-    3. Respaldo: Doom & Stoner Metal.
-    """
-    known_file = Path(config.get_known_artists_file())
-    if known_file.exists():
-        try:
-            with open(known_file, "r", encoding="utf-8") as f:
-                known = json.load(f)
-                for k, v in known.items():
-                    if k.lower() == artist_name.lower():
-                        genre = v.get("genre") if isinstance(v, dict) else None
-                        if genre:
-                            return genre
-        except Exception:
-            pass
-
-    root = str(config.get_library_root())
-    try:
-        entries = sorted(os.listdir(root))
-    except OSError:
-        entries = []
-    for item in entries:
-        genre_path = os.path.join(root, item)
-        if os.path.isdir(genre_path) and not item.startswith(("_", ".")):
-            if os.path.exists(os.path.join(genre_path, artist_name)):
-                return item
-
-    return "Doom & Stoner Metal"
+    """Resolve the genre folder for an artist via core.genres."""
+    genre, _source = detect_genre(artist_name)
+    return genre or "Metal"
 
 
 class TotalFLACBridge(QObject):
