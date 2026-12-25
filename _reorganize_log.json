@@ -1,0 +1,3638 @@
+[
+  {
+    "artist": "Absurd",
+    "from": "Electronic & Synthwave/Absurd",
+    "to": "NSBM/Absurd",
+    "timestamp": "2026-12-25T00:15:55.104385"
+  },
+  {
+    "artist": "Anguished",
+    "from": "Electronic & Synthwave/Anguished",
+    "to": "Black Metal/DSBM/Anguished",
+    "timestamp": "2026-12-25T00:15:55.105251"
+  },
+  {
+    "artist": "Blasphemy",
+    "from": "Electronic & Synthwave/Blasphemy",
+    "to": "Black Metal/War & Bestial/Blasphemy",
+    "timestamp": "2026-12-25T00:15:55.105996"
+  },
+  {
+    "artist": "Ces Cadaveres",
+    "from": "Electronic & Synthwave/Ces Cadaveres",
+    "to": "Punk & Hardcore/Ces Cadaveres",
+    "timestamp": "2026-12-25T00:15:55.106635"
+  },
+  {
+    "artist": "Emit",
+    "from": "Electronic & Synthwave/Emit",
+    "to": "Black Metal/Raw & Second Wave/Emit",
+    "timestamp": "2026-12-25T00:15:55.107335"
+  },
+  {
+    "artist": "Exorcist",
+    "from": "Electronic & Synthwave/Exorcist",
+    "to": "Thrash Metal/Classic Thrash/Exorcist",
+    "timestamp": "2026-12-25T00:15:55.108015"
+  },
+  {
+    "artist": "Goatmoon",
+    "from": "Electronic & Synthwave/Goatmoon",
+    "to": "NSBM/Goatmoon",
+    "timestamp": "2026-12-25T00:15:55.108651"
+  },
+  {
+    "artist": "King Kobra",
+    "from": "Electronic & Synthwave/King Kobra",
+    "to": "Heavy & Power Metal/Heavy Metal/King Kobra",
+    "timestamp": "2026-12-25T00:15:55.109350"
+  },
+  {
+    "artist": "Lustre",
+    "from": "Electronic & Synthwave/Lustre",
+    "to": "Black Metal/Atmospheric & Post-Black/Lustre",
+    "timestamp": "2026-12-25T00:15:55.110593"
+  },
+  {
+    "artist": "Photophobia",
+    "from": "Electronic & Synthwave/Photophobia",
+    "to": "Black Metal/DSBM/Photophobia",
+    "timestamp": "2026-12-25T00:15:55.111230"
+  },
+  {
+    "artist": "Purson",
+    "from": "Electronic & Synthwave/Purson",
+    "to": "Rock & Classic Rock/Purson",
+    "timestamp": "2026-12-25T00:15:55.111848"
+  },
+  {
+    "artist": "Trollheim",
+    "from": "Electronic & Synthwave/Trollheim",
+    "to": "Black Metal/Raw & Second Wave/Trollheim",
+    "timestamp": "2026-12-25T00:15:55.112670"
+  },
+  {
+    "artist": "Blank Banshee",
+    "from": "Electronic & Synthwave/Blank Banshee",
+    "to": "Vaporwave, Ambient & Experimental/Blank Banshee",
+    "timestamp": "2026-12-25T00:15:55.113546"
+  },
+  {
+    "artist": "HKE",
+    "from": "Electronic & Synthwave/HKE",
+    "to": "Vaporwave, Ambient & Experimental/HKE",
+    "timestamp": "2026-12-25T00:15:55.114250"
+  },
+  {
+    "artist": "Hong Kong Express",
+    "from": "Electronic & Synthwave/Hong Kong Express",
+    "to": "Vaporwave, Ambient & Experimental/Hong Kong Express",
+    "timestamp": "2026-12-25T00:15:55.114918"
+  },
+  {
+    "artist": "Luxury Elite",
+    "from": "Electronic & Synthwave/Luxury Elite",
+    "to": "Vaporwave, Ambient & Experimental/Luxury Elite",
+    "timestamp": "2026-12-25T00:15:55.115571"
+  },
+  {
+    "artist": "Windows 96",
+    "from": "Electronic & Synthwave/Windows 96",
+    "to": "Vaporwave, Ambient & Experimental/Windows 96",
+    "timestamp": "2026-12-25T00:15:55.116231"
+  },
+  {
+    "artist": "NxxxxxS",
+    "from": "Electronic & Synthwave/NxxxxxS",
+    "to": "Hip Hop & Phonk/NxxxxxS",
+    "timestamp": "2026-12-25T00:15:55.116925"
+  },
+  {
+    "artist": "Tame Impala",
+    "from": "Electronic & Synthwave/Tame Impala",
+    "to": "Rock & Classic Rock/Tame Impala",
+    "timestamp": "2026-12-25T00:15:55.117624"
+  },
+  {
+    "artist": "Rondò Veneziano",
+    "from": "Electronic & Synthwave/Rondò Veneziano",
+    "to": "Clásica, Folk & Bandas Sonoras/Rondò Veneziano",
+    "timestamp": "2026-12-25T00:15:55.118332"
+  },
+  {
+    "artist": "Manu Chao",
+    "from": "Electronic & Synthwave/Manu Chao",
+    "to": "Rock & Classic Rock/Manu Chao",
+    "timestamp": "2026-12-25T00:15:55.119054"
+  },
+  {
+    "artist": "Acid Bath",
+    "from": "Rock & Classic Rock/Acid Bath",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Acid Bath",
+    "timestamp": "2026-12-25T00:15:55.119839"
+  },
+  {
+    "artist": "AYAT",
+    "from": "Rock & Classic Rock/AYAT",
+    "to": "Black Metal/Raw & Second Wave/AYAT",
+    "timestamp": "2026-12-25T00:15:55.120568"
+  },
+  {
+    "artist": "Bestial Mockery",
+    "from": "Rock & Classic Rock/Bestial Mockery",
+    "to": "Black Metal/Raw & Second Wave/Bestial Mockery",
+    "timestamp": "2026-12-25T00:15:55.121296"
+  },
+  {
+    "artist": "Bestial Warlust",
+    "from": "Rock & Classic Rock/Bestial Warlust",
+    "to": "Black Metal/War & Bestial/Bestial Warlust",
+    "timestamp": "2026-12-25T00:15:55.122016"
+  },
+  {
+    "artist": "Billy Odal",
+    "from": "Rock & Classic Rock/Billy Odal",
+    "to": "NSBM/Billy Odal",
+    "timestamp": "2026-12-25T00:15:55.122665"
+  },
+  {
+    "artist": "Black Autumn",
+    "from": "Rock & Classic Rock/Black Autumn",
+    "to": "Black Metal/Atmospheric & Post-Black/Black Autumn",
+    "timestamp": "2026-12-25T00:15:55.123377"
+  },
+  {
+    "artist": "Blutengel",
+    "from": "Rock & Classic Rock/Blutengel",
+    "to": "Gothic, Darkwave & Industrial/Blutengel",
+    "timestamp": "2026-12-25T00:15:55.124059"
+  },
+  {
+    "artist": "Calabrese",
+    "from": "Rock & Classic Rock/Calabrese",
+    "to": "Punk & Hardcore/Calabrese",
+    "timestamp": "2026-12-25T00:15:55.124770"
+  },
+  {
+    "artist": "Castle Rat",
+    "from": "Rock & Classic Rock/Castle Rat",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Castle Rat",
+    "timestamp": "2026-12-25T00:15:55.125443"
+  },
+  {
+    "artist": "Cross Examination",
+    "from": "Rock & Classic Rock/Cross Examination",
+    "to": "Thrash Metal/Classic Thrash/Cross Examination",
+    "timestamp": "2026-12-25T00:15:55.126158"
+  },
+  {
+    "artist": "Elysian Blaze",
+    "from": "Rock & Classic Rock/Elysian Blaze",
+    "to": "Black Metal/Atmospheric & Post-Black/Elysian Blaze",
+    "timestamp": "2026-12-25T00:15:55.126866"
+  },
+  {
+    "artist": "Goat Rider",
+    "from": "Rock & Classic Rock/Goat Rider",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Goat Rider",
+    "timestamp": "2026-12-25T00:15:55.127626"
+  },
+  {
+    "artist": "Grisatre",
+    "from": "Rock & Classic Rock/Grisatre",
+    "to": "Black Metal/Atmospheric & Post-Black/Grisatre",
+    "timestamp": "2026-12-25T00:15:55.128394"
+  },
+  {
+    "artist": "Hymenotomy",
+    "from": "Rock & Classic Rock/Hymenotomy",
+    "to": "Death Metal/Brutal & Slam/Hymenotomy",
+    "timestamp": "2026-12-25T00:15:55.129198"
+  },
+  {
+    "artist": "Incinerated",
+    "from": "Rock & Classic Rock/Incinerated",
+    "to": "Death Metal/Old School/Incinerated",
+    "timestamp": "2026-12-25T00:15:55.129934"
+  },
+  {
+    "artist": "José José",
+    "from": "Rock & Classic Rock/José José",
+    "to": "Salsa & Música Latina/José José",
+    "timestamp": "2026-12-25T00:15:55.130627"
+  },
+  {
+    "artist": "Lingua Ignota",
+    "from": "Rock & Classic Rock/Lingua Ignota",
+    "to": "Vaporwave, Ambient & Experimental/Lingua Ignota",
+    "timestamp": "2026-12-25T00:15:55.131314"
+  },
+  {
+    "artist": "Love Your Witch",
+    "from": "Rock & Classic Rock/Love Your Witch",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Love Your Witch",
+    "timestamp": "2026-12-25T00:15:55.131973"
+  },
+  {
+    "artist": "Morgul",
+    "from": "Rock & Classic Rock/Morgul",
+    "to": "Black Metal/Symphonic/Morgul",
+    "timestamp": "2026-12-25T00:15:55.132639"
+  },
+  {
+    "artist": "Schneewittchen",
+    "from": "Rock & Classic Rock/Schneewittchen",
+    "to": "Gothic, Darkwave & Industrial/Schneewittchen",
+    "timestamp": "2026-12-25T00:15:55.133380"
+  },
+  {
+    "artist": "Shining",
+    "from": "Rock & Classic Rock/Shining",
+    "to": "Black Metal/DSBM/Shining",
+    "timestamp": "2026-12-25T00:15:55.134071"
+  },
+  {
+    "artist": "Siouxsie and the Banshees",
+    "from": "Rock & Classic Rock/Siouxsie and the Banshees",
+    "to": "Gothic, Darkwave & Industrial/Siouxsie and the Banshees",
+    "timestamp": "2026-12-25T00:15:55.134721"
+  },
+  {
+    "artist": "SKyfire",
+    "from": "Rock & Classic Rock/SKyfire",
+    "to": "Death Metal/Melodic Death/SKyfire",
+    "timestamp": "2026-12-25T00:15:55.135406"
+  },
+  {
+    "artist": "Stoned Brain",
+    "from": "Rock & Classic Rock/Stoned Brain",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Stoned Brain",
+    "timestamp": "2026-12-25T00:15:55.136117"
+  },
+  {
+    "artist": "t e l e p a t h テレパシー能力者",
+    "from": "Rock & Classic Rock/t e l e p a t h テレパシー能力者",
+    "to": "Vaporwave, Ambient & Experimental/t e l e p a t h テレパシー能力者",
+    "timestamp": "2026-12-25T00:15:55.136764"
+  },
+  {
+    "artist": "The Bishop of Hexen",
+    "from": "Rock & Classic Rock/The Bishop of Hexen",
+    "to": "Black Metal/Symphonic/The Bishop of Hexen",
+    "timestamp": "2026-12-25T00:15:55.137478"
+  },
+  {
+    "artist": "The Sword",
+    "from": "Rock & Classic Rock/The Sword",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/The Sword",
+    "timestamp": "2026-12-25T00:15:55.138176"
+  },
+  {
+    "artist": "THOR'S HAMMER",
+    "from": "Rock & Classic Rock/THOR'S HAMMER",
+    "to": "NSBM/THOR'S HAMMER",
+    "timestamp": "2026-12-25T00:15:55.138783"
+  },
+  {
+    "artist": "Vader",
+    "from": "Rock & Classic Rock/Vader",
+    "to": "Death Metal/Old School/Vader",
+    "timestamp": "2026-12-25T00:15:55.139448"
+  },
+  {
+    "artist": "Blackthorn",
+    "from": "Rock & Classic Rock/Blackthorn",
+    "to": "Black Metal/Symphonic/Blackthorn",
+    "timestamp": "2026-12-25T00:15:55.140110"
+  },
+  {
+    "artist": "Acidez",
+    "from": "Rock & Classic Rock/Acidez",
+    "to": "Punk & Hardcore/Acidez",
+    "timestamp": "2026-12-25T00:15:55.140712"
+  },
+  {
+    "artist": "Ramones",
+    "from": "Rock & Classic Rock/Ramones",
+    "to": "Punk & Hardcore/Ramones",
+    "timestamp": "2026-12-25T00:15:55.141321"
+  },
+  {
+    "artist": "Angizia",
+    "from": "Rock & Classic Rock/Angizia",
+    "to": "Black Metal/Raw & Second Wave/Angizia",
+    "timestamp": "2026-12-25T00:15:55.142009"
+  },
+  {
+    "artist": "Dokken",
+    "from": "Rock & Classic Rock/Dokken",
+    "to": "Heavy & Power Metal/Heavy Metal/Dokken",
+    "timestamp": "2026-12-25T00:15:55.142673"
+  },
+  {
+    "artist": "Rainbow",
+    "from": "Rock & Classic Rock/Rainbow",
+    "to": "Heavy & Power Metal/Heavy Metal/Rainbow",
+    "timestamp": "2026-12-25T00:15:55.143333"
+  },
+  {
+    "artist": "Evanescence",
+    "from": "Thrash Metal/Evanescence",
+    "to": "Gothic, Darkwave & Industrial/Evanescence",
+    "timestamp": "2026-12-25T00:15:55.143955"
+  },
+  {
+    "artist": "TOOL",
+    "from": "Thrash Metal/TOOL",
+    "to": "Rock & Classic Rock/TOOL",
+    "timestamp": "2026-12-25T00:15:55.144587"
+  },
+  {
+    "artist": "Mr. Bungle",
+    "from": "Thrash Metal/Mr. Bungle",
+    "to": "Vaporwave, Ambient & Experimental/Mr. Bungle",
+    "timestamp": "2026-12-25T00:15:55.145223"
+  },
+  {
+    "artist": "ACDC",
+    "from": "Doom & Stoner Metal/ACDC",
+    "to": "Rock & Classic Rock/ACDC",
+    "timestamp": "2026-12-25T00:15:55.145862"
+  },
+  {
+    "artist": "Germ",
+    "from": "Hip Hop & Phonk/Germ",
+    "to": "Black Metal/DSBM/Germ",
+    "timestamp": "2026-12-25T00:15:55.146541"
+  },
+  {
+    "artist": "Trist",
+    "from": "Hip Hop & Phonk/Trist",
+    "to": "Black Metal/DSBM/Trist",
+    "timestamp": "2026-12-25T00:15:55.147230"
+  },
+  {
+    "artist": "Razor",
+    "from": "Hip Hop & Phonk/Razor",
+    "to": "Thrash Metal/Classic Thrash/Razor",
+    "timestamp": "2026-12-25T00:15:55.147904"
+  },
+  {
+    "artist": "Saccage",
+    "from": "Hip Hop & Phonk/Saccage",
+    "to": "Thrash Metal/Classic Thrash/Saccage",
+    "timestamp": "2026-12-25T00:15:55.148566"
+  },
+  {
+    "artist": "Michael Jackson",
+    "from": "Clásica, Folk & Bandas Sonoras/Michael Jackson",
+    "to": "Rock & Classic Rock/Michael Jackson",
+    "timestamp": "2026-12-25T00:15:55.149211"
+  },
+  {
+    "artist": "Nina Hagen",
+    "from": "Clásica, Folk & Bandas Sonoras/Nina Hagen",
+    "to": "Punk & Hardcore/Nina Hagen",
+    "timestamp": "2026-12-25T00:15:55.149822"
+  },
+  {
+    "artist": "Arch Enemy",
+    "from": "Black Metal/Arch Enemy",
+    "to": "Death Metal/Melodic Death/Arch Enemy",
+    "timestamp": "2026-12-25T00:15:55.150510"
+  },
+  {
+    "artist": "Draconian",
+    "from": "Black Metal/Draconian",
+    "to": "Gothic, Darkwave & Industrial/Draconian",
+    "timestamp": "2026-12-25T00:15:55.151144"
+  },
+  {
+    "artist": "Lacrimas Profundere",
+    "from": "Black Metal/Lacrimas Profundere",
+    "to": "Gothic, Darkwave & Industrial/Lacrimas Profundere",
+    "timestamp": "2026-12-25T00:15:55.151749"
+  },
+  {
+    "artist": "Advent Sorrow",
+    "from": "Black Metal/Advent Sorrow",
+    "to": "Black Metal/Atmospheric & Post-Black/Advent Sorrow",
+    "timestamp": "2026-12-25T00:15:55.152930"
+  },
+  {
+    "artist": "Astriaal",
+    "from": "Black Metal/Astriaal",
+    "to": "Black Metal/Atmospheric & Post-Black/Astriaal",
+    "timestamp": "2026-12-25T00:15:55.153780"
+  },
+  {
+    "artist": "Autumn Nostalgie",
+    "from": "Black Metal/Autumn Nostalgie",
+    "to": "Black Metal/Atmospheric & Post-Black/Autumn Nostalgie",
+    "timestamp": "2026-12-25T00:15:55.154570"
+  },
+  {
+    "artist": "Borknagar",
+    "from": "Black Metal/Borknagar",
+    "to": "Black Metal/Atmospheric & Post-Black/Borknagar",
+    "timestamp": "2026-12-25T00:15:55.155366"
+  },
+  {
+    "artist": "Burzum",
+    "from": "Black Metal/Burzum",
+    "to": "Black Metal/Atmospheric & Post-Black/Burzum",
+    "timestamp": "2026-12-25T00:15:55.156162"
+  },
+  {
+    "artist": "ColdWorld",
+    "from": "Black Metal/ColdWorld",
+    "to": "Black Metal/Atmospheric & Post-Black/ColdWorld",
+    "timestamp": "2026-12-25T00:15:55.156956"
+  },
+  {
+    "artist": "Cult Of Fire",
+    "from": "Black Metal/Cult Of Fire",
+    "to": "Black Metal/Atmospheric & Post-Black/Cult Of Fire",
+    "timestamp": "2026-12-25T00:15:55.157747"
+  },
+  {
+    "artist": "Drudkh",
+    "from": "Black Metal/Drudkh",
+    "to": "Black Metal/Atmospheric & Post-Black/Drudkh",
+    "timestamp": "2026-12-25T00:15:55.158564"
+  },
+  {
+    "artist": "Dzo-Nga",
+    "from": "Black Metal/Dzo-Nga",
+    "to": "Black Metal/Atmospheric & Post-Black/Dzo-Nga",
+    "timestamp": "2026-12-25T00:15:55.159356"
+  },
+  {
+    "artist": "Ellende",
+    "from": "Black Metal/Ellende",
+    "to": "Black Metal/Atmospheric & Post-Black/Ellende",
+    "timestamp": "2026-12-25T00:15:55.160137"
+  },
+  {
+    "artist": "GRIMA",
+    "from": "Black Metal/GRIMA",
+    "to": "Black Metal/Atmospheric & Post-Black/GRIMA",
+    "timestamp": "2026-12-25T00:15:55.160937"
+  },
+  {
+    "artist": "Heretoir",
+    "from": "Black Metal/Heretoir",
+    "to": "Black Metal/Atmospheric & Post-Black/Heretoir",
+    "timestamp": "2026-12-25T00:15:55.161719"
+  },
+  {
+    "artist": "Karg",
+    "from": "Black Metal/Karg",
+    "to": "Black Metal/Atmospheric & Post-Black/Karg",
+    "timestamp": "2026-12-25T00:15:55.162517"
+  },
+  {
+    "artist": "Këkht Aräkh",
+    "from": "Black Metal/Këkht Aräkh",
+    "to": "Black Metal/Atmospheric & Post-Black/Këkht Aräkh",
+    "timestamp": "2026-12-25T00:15:55.163341"
+  },
+  {
+    "artist": "Lantlôs",
+    "from": "Black Metal/Lantlôs",
+    "to": "Black Metal/Atmospheric & Post-Black/Lantlôs",
+    "timestamp": "2026-12-25T00:15:55.164163"
+  },
+  {
+    "artist": "Lunar Aurora",
+    "from": "Black Metal/Lunar Aurora",
+    "to": "Black Metal/Atmospheric & Post-Black/Lunar Aurora",
+    "timestamp": "2026-12-25T00:15:55.164968"
+  },
+  {
+    "artist": "Mesarthim",
+    "from": "Black Metal/Mesarthim",
+    "to": "Black Metal/Atmospheric & Post-Black/Mesarthim",
+    "timestamp": "2026-12-25T00:15:55.165769"
+  },
+  {
+    "artist": "Panopticon",
+    "from": "Black Metal/Panopticon",
+    "to": "Black Metal/Atmospheric & Post-Black/Panopticon",
+    "timestamp": "2026-12-25T00:15:55.166584"
+  },
+  {
+    "artist": "Paysage D'hiver",
+    "from": "Black Metal/Paysage D'hiver",
+    "to": "Black Metal/Atmospheric & Post-Black/Paysage D'hiver",
+    "timestamp": "2026-12-25T00:15:55.167392"
+  },
+  {
+    "artist": "Sinira",
+    "from": "Black Metal/Sinira",
+    "to": "Black Metal/Atmospheric & Post-Black/Sinira",
+    "timestamp": "2026-12-25T00:15:55.168205"
+  },
+  {
+    "artist": "Skogen",
+    "from": "Black Metal/Skogen",
+    "to": "Black Metal/Atmospheric & Post-Black/Skogen",
+    "timestamp": "2026-12-25T00:15:55.169004"
+  },
+  {
+    "artist": "Stormkeep",
+    "from": "Black Metal/Stormkeep",
+    "to": "Black Metal/Atmospheric & Post-Black/Stormkeep",
+    "timestamp": "2026-12-25T00:15:55.169832"
+  },
+  {
+    "artist": "Summoning",
+    "from": "Black Metal/Summoning",
+    "to": "Black Metal/Atmospheric & Post-Black/Summoning",
+    "timestamp": "2026-12-25T00:15:55.170631"
+  },
+  {
+    "artist": "Thy Catafalque",
+    "from": "Black Metal/Thy Catafalque",
+    "to": "Black Metal/Atmospheric & Post-Black/Thy Catafalque",
+    "timestamp": "2026-12-25T00:15:55.171464"
+  },
+  {
+    "artist": "Urfaust",
+    "from": "Black Metal/Urfaust",
+    "to": "Black Metal/Atmospheric & Post-Black/Urfaust",
+    "timestamp": "2026-12-25T00:15:55.172282"
+  },
+  {
+    "artist": "Winterfylleth, Drudkh",
+    "from": "Black Metal/Winterfylleth, Drudkh",
+    "to": "Black Metal/Atmospheric & Post-Black/Winterfylleth, Drudkh",
+    "timestamp": "2026-12-25T00:15:55.173324"
+  },
+  {
+    "artist": "Apati",
+    "from": "Black Metal/Apati",
+    "to": "Black Metal/DSBM/Apati",
+    "timestamp": "2026-12-25T00:15:55.174603"
+  },
+  {
+    "artist": "Austere",
+    "from": "Black Metal/Austere",
+    "to": "Black Metal/DSBM/Austere",
+    "timestamp": "2026-12-25T00:15:55.175417"
+  },
+  {
+    "artist": "Bethlehem",
+    "from": "Black Metal/Bethlehem",
+    "to": "Black Metal/DSBM/Bethlehem",
+    "timestamp": "2026-12-25T00:15:55.176239"
+  },
+  {
+    "artist": "Dreariness",
+    "from": "Black Metal/Dreariness",
+    "to": "Black Metal/DSBM/Dreariness",
+    "timestamp": "2026-12-25T00:15:55.177037"
+  },
+  {
+    "artist": "Exiled from Light",
+    "from": "Black Metal/Exiled from Light",
+    "to": "Black Metal/DSBM/Exiled from Light",
+    "timestamp": "2026-12-25T00:15:55.177993"
+  },
+  {
+    "artist": "Forgotten Tomb",
+    "from": "Black Metal/Forgotten Tomb",
+    "to": "Black Metal/DSBM/Forgotten Tomb",
+    "timestamp": "2026-12-25T00:15:55.178800"
+  },
+  {
+    "artist": "Ghost Bath",
+    "from": "Black Metal/Ghost Bath",
+    "to": "Black Metal/DSBM/Ghost Bath",
+    "timestamp": "2026-12-25T00:15:55.179541"
+  },
+  {
+    "artist": "Happy Days",
+    "from": "Black Metal/Happy Days",
+    "to": "Black Metal/DSBM/Happy Days",
+    "timestamp": "2026-12-25T00:15:55.180292"
+  },
+  {
+    "artist": "Hypothermia",
+    "from": "Black Metal/Hypothermia",
+    "to": "Black Metal/DSBM/Hypothermia",
+    "timestamp": "2026-12-25T00:15:55.181050"
+  },
+  {
+    "artist": "I Shalt Become",
+    "from": "Black Metal/I Shalt Become",
+    "to": "Black Metal/DSBM/I Shalt Become",
+    "timestamp": "2026-12-25T00:15:55.181803"
+  },
+  {
+    "artist": "Leviathan",
+    "from": "Black Metal/Leviathan",
+    "to": "Black Metal/DSBM/Leviathan",
+    "timestamp": "2026-12-25T00:15:55.182573"
+  },
+  {
+    "artist": "Lifelover",
+    "from": "Black Metal/Lifelover",
+    "to": "Black Metal/DSBM/Lifelover",
+    "timestamp": "2026-12-25T00:15:55.183327"
+  },
+  {
+    "artist": "Make A Change... Kill Yourself",
+    "from": "Black Metal/Make A Change... Kill Yourself",
+    "to": "Black Metal/DSBM/Make A Change... Kill Yourself",
+    "timestamp": "2026-12-25T00:15:55.184123"
+  },
+  {
+    "artist": "Mortualia",
+    "from": "Black Metal/Mortualia",
+    "to": "Black Metal/DSBM/Mortualia",
+    "timestamp": "2026-12-25T00:15:55.184940"
+  },
+  {
+    "artist": "My Useless Life",
+    "from": "Black Metal/My Useless Life",
+    "to": "Black Metal/DSBM/My Useless Life",
+    "timestamp": "2026-12-25T00:15:55.185750"
+  },
+  {
+    "artist": "Nae'blis",
+    "from": "Black Metal/Nae'blis",
+    "to": "Black Metal/DSBM/Nae'blis",
+    "timestamp": "2026-12-25T00:15:55.186547"
+  },
+  {
+    "artist": "Nocturnal Depression",
+    "from": "Black Metal/Nocturnal Depression",
+    "to": "Black Metal/DSBM/Nocturnal Depression",
+    "timestamp": "2026-12-25T00:15:55.187346"
+  },
+  {
+    "artist": "NONE",
+    "from": "Black Metal/NONE",
+    "to": "Black Metal/DSBM/NONE",
+    "timestamp": "2026-12-25T00:15:55.188163"
+  },
+  {
+    "artist": "Psychonaut 4",
+    "from": "Black Metal/Psychonaut 4",
+    "to": "Black Metal/DSBM/Psychonaut 4",
+    "timestamp": "2026-12-25T00:15:55.188984"
+  },
+  {
+    "artist": "Silencer",
+    "from": "Black Metal/Silencer",
+    "to": "Black Metal/DSBM/Silencer",
+    "timestamp": "2026-12-25T00:15:55.189836"
+  },
+  {
+    "artist": "Sterbend (2006) - Dwelling Lifeless (FLAC)",
+    "from": "Black Metal/Sterbend (2006) - Dwelling Lifeless (FLAC)",
+    "to": "Black Metal/DSBM/Sterbend (2006) - Dwelling Lifeless (FLAC)",
+    "timestamp": "2026-12-25T00:15:55.190711"
+  },
+  {
+    "artist": "Thy Light",
+    "from": "Black Metal/Thy Light",
+    "to": "Black Metal/DSBM/Thy Light",
+    "timestamp": "2026-12-25T00:15:55.191586"
+  },
+  {
+    "artist": "Totalselfhatred",
+    "from": "Black Metal/Totalselfhatred",
+    "to": "Black Metal/DSBM/Totalselfhatred",
+    "timestamp": "2026-12-25T00:15:55.192455"
+  },
+  {
+    "artist": "Wedard",
+    "from": "Black Metal/Wedard",
+    "to": "Black Metal/DSBM/Wedard",
+    "timestamp": "2026-12-25T00:15:55.193318"
+  },
+  {
+    "artist": "Woods of Desolation",
+    "from": "Black Metal/Woods of Desolation",
+    "to": "Black Metal/DSBM/Woods of Desolation",
+    "timestamp": "2026-12-25T00:15:55.194190"
+  },
+  {
+    "artist": "Xasthur",
+    "from": "Black Metal/Xasthur",
+    "to": "Black Metal/DSBM/Xasthur",
+    "timestamp": "2026-12-25T00:15:55.195033"
+  },
+  {
+    "artist": "Astarte",
+    "from": "Black Metal/Astarte",
+    "to": "Black Metal/Symphonic/Astarte",
+    "timestamp": "2026-12-25T00:15:55.196808"
+  },
+  {
+    "artist": "Carach Angren",
+    "from": "Black Metal/Carach Angren",
+    "to": "Black Metal/Symphonic/Carach Angren",
+    "timestamp": "2026-12-25T00:15:55.197625"
+  },
+  {
+    "artist": "Cradle Of Filth",
+    "from": "Black Metal/Cradle Of Filth",
+    "to": "Black Metal/Symphonic/Cradle Of Filth",
+    "timestamp": "2026-12-25T00:15:55.198381"
+  },
+  {
+    "artist": "Dimmu Borgir",
+    "from": "Black Metal/Dimmu Borgir",
+    "to": "Black Metal/Symphonic/Dimmu Borgir",
+    "timestamp": "2026-12-25T00:15:55.199177"
+  },
+  {
+    "artist": "Emperor",
+    "from": "Black Metal/Emperor",
+    "to": "Black Metal/Symphonic/Emperor",
+    "timestamp": "2026-12-25T00:15:55.199900"
+  },
+  {
+    "artist": "Naglfar",
+    "from": "Black Metal/Naglfar",
+    "to": "Black Metal/Symphonic/Naglfar",
+    "timestamp": "2026-12-25T00:15:55.200615"
+  },
+  {
+    "artist": "Old Man's Child",
+    "from": "Black Metal/Old Man's Child",
+    "to": "Black Metal/Symphonic/Old Man's Child",
+    "timestamp": "2026-12-25T00:15:55.201340"
+  },
+  {
+    "artist": "Abysmal Lord",
+    "from": "Black Metal/Abysmal Lord",
+    "to": "Black Metal/War & Bestial/Abysmal Lord",
+    "timestamp": "2026-12-25T00:15:55.202486"
+  },
+  {
+    "artist": "Antichrist Siege Machine",
+    "from": "Black Metal/Antichrist Siege Machine",
+    "to": "Black Metal/War & Bestial/Antichrist Siege Machine",
+    "timestamp": "2026-12-25T00:15:55.203206"
+  },
+  {
+    "artist": "Archgoat",
+    "from": "Black Metal/Archgoat",
+    "to": "Black Metal/War & Bestial/Archgoat",
+    "timestamp": "2026-12-25T00:15:55.203934"
+  },
+  {
+    "artist": "Black Witchery",
+    "from": "Black Metal/Black Witchery",
+    "to": "Black Metal/War & Bestial/Black Witchery",
+    "timestamp": "2026-12-25T00:15:55.204673"
+  },
+  {
+    "artist": "Conqueror",
+    "from": "Black Metal/Conqueror",
+    "to": "Black Metal/War & Bestial/Conqueror",
+    "timestamp": "2026-12-25T00:15:55.205401"
+  },
+  {
+    "artist": "Destruktor",
+    "from": "Black Metal/Destruktor",
+    "to": "Black Metal/War & Bestial/Destruktor",
+    "timestamp": "2026-12-25T00:15:55.206127"
+  },
+  {
+    "artist": "Profane Order",
+    "from": "Black Metal/Profane Order",
+    "to": "Black Metal/War & Bestial/Profane Order",
+    "timestamp": "2026-12-25T00:15:55.206932"
+  },
+  {
+    "artist": "Revenge",
+    "from": "Black Metal/Revenge",
+    "to": "Black Metal/War & Bestial/Revenge",
+    "timestamp": "2026-12-25T00:15:55.207736"
+  },
+  {
+    "artist": "Sarcófago",
+    "from": "Black Metal/Sarcófago",
+    "to": "Black Metal/War & Bestial/Sarcófago",
+    "timestamp": "2026-12-25T00:15:55.208511"
+  },
+  {
+    "artist": "Teitanblood",
+    "from": "Black Metal/Teitanblood",
+    "to": "Black Metal/War & Bestial/Teitanblood",
+    "timestamp": "2026-12-25T00:15:55.209302"
+  },
+  {
+    "artist": "Thornspawn",
+    "from": "Black Metal/Thornspawn",
+    "to": "Black Metal/War & Bestial/Thornspawn",
+    "timestamp": "2026-12-25T00:15:55.210112"
+  },
+  {
+    "artist": "Weregoat",
+    "from": "Black Metal/Weregoat",
+    "to": "Black Metal/War & Bestial/Weregoat",
+    "timestamp": "2026-12-25T00:15:55.211007"
+  },
+  {
+    "artist": "Arkona",
+    "from": "Black Metal/Arkona",
+    "to": "Black Metal/Pagan & Folk/Arkona",
+    "timestamp": "2026-12-25T00:15:55.212104"
+  },
+  {
+    "artist": "Demonaz",
+    "from": "Black Metal/Demonaz",
+    "to": "Black Metal/Pagan & Folk/Demonaz",
+    "timestamp": "2026-12-25T00:15:55.212804"
+  },
+  {
+    "artist": "Einherjer",
+    "from": "Black Metal/Einherjer",
+    "to": "Black Metal/Pagan & Folk/Einherjer",
+    "timestamp": "2026-12-25T00:15:55.213467"
+  },
+  {
+    "artist": "Enslaved",
+    "from": "Black Metal/Enslaved",
+    "to": "Black Metal/Pagan & Folk/Enslaved",
+    "timestamp": "2026-12-25T00:15:55.214186"
+  },
+  {
+    "artist": "Finntroll",
+    "from": "Black Metal/Finntroll",
+    "to": "Black Metal/Pagan & Folk/Finntroll",
+    "timestamp": "2026-12-25T00:15:55.214872"
+  },
+  {
+    "artist": "Isengard",
+    "from": "Black Metal/Isengard",
+    "to": "Black Metal/Pagan & Folk/Isengard",
+    "timestamp": "2026-12-25T00:15:55.215527"
+  },
+  {
+    "artist": "Kampfar",
+    "from": "Black Metal/Kampfar",
+    "to": "Black Metal/Pagan & Folk/Kampfar",
+    "timestamp": "2026-12-25T00:15:55.216190"
+  },
+  {
+    "artist": "Korpiklaani",
+    "from": "Black Metal/Korpiklaani",
+    "to": "Black Metal/Pagan & Folk/Korpiklaani",
+    "timestamp": "2026-12-25T00:15:55.216870"
+  },
+  {
+    "artist": "Moonsorrow",
+    "from": "Black Metal/Moonsorrow",
+    "to": "Black Metal/Pagan & Folk/Moonsorrow",
+    "timestamp": "2026-12-25T00:15:55.217543"
+  },
+  {
+    "artist": "Thyrfing",
+    "from": "Black Metal/Thyrfing",
+    "to": "Black Metal/Pagan & Folk/Thyrfing",
+    "timestamp": "2026-12-25T00:15:55.218213"
+  },
+  {
+    "artist": "Windir",
+    "from": "Black Metal/Windir",
+    "to": "Black Metal/Pagan & Folk/Windir",
+    "timestamp": "2026-12-25T00:15:55.218879"
+  },
+  {
+    "artist": "1349",
+    "from": "Black Metal/1349",
+    "to": "Black Metal/Raw & Second Wave/1349",
+    "timestamp": "2026-12-25T00:15:55.219654"
+  },
+  {
+    "artist": "Abruptum",
+    "from": "Black Metal/Abruptum",
+    "to": "Black Metal/Raw & Second Wave/Abruptum",
+    "timestamp": "2026-12-25T00:15:55.220325"
+  },
+  {
+    "artist": "Akitsa",
+    "from": "Black Metal/Akitsa",
+    "to": "Black Metal/Raw & Second Wave/Akitsa",
+    "timestamp": "2026-12-25T00:15:55.221152"
+  },
+  {
+    "artist": "Aosoth",
+    "from": "Black Metal/Aosoth",
+    "to": "Black Metal/Raw & Second Wave/Aosoth",
+    "timestamp": "2026-12-25T00:15:55.221997"
+  },
+  {
+    "artist": "Aura Noir",
+    "from": "Black Metal/Aura Noir",
+    "to": "Black Metal/Raw & Second Wave/Aura Noir",
+    "timestamp": "2026-12-25T00:15:55.222798"
+  },
+  {
+    "artist": "Azaghal",
+    "from": "Black Metal/Azaghal",
+    "to": "Black Metal/Raw & Second Wave/Azaghal",
+    "timestamp": "2026-12-25T00:15:55.223580"
+  },
+  {
+    "artist": "Bathory",
+    "from": "Black Metal/Bathory",
+    "to": "Black Metal/Raw & Second Wave/Bathory",
+    "timestamp": "2026-12-25T00:15:55.224373"
+  },
+  {
+    "artist": "Batushka",
+    "from": "Black Metal/Batushka",
+    "to": "Black Metal/Raw & Second Wave/Batushka",
+    "timestamp": "2026-12-25T00:15:55.225151"
+  },
+  {
+    "artist": "Bewitcher",
+    "from": "Black Metal/Bewitcher",
+    "to": "Black Metal/Raw & Second Wave/Bewitcher",
+    "timestamp": "2026-12-25T00:15:55.225950"
+  },
+  {
+    "artist": "Black Funeral",
+    "from": "Black Metal/Black Funeral",
+    "to": "Black Metal/Raw & Second Wave/Black Funeral",
+    "timestamp": "2026-12-25T00:15:55.226762"
+  },
+  {
+    "artist": "Carpathian Forest",
+    "from": "Black Metal/Carpathian Forest",
+    "to": "Black Metal/Raw & Second Wave/Carpathian Forest",
+    "timestamp": "2026-12-25T00:15:55.227560"
+  },
+  {
+    "artist": "Celtic Frost",
+    "from": "Black Metal/Celtic Frost",
+    "to": "Black Metal/Raw & Second Wave/Celtic Frost",
+    "timestamp": "2026-12-25T00:15:55.228354"
+  },
+  {
+    "artist": "Craft",
+    "from": "Black Metal/Craft",
+    "to": "Black Metal/Raw & Second Wave/Craft",
+    "timestamp": "2026-12-25T00:15:55.229152"
+  },
+  {
+    "artist": "Darkened Nocturn Slaughtercult",
+    "from": "Black Metal/Darkened Nocturn Slaughtercult",
+    "to": "Black Metal/Raw & Second Wave/Darkened Nocturn Slaughtercult",
+    "timestamp": "2026-12-25T00:15:55.230074"
+  },
+  {
+    "artist": "Darkthrone",
+    "from": "Black Metal/Darkthrone",
+    "to": "Black Metal/Raw & Second Wave/Darkthrone",
+    "timestamp": "2026-12-25T00:15:55.231005"
+  },
+  {
+    "artist": "Deathspell Omega",
+    "from": "Black Metal/Deathspell Omega",
+    "to": "Black Metal/Raw & Second Wave/Deathspell Omega",
+    "timestamp": "2026-12-25T00:15:55.231772"
+  },
+  {
+    "artist": "DISSECTION",
+    "from": "Black Metal/DISSECTION",
+    "to": "Black Metal/Raw & Second Wave/DISSECTION",
+    "timestamp": "2026-12-25T00:15:55.232559"
+  },
+  {
+    "artist": "Drowning the Light",
+    "from": "Black Metal/Drowning the Light",
+    "to": "Black Metal/Raw & Second Wave/Drowning the Light",
+    "timestamp": "2026-12-25T00:15:55.233355"
+  },
+  {
+    "artist": "Endstille",
+    "from": "Black Metal/Endstille",
+    "to": "Black Metal/Raw & Second Wave/Endstille",
+    "timestamp": "2026-12-25T00:15:55.234234"
+  },
+  {
+    "artist": "Enthroned",
+    "from": "Black Metal/Enthroned",
+    "to": "Black Metal/Raw & Second Wave/Enthroned",
+    "timestamp": "2026-12-25T00:15:55.235006"
+  },
+  {
+    "artist": "Front Beast",
+    "from": "Black Metal/Front Beast",
+    "to": "Black Metal/Raw & Second Wave/Front Beast",
+    "timestamp": "2026-12-25T00:15:55.235726"
+  },
+  {
+    "artist": "Grausamkeit",
+    "from": "Black Metal/Grausamkeit",
+    "to": "Black Metal/Raw & Second Wave/Grausamkeit",
+    "timestamp": "2026-12-25T00:15:55.236436"
+  },
+  {
+    "artist": "Hellhammer",
+    "from": "Black Metal/Hellhammer",
+    "to": "Black Metal/Raw & Second Wave/Hellhammer",
+    "timestamp": "2026-12-25T00:15:55.237189"
+  },
+  {
+    "artist": "Hellripper",
+    "from": "Black Metal/Hellripper",
+    "to": "Black Metal/Raw & Second Wave/Hellripper",
+    "timestamp": "2026-12-25T00:15:55.238152"
+  },
+  {
+    "artist": "Immortal",
+    "from": "Black Metal/Immortal",
+    "to": "Black Metal/Raw & Second Wave/Immortal",
+    "timestamp": "2026-12-25T00:15:55.238919"
+  },
+  {
+    "artist": "Impaled Nazarene",
+    "from": "Black Metal/Impaled Nazarene",
+    "to": "Black Metal/Raw & Second Wave/Impaled Nazarene",
+    "timestamp": "2026-12-25T00:15:55.239605"
+  },
+  {
+    "artist": "Judas Iscariot",
+    "from": "Black Metal/Judas Iscariot",
+    "to": "Black Metal/Raw & Second Wave/Judas Iscariot",
+    "timestamp": "2026-12-25T00:15:55.240342"
+  },
+  {
+    "artist": "Kanonenfieber",
+    "from": "Black Metal/Kanonenfieber",
+    "to": "Black Metal/Raw & Second Wave/Kanonenfieber",
+    "timestamp": "2026-12-25T00:15:55.241145"
+  },
+  {
+    "artist": "Marduk",
+    "from": "Black Metal/Marduk",
+    "to": "Black Metal/Raw & Second Wave/Marduk",
+    "timestamp": "2026-12-25T00:15:55.241910"
+  },
+  {
+    "artist": "Mayhem",
+    "from": "Black Metal/Mayhem",
+    "to": "Black Metal/Raw & Second Wave/Mayhem",
+    "timestamp": "2026-12-25T00:15:55.242687"
+  },
+  {
+    "artist": "Mephorash",
+    "from": "Black Metal/Mephorash",
+    "to": "Black Metal/Raw & Second Wave/Mephorash",
+    "timestamp": "2026-12-25T00:15:55.243569"
+  },
+  {
+    "artist": "Mgła",
+    "from": "Black Metal/Mgła",
+    "to": "Black Metal/Raw & Second Wave/Mgła",
+    "timestamp": "2026-12-25T00:15:55.244534"
+  },
+  {
+    "artist": "Midnight",
+    "from": "Black Metal/Midnight",
+    "to": "Black Metal/Raw & Second Wave/Midnight",
+    "timestamp": "2026-12-25T00:15:55.245535"
+  },
+  {
+    "artist": "Moonblood",
+    "from": "Black Metal/Moonblood",
+    "to": "Black Metal/Raw & Second Wave/Moonblood",
+    "timestamp": "2026-12-25T00:15:55.246396"
+  },
+  {
+    "artist": "Morbid",
+    "from": "Black Metal/Morbid",
+    "to": "Black Metal/Raw & Second Wave/Morbid",
+    "timestamp": "2026-12-25T00:15:55.247166"
+  },
+  {
+    "artist": "Mork",
+    "from": "Black Metal/Mork",
+    "to": "Black Metal/Raw & Second Wave/Mork",
+    "timestamp": "2026-12-25T00:15:55.247952"
+  },
+  {
+    "artist": "Mortuary Drape",
+    "from": "Black Metal/Mortuary Drape",
+    "to": "Black Metal/Raw & Second Wave/Mortuary Drape",
+    "timestamp": "2026-12-25T00:15:55.248744"
+  },
+  {
+    "artist": "Mütiilation",
+    "from": "Black Metal/Mütiilation",
+    "to": "Black Metal/Raw & Second Wave/Mütiilation",
+    "timestamp": "2026-12-25T00:15:55.249441"
+  },
+  {
+    "artist": "Nargaroth",
+    "from": "Black Metal/Nargaroth",
+    "to": "Black Metal/Raw & Second Wave/Nargaroth",
+    "timestamp": "2026-12-25T00:15:55.250118"
+  },
+  {
+    "artist": "Nazghor",
+    "from": "Black Metal/Nazghor",
+    "to": "Black Metal/Raw & Second Wave/Nazghor",
+    "timestamp": "2026-12-25T00:15:55.250779"
+  },
+  {
+    "artist": "Necromantia",
+    "from": "Black Metal/Necromantia",
+    "to": "Black Metal/Raw & Second Wave/Necromantia",
+    "timestamp": "2026-12-25T00:15:55.251464"
+  },
+  {
+    "artist": "Nehëmah - Shadows From The Past... 2003",
+    "from": "Black Metal/Nehëmah - Shadows From The Past... 2003",
+    "to": "Black Metal/Raw & Second Wave/Nehëmah - Shadows From The Past... 2003",
+    "timestamp": "2026-12-25T00:15:55.252176"
+  },
+  {
+    "artist": "Nifelheim",
+    "from": "Black Metal/Nifelheim",
+    "to": "Black Metal/Raw & Second Wave/Nifelheim",
+    "timestamp": "2026-12-25T00:15:55.253000"
+  },
+  {
+    "artist": "Ninkharsag",
+    "from": "Black Metal/Ninkharsag",
+    "to": "Black Metal/Raw & Second Wave/Ninkharsag",
+    "timestamp": "2026-12-25T00:15:55.253740"
+  },
+  {
+    "artist": "Osculum Infame - Dor-Nu-Fauglith 1997",
+    "from": "Black Metal/Osculum Infame - Dor-Nu-Fauglith 1997",
+    "to": "Black Metal/Raw & Second Wave/Osculum Infame - Dor-Nu-Fauglith 1997",
+    "timestamp": "2026-12-25T00:15:55.254535"
+  },
+  {
+    "artist": "Plåga",
+    "from": "Black Metal/Plåga",
+    "to": "Black Metal/Raw & Second Wave/Plåga",
+    "timestamp": "2026-12-25T00:15:55.255358"
+  },
+  {
+    "artist": "Plaga - 3 CD (FLAC)",
+    "from": "Black Metal/Plaga - 3 CD (FLAC)",
+    "to": "Black Metal/Raw & Second Wave/Plaga - 3 CD (FLAC)",
+    "timestamp": "2026-12-25T00:15:55.256250"
+  },
+  {
+    "artist": "Rotting Christ",
+    "from": "Black Metal/Rotting Christ",
+    "to": "Black Metal/Raw & Second Wave/Rotting Christ",
+    "timestamp": "2026-12-25T00:15:55.257195"
+  },
+  {
+    "artist": "Sabbat",
+    "from": "Black Metal/Sabbat",
+    "to": "Black Metal/Raw & Second Wave/Sabbat",
+    "timestamp": "2026-12-25T00:15:55.258078"
+  },
+  {
+    "artist": "Samael",
+    "from": "Black Metal/Samael",
+    "to": "Black Metal/Raw & Second Wave/Samael",
+    "timestamp": "2026-12-25T00:15:55.258954"
+  },
+  {
+    "artist": "Satanic Warmaster",
+    "from": "Black Metal/Satanic Warmaster",
+    "to": "Black Metal/Raw & Second Wave/Satanic Warmaster",
+    "timestamp": "2026-12-25T00:15:55.259846"
+  },
+  {
+    "artist": "Satyricon",
+    "from": "Black Metal/Satyricon",
+    "to": "Black Metal/Raw & Second Wave/Satyricon",
+    "timestamp": "2026-12-25T00:15:55.260724"
+  },
+  {
+    "artist": "Taake",
+    "from": "Black Metal/Taake",
+    "to": "Black Metal/Raw & Second Wave/Taake",
+    "timestamp": "2026-12-25T00:15:55.261645"
+  },
+  {
+    "artist": "Thulcandra",
+    "from": "Black Metal/Thulcandra",
+    "to": "Black Metal/Raw & Second Wave/Thulcandra",
+    "timestamp": "2026-12-25T00:15:55.262545"
+  },
+  {
+    "artist": "Tormentor",
+    "from": "Black Metal/Tormentor",
+    "to": "Black Metal/Raw & Second Wave/Tormentor",
+    "timestamp": "2026-12-25T00:15:55.263313"
+  },
+  {
+    "artist": "Tsjuder",
+    "from": "Black Metal/Tsjuder",
+    "to": "Black Metal/Raw & Second Wave/Tsjuder",
+    "timestamp": "2026-12-25T00:15:55.264102"
+  },
+  {
+    "artist": "Uada",
+    "from": "Black Metal/Uada",
+    "to": "Black Metal/Raw & Second Wave/Uada",
+    "timestamp": "2026-12-25T00:15:55.264779"
+  },
+  {
+    "artist": "Vampirska",
+    "from": "Black Metal/Vampirska",
+    "to": "Black Metal/Raw & Second Wave/Vampirska",
+    "timestamp": "2026-12-25T00:15:55.265488"
+  },
+  {
+    "artist": "Vanishing Amulet - Nocturnal Heritage (2022)",
+    "from": "Black Metal/Vanishing Amulet - Nocturnal Heritage (2022)",
+    "to": "Black Metal/Raw & Second Wave/Vanishing Amulet - Nocturnal Heritage (2022)",
+    "timestamp": "2026-12-25T00:15:55.266188"
+  },
+  {
+    "artist": "VON - 2003",
+    "from": "Black Metal/VON - 2003",
+    "to": "Black Metal/Raw & Second Wave/VON - 2003",
+    "timestamp": "2026-12-25T00:15:55.266895"
+  },
+  {
+    "artist": "Warmoon Lord",
+    "from": "Black Metal/Warmoon Lord",
+    "to": "Black Metal/Raw & Second Wave/Warmoon Lord",
+    "timestamp": "2026-12-25T00:15:55.267579"
+  },
+  {
+    "artist": "Whipstriker",
+    "from": "Black Metal/Whipstriker",
+    "to": "Black Metal/Raw & Second Wave/Whipstriker",
+    "timestamp": "2026-12-25T00:15:55.268268"
+  },
+  {
+    "artist": "Xibalba Itzaes",
+    "from": "Black Metal/Xibalba Itzaes",
+    "to": "Black Metal/Raw & Second Wave/Xibalba Itzaes",
+    "timestamp": "2026-12-25T00:15:55.268999"
+  },
+  {
+    "artist": "Asphyx",
+    "from": "Death Metal/Asphyx",
+    "to": "Death Metal/Old School/Asphyx",
+    "timestamp": "2026-12-25T00:15:55.270256"
+  },
+  {
+    "artist": "Autopsy",
+    "from": "Death Metal/Autopsy",
+    "to": "Death Metal/Old School/Autopsy",
+    "timestamp": "2026-12-25T00:15:55.270976"
+  },
+  {
+    "artist": "Bolt Thrower",
+    "from": "Death Metal/Bolt Thrower",
+    "to": "Death Metal/Old School/Bolt Thrower",
+    "timestamp": "2026-12-25T00:15:55.271666"
+  },
+  {
+    "artist": "Cancer",
+    "from": "Death Metal/Cancer",
+    "to": "Death Metal/Old School/Cancer",
+    "timestamp": "2026-12-25T00:15:55.272356"
+  },
+  {
+    "artist": "Cannibal Corpse",
+    "from": "Death Metal/Cannibal Corpse",
+    "to": "Death Metal/Old School/Cannibal Corpse",
+    "timestamp": "2026-12-25T00:15:55.273038"
+  },
+  {
+    "artist": "Carcass",
+    "from": "Death Metal/Carcass",
+    "to": "Death Metal/Old School/Carcass",
+    "timestamp": "2026-12-25T00:15:55.273692"
+  },
+  {
+    "artist": "Death",
+    "from": "Death Metal/Death",
+    "to": "Death Metal/Old School/Death",
+    "timestamp": "2026-12-25T00:15:55.274378"
+  },
+  {
+    "artist": "Deicide",
+    "from": "Death Metal/Deicide",
+    "to": "Death Metal/Old School/Deicide",
+    "timestamp": "2026-12-25T00:15:55.275306"
+  },
+  {
+    "artist": "Dismember",
+    "from": "Death Metal/Dismember",
+    "to": "Death Metal/Old School/Dismember",
+    "timestamp": "2026-12-25T00:15:55.276167"
+  },
+  {
+    "artist": "Entombed",
+    "from": "Death Metal/Entombed",
+    "to": "Death Metal/Old School/Entombed",
+    "timestamp": "2026-12-25T00:15:55.276978"
+  },
+  {
+    "artist": "Fluids",
+    "from": "Death Metal/Fluids",
+    "to": "Death Metal/Old School/Fluids",
+    "timestamp": "2026-12-25T00:15:55.277779"
+  },
+  {
+    "artist": "Gorement",
+    "from": "Death Metal/Gorement",
+    "to": "Death Metal/Old School/Gorement",
+    "timestamp": "2026-12-25T00:15:55.278689"
+  },
+  {
+    "artist": "HYPOCRISY",
+    "from": "Death Metal/HYPOCRISY",
+    "to": "Death Metal/Old School/HYPOCRISY",
+    "timestamp": "2026-12-25T00:15:55.279528"
+  },
+  {
+    "artist": "Impetigo",
+    "from": "Death Metal/Impetigo",
+    "to": "Death Metal/Old School/Impetigo",
+    "timestamp": "2026-12-25T00:15:55.280319"
+  },
+  {
+    "artist": "Infester",
+    "from": "Death Metal/Infester",
+    "to": "Death Metal/Old School/Infester",
+    "timestamp": "2026-12-25T00:15:55.281086"
+  },
+  {
+    "artist": "Morbid Angel",
+    "from": "Death Metal/Morbid Angel",
+    "to": "Death Metal/Old School/Morbid Angel",
+    "timestamp": "2026-12-25T00:15:55.281852"
+  },
+  {
+    "artist": "Obituary",
+    "from": "Death Metal/Obituary",
+    "to": "Death Metal/Old School/Obituary",
+    "timestamp": "2026-12-25T00:15:55.282648"
+  },
+  {
+    "artist": "Possessed",
+    "from": "Death Metal/Possessed",
+    "to": "Death Metal/Old School/Possessed",
+    "timestamp": "2026-12-25T00:15:55.283461"
+  },
+  {
+    "artist": "Sanguisugabogg",
+    "from": "Death Metal/Sanguisugabogg",
+    "to": "Death Metal/Old School/Sanguisugabogg",
+    "timestamp": "2026-12-25T00:15:55.284283"
+  },
+  {
+    "artist": "SINISTER",
+    "from": "Death Metal/SINISTER",
+    "to": "Death Metal/Old School/SINISTER",
+    "timestamp": "2026-12-25T00:15:55.285091"
+  },
+  {
+    "artist": "Unleashed",
+    "from": "Death Metal/Unleashed",
+    "to": "Death Metal/Old School/Unleashed",
+    "timestamp": "2026-12-25T00:15:55.285906"
+  },
+  {
+    "artist": "Vomitory",
+    "from": "Death Metal/Vomitory",
+    "to": "Death Metal/Old School/Vomitory",
+    "timestamp": "2026-12-25T00:15:55.286711"
+  },
+  {
+    "artist": "200 Stab Wounds",
+    "from": "Death Metal/200 Stab Wounds",
+    "to": "Death Metal/Brutal & Slam/200 Stab Wounds",
+    "timestamp": "2026-12-25T00:15:55.287905"
+  },
+  {
+    "artist": "Cephalotripsy",
+    "from": "Death Metal/Cephalotripsy",
+    "to": "Death Metal/Brutal & Slam/Cephalotripsy",
+    "timestamp": "2026-12-25T00:15:55.288707"
+  },
+  {
+    "artist": "Condemned",
+    "from": "Death Metal/Condemned",
+    "to": "Death Metal/Brutal & Slam/Condemned",
+    "timestamp": "2026-12-25T00:15:55.289521"
+  },
+  {
+    "artist": "Devourment",
+    "from": "Death Metal/Devourment",
+    "to": "Death Metal/Brutal & Slam/Devourment",
+    "timestamp": "2026-12-25T00:15:55.290375"
+  },
+  {
+    "artist": "Dying Fetus",
+    "from": "Death Metal/Dying Fetus",
+    "to": "Death Metal/Brutal & Slam/Dying Fetus",
+    "timestamp": "2026-12-25T00:15:55.291214"
+  },
+  {
+    "artist": "Ingested",
+    "from": "Death Metal/Ingested",
+    "to": "Death Metal/Brutal & Slam/Ingested",
+    "timestamp": "2026-12-25T00:15:55.292000"
+  },
+  {
+    "artist": "Intestinal Disgorge",
+    "from": "Death Metal/Intestinal Disgorge",
+    "to": "Death Metal/Brutal & Slam/Intestinal Disgorge",
+    "timestamp": "2026-12-25T00:15:55.292786"
+  },
+  {
+    "artist": "Lividity",
+    "from": "Death Metal/Lividity",
+    "to": "Death Metal/Brutal & Slam/Lividity",
+    "timestamp": "2026-12-25T00:15:55.293590"
+  },
+  {
+    "artist": "Skinless",
+    "from": "Death Metal/Skinless",
+    "to": "Death Metal/Brutal & Slam/Skinless",
+    "timestamp": "2026-12-25T00:15:55.294365"
+  },
+  {
+    "artist": "Suffocation",
+    "from": "Death Metal/Suffocation",
+    "to": "Death Metal/Brutal & Slam/Suffocation",
+    "timestamp": "2026-12-25T00:15:55.295124"
+  },
+  {
+    "artist": "Torsofuck",
+    "from": "Death Metal/Torsofuck",
+    "to": "Death Metal/Brutal & Slam/Torsofuck",
+    "timestamp": "2026-12-25T00:15:55.295986"
+  },
+  {
+    "artist": "Visceral Disgorge",
+    "from": "Death Metal/Visceral Disgorge",
+    "to": "Death Metal/Brutal & Slam/Visceral Disgorge",
+    "timestamp": "2026-12-25T00:15:55.296749"
+  },
+  {
+    "artist": "Xavlegbmaofffassssitimiwoamndutroabcwapwaeiippohff",
+    "from": "Death Metal/Xavlegbmaofffassssitimiwoamndutroabcwapwaeiippohff",
+    "to": "Death Metal/Brutal & Slam/Xavlegbmaofffassssitimiwoamndutroabcwapwaeiippohff",
+    "timestamp": "2026-12-25T00:15:55.297542"
+  },
+  {
+    "artist": "Archspire",
+    "from": "Death Metal/Archspire",
+    "to": "Death Metal/Technical & Progressive/Archspire",
+    "timestamp": "2026-12-25T00:15:55.298554"
+  },
+  {
+    "artist": "Atheist",
+    "from": "Death Metal/Atheist",
+    "to": "Death Metal/Technical & Progressive/Atheist",
+    "timestamp": "2026-12-25T00:15:55.299296"
+  },
+  {
+    "artist": "Cryptopsy",
+    "from": "Death Metal/Cryptopsy",
+    "to": "Death Metal/Technical & Progressive/Cryptopsy",
+    "timestamp": "2026-12-25T00:15:55.300038"
+  },
+  {
+    "artist": "Gorguts",
+    "from": "Death Metal/Gorguts",
+    "to": "Death Metal/Technical & Progressive/Gorguts",
+    "timestamp": "2026-12-25T00:15:55.300770"
+  },
+  {
+    "artist": "Necrophagist",
+    "from": "Death Metal/Necrophagist",
+    "to": "Death Metal/Technical & Progressive/Necrophagist",
+    "timestamp": "2026-12-25T00:15:55.301617"
+  },
+  {
+    "artist": "Nile",
+    "from": "Death Metal/Nile",
+    "to": "Death Metal/Technical & Progressive/Nile",
+    "timestamp": "2026-12-25T00:15:55.302414"
+  },
+  {
+    "artist": "Obscura",
+    "from": "Death Metal/Obscura",
+    "to": "Death Metal/Technical & Progressive/Obscura",
+    "timestamp": "2026-12-25T00:15:55.303187"
+  },
+  {
+    "artist": "Portal",
+    "from": "Death Metal/Portal",
+    "to": "Death Metal/Technical & Progressive/Portal",
+    "timestamp": "2026-12-25T00:15:55.303948"
+  },
+  {
+    "artist": "Amon Amarth",
+    "from": "Death Metal/Amon Amarth",
+    "to": "Death Metal/Melodic Death/Amon Amarth",
+    "timestamp": "2026-12-25T00:15:55.304840"
+  },
+  {
+    "artist": "At The Gates",
+    "from": "Death Metal/At The Gates",
+    "to": "Death Metal/Melodic Death/At The Gates",
+    "timestamp": "2026-12-25T00:15:55.305626"
+  },
+  {
+    "artist": "Children Of Bodom",
+    "from": "Death Metal/Children Of Bodom",
+    "to": "Death Metal/Melodic Death/Children Of Bodom",
+    "timestamp": "2026-12-25T00:15:55.306494"
+  },
+  {
+    "artist": "Dark Tranquillity",
+    "from": "Death Metal/Dark Tranquillity",
+    "to": "Death Metal/Melodic Death/Dark Tranquillity",
+    "timestamp": "2026-12-25T00:15:55.307292"
+  },
+  {
+    "artist": "In Flames",
+    "from": "Death Metal/In Flames",
+    "to": "Death Metal/Melodic Death/In Flames",
+    "timestamp": "2026-12-25T00:15:55.308059"
+  },
+  {
+    "artist": "Kalmah",
+    "from": "Death Metal/Kalmah",
+    "to": "Death Metal/Melodic Death/Kalmah",
+    "timestamp": "2026-12-25T00:15:55.308812"
+  },
+  {
+    "artist": "Norther",
+    "from": "Death Metal/Norther",
+    "to": "Death Metal/Melodic Death/Norther",
+    "timestamp": "2026-12-25T00:15:55.309563"
+  },
+  {
+    "artist": "Betamaxx",
+    "from": "Electronic & Synthwave/Betamaxx",
+    "to": "Electronic & Synthwave/Synthwave/Betamaxx",
+    "timestamp": "2026-12-25T00:15:55.310678"
+  },
+  {
+    "artist": "Carpenter Brut",
+    "from": "Electronic & Synthwave/Carpenter Brut",
+    "to": "Electronic & Synthwave/Synthwave/Carpenter Brut",
+    "timestamp": "2026-12-25T00:15:55.311468"
+  },
+  {
+    "artist": "Cartridge 1987",
+    "from": "Electronic & Synthwave/Cartridge 1987",
+    "to": "Electronic & Synthwave/Synthwave/Cartridge 1987",
+    "timestamp": "2026-12-25T00:15:55.312268"
+  },
+  {
+    "artist": "Dance With the Dead",
+    "from": "Electronic & Synthwave/Dance With the Dead",
+    "to": "Electronic & Synthwave/Synthwave/Dance With the Dead",
+    "timestamp": "2026-12-25T00:15:55.313084"
+  },
+  {
+    "artist": "Das Mörtal",
+    "from": "Electronic & Synthwave/Das Mörtal",
+    "to": "Electronic & Synthwave/Synthwave/Das Mörtal",
+    "timestamp": "2026-12-25T00:15:55.313866"
+  },
+  {
+    "artist": "DEADLIFE",
+    "from": "Electronic & Synthwave/DEADLIFE",
+    "to": "Electronic & Synthwave/Synthwave/DEADLIFE",
+    "timestamp": "2026-12-25T00:15:55.314621"
+  },
+  {
+    "artist": "ＤＲＯＩＤＲＯＹ",
+    "from": "Electronic & Synthwave/ＤＲＯＩＤＲＯＹ",
+    "to": "Electronic & Synthwave/Synthwave/ＤＲＯＩＤＲＯＹ",
+    "timestamp": "2026-12-25T00:15:55.315395"
+  },
+  {
+    "artist": "Gost",
+    "from": "Electronic & Synthwave/Gost",
+    "to": "Electronic & Synthwave/Synthwave/Gost",
+    "timestamp": "2026-12-25T00:15:55.316193"
+  },
+  {
+    "artist": "Kavinsky",
+    "from": "Electronic & Synthwave/Kavinsky",
+    "to": "Electronic & Synthwave/Synthwave/Kavinsky",
+    "timestamp": "2026-12-25T00:15:55.316953"
+  },
+  {
+    "artist": "Lazerhawk",
+    "from": "Electronic & Synthwave/Lazerhawk",
+    "to": "Electronic & Synthwave/Synthwave/Lazerhawk",
+    "timestamp": "2026-12-25T00:15:55.317710"
+  },
+  {
+    "artist": "Le Matos",
+    "from": "Electronic & Synthwave/Le Matos",
+    "to": "Electronic & Synthwave/Synthwave/Le Matos",
+    "timestamp": "2026-12-25T00:15:55.318480"
+  },
+  {
+    "artist": "Lost Years",
+    "from": "Electronic & Synthwave/Lost Years",
+    "to": "Electronic & Synthwave/Synthwave/Lost Years",
+    "timestamp": "2026-12-25T00:15:55.319265"
+  },
+  {
+    "artist": "Makeup And Vanity Set",
+    "from": "Electronic & Synthwave/Makeup And Vanity Set",
+    "to": "Electronic & Synthwave/Synthwave/Makeup And Vanity Set",
+    "timestamp": "2026-12-25T00:15:55.320089"
+  },
+  {
+    "artist": "Mega Drive",
+    "from": "Electronic & Synthwave/Mega Drive",
+    "to": "Electronic & Synthwave/Synthwave/Mega Drive",
+    "timestamp": "2026-12-25T00:15:55.321103"
+  },
+  {
+    "artist": "Miami Nights 1984",
+    "from": "Electronic & Synthwave/Miami Nights 1984",
+    "to": "Electronic & Synthwave/Synthwave/Miami Nights 1984",
+    "timestamp": "2026-12-25T00:15:55.322022"
+  },
+  {
+    "artist": "Mitch Murder",
+    "from": "Electronic & Synthwave/Mitch Murder",
+    "to": "Electronic & Synthwave/Synthwave/Mitch Murder",
+    "timestamp": "2026-12-25T00:15:55.322845"
+  },
+  {
+    "artist": "Perturbator",
+    "from": "Electronic & Synthwave/Perturbator",
+    "to": "Electronic & Synthwave/Synthwave/Perturbator",
+    "timestamp": "2026-12-25T00:15:55.323670"
+  },
+  {
+    "artist": "Power Glove",
+    "from": "Electronic & Synthwave/Power Glove",
+    "to": "Electronic & Synthwave/Synthwave/Power Glove",
+    "timestamp": "2026-12-25T00:15:55.324867"
+  },
+  {
+    "artist": "Stilz",
+    "from": "Electronic & Synthwave/Stilz",
+    "to": "Electronic & Synthwave/Synthwave/Stilz",
+    "timestamp": "2026-12-25T00:15:55.325698"
+  },
+  {
+    "artist": "Street Cleaner",
+    "from": "Electronic & Synthwave/Street Cleaner",
+    "to": "Electronic & Synthwave/Synthwave/Street Cleaner",
+    "timestamp": "2026-12-25T00:15:55.326457"
+  },
+  {
+    "artist": "Synthwave Goose",
+    "from": "Electronic & Synthwave/Synthwave Goose",
+    "to": "Electronic & Synthwave/Synthwave/Synthwave Goose",
+    "timestamp": "2026-12-25T00:15:55.327254"
+  },
+  {
+    "artist": "Thomas Barrandon",
+    "from": "Electronic & Synthwave/Thomas Barrandon",
+    "to": "Electronic & Synthwave/Synthwave/Thomas Barrandon",
+    "timestamp": "2026-12-25T00:15:55.327988"
+  },
+  {
+    "artist": "Tonebox",
+    "from": "Electronic & Synthwave/Tonebox",
+    "to": "Electronic & Synthwave/Synthwave/Tonebox",
+    "timestamp": "2026-12-25T00:15:55.328713"
+  },
+  {
+    "artist": "Turbo Knight",
+    "from": "Electronic & Synthwave/Turbo Knight",
+    "to": "Electronic & Synthwave/Synthwave/Turbo Knight",
+    "timestamp": "2026-12-25T00:15:55.329468"
+  },
+  {
+    "artist": "Ultra Sheriff",
+    "from": "Electronic & Synthwave/Ultra Sheriff",
+    "to": "Electronic & Synthwave/Synthwave/Ultra Sheriff",
+    "timestamp": "2026-12-25T00:15:55.330285"
+  },
+  {
+    "artist": "VHS Dreams",
+    "from": "Electronic & Synthwave/VHS Dreams",
+    "to": "Electronic & Synthwave/Synthwave/VHS Dreams",
+    "timestamp": "2026-12-25T00:15:55.331038"
+  },
+  {
+    "artist": "Viperdrive",
+    "from": "Electronic & Synthwave/Viperdrive",
+    "to": "Electronic & Synthwave/Synthwave/Viperdrive",
+    "timestamp": "2026-12-25T00:15:55.331760"
+  },
+  {
+    "artist": "Virtual Mage",
+    "from": "Electronic & Synthwave/Virtual Mage",
+    "to": "Electronic & Synthwave/Synthwave/Virtual Mage",
+    "timestamp": "2026-12-25T00:15:55.332481"
+  },
+  {
+    "artist": "Waveshaper",
+    "from": "Electronic & Synthwave/Waveshaper",
+    "to": "Electronic & Synthwave/Synthwave/Waveshaper",
+    "timestamp": "2026-12-25T00:15:55.333217"
+  },
+  {
+    "artist": "And One",
+    "from": "Electronic & Synthwave/And One",
+    "to": "Electronic & Synthwave/EBM & Industrial/And One",
+    "timestamp": "2026-12-25T00:15:55.334099"
+  },
+  {
+    "artist": "Brutalismus 3000",
+    "from": "Electronic & Synthwave/Brutalismus 3000",
+    "to": "Electronic & Synthwave/EBM & Industrial/Brutalismus 3000",
+    "timestamp": "2026-12-25T00:15:55.334770"
+  },
+  {
+    "artist": "Hocico",
+    "from": "Electronic & Synthwave/Hocico",
+    "to": "Electronic & Synthwave/EBM & Industrial/Hocico",
+    "timestamp": "2026-12-25T00:15:55.335452"
+  },
+  {
+    "artist": "Mind.in.a.box",
+    "from": "Electronic & Synthwave/Mind.in.a.box",
+    "to": "Electronic & Synthwave/EBM & Industrial/Mind.in.a.box",
+    "timestamp": "2026-12-25T00:15:55.336134"
+  },
+  {
+    "artist": "Nine Inch Nails",
+    "from": "Electronic & Synthwave/Nine Inch Nails",
+    "to": "Electronic & Synthwave/EBM & Industrial/Nine Inch Nails",
+    "timestamp": "2026-12-25T00:15:55.336834"
+  },
+  {
+    "artist": "Sturm Café",
+    "from": "Electronic & Synthwave/Sturm Café",
+    "to": "Electronic & Synthwave/EBM & Industrial/Sturm Café",
+    "timestamp": "2026-12-25T00:15:55.337526"
+  },
+  {
+    "artist": "Techniques Berlin",
+    "from": "Electronic & Synthwave/Techniques Berlin",
+    "to": "Electronic & Synthwave/EBM & Industrial/Techniques Berlin",
+    "timestamp": "2026-12-25T00:15:55.338199"
+  },
+  {
+    "artist": "Boys Noize",
+    "from": "Electronic & Synthwave/Boys Noize",
+    "to": "Electronic & Synthwave/EDM & Dance/Boys Noize",
+    "timestamp": "2026-12-25T00:15:55.339014"
+  },
+  {
+    "artist": "Crystal Castles",
+    "from": "Electronic & Synthwave/Crystal Castles",
+    "to": "Electronic & Synthwave/EDM & Dance/Crystal Castles",
+    "timestamp": "2026-12-25T00:15:55.339675"
+  },
+  {
+    "artist": "Daft Punk",
+    "from": "Electronic & Synthwave/Daft Punk",
+    "to": "Electronic & Synthwave/EDM & Dance/Daft Punk",
+    "timestamp": "2026-12-25T00:15:55.340341"
+  },
+  {
+    "artist": "deadmau5",
+    "from": "Electronic & Synthwave/deadmau5",
+    "to": "Electronic & Synthwave/EDM & Dance/deadmau5",
+    "timestamp": "2026-12-25T00:15:55.340999"
+  },
+  {
+    "artist": "Feed Me",
+    "from": "Electronic & Synthwave/Feed Me",
+    "to": "Electronic & Synthwave/EDM & Dance/Feed Me",
+    "timestamp": "2026-12-25T00:15:55.341745"
+  },
+  {
+    "artist": "Gesaffelstein",
+    "from": "Electronic & Synthwave/Gesaffelstein",
+    "to": "Electronic & Synthwave/EDM & Dance/Gesaffelstein",
+    "timestamp": "2026-12-25T00:15:55.342432"
+  },
+  {
+    "artist": "Giorgio Moroder",
+    "from": "Electronic & Synthwave/Giorgio Moroder",
+    "to": "Electronic & Synthwave/EDM & Dance/Giorgio Moroder",
+    "timestamp": "2026-12-25T00:15:55.343166"
+  },
+  {
+    "artist": "Justice",
+    "from": "Electronic & Synthwave/Justice",
+    "to": "Electronic & Synthwave/EDM & Dance/Justice",
+    "timestamp": "2026-12-25T00:15:55.343846"
+  },
+  {
+    "artist": "Kill The Noise",
+    "from": "Electronic & Synthwave/Kill The Noise",
+    "to": "Electronic & Synthwave/EDM & Dance/Kill The Noise",
+    "timestamp": "2026-12-25T00:15:55.344567"
+  },
+  {
+    "artist": "Knife Party",
+    "from": "Electronic & Synthwave/Knife Party",
+    "to": "Electronic & Synthwave/EDM & Dance/Knife Party",
+    "timestamp": "2026-12-25T00:15:55.345270"
+  },
+  {
+    "artist": "Mord Fustang",
+    "from": "Electronic & Synthwave/Mord Fustang",
+    "to": "Electronic & Synthwave/EDM & Dance/Mord Fustang",
+    "timestamp": "2026-12-25T00:15:55.345940"
+  },
+  {
+    "artist": "Nero",
+    "from": "Electronic & Synthwave/Nero",
+    "to": "Electronic & Synthwave/EDM & Dance/Nero",
+    "timestamp": "2026-12-25T00:15:55.346597"
+  },
+  {
+    "artist": "Pegboard Nerds",
+    "from": "Electronic & Synthwave/Pegboard Nerds",
+    "to": "Electronic & Synthwave/EDM & Dance/Pegboard Nerds",
+    "timestamp": "2026-12-25T00:15:55.347271"
+  },
+  {
+    "artist": "Pendulum",
+    "from": "Electronic & Synthwave/Pendulum",
+    "to": "Electronic & Synthwave/EDM & Dance/Pendulum",
+    "timestamp": "2026-12-25T00:15:55.347956"
+  },
+  {
+    "artist": "Sewerslvt",
+    "from": "Electronic & Synthwave/Sewerslvt",
+    "to": "Electronic & Synthwave/EDM & Dance/Sewerslvt",
+    "timestamp": "2026-12-25T00:15:55.348632"
+  },
+  {
+    "artist": "Skrillex",
+    "from": "Electronic & Synthwave/Skrillex",
+    "to": "Electronic & Synthwave/EDM & Dance/Skrillex",
+    "timestamp": "2026-12-25T00:15:55.349363"
+  },
+  {
+    "artist": "Swedish House Mafia",
+    "from": "Electronic & Synthwave/Swedish House Mafia",
+    "to": "Electronic & Synthwave/EDM & Dance/Swedish House Mafia",
+    "timestamp": "2026-12-25T00:15:55.350184"
+  },
+  {
+    "artist": "TeddyLoid",
+    "from": "Electronic & Synthwave/TeddyLoid",
+    "to": "Electronic & Synthwave/EDM & Dance/TeddyLoid",
+    "timestamp": "2026-12-25T00:15:55.350872"
+  },
+  {
+    "artist": "t+pazolite",
+    "from": "Electronic & Synthwave/t+pazolite",
+    "to": "Electronic & Synthwave/EDM & Dance/t+pazolite",
+    "timestamp": "2026-12-25T00:15:55.351647"
+  },
+  {
+    "artist": "Zomboy",
+    "from": "Electronic & Synthwave/Zomboy",
+    "to": "Electronic & Synthwave/EDM & Dance/Zomboy",
+    "timestamp": "2026-12-25T00:15:55.352452"
+  },
+  {
+    "artist": "Boy Harsher",
+    "from": "Electronic & Synthwave/Boy Harsher",
+    "to": "Electronic & Synthwave/Darkwave/Boy Harsher",
+    "timestamp": "2026-12-25T00:15:55.353266"
+  },
+  {
+    "artist": "Depeche Mode",
+    "from": "Electronic & Synthwave/Depeche Mode",
+    "to": "Electronic & Synthwave/Darkwave/Depeche Mode",
+    "timestamp": "2026-12-25T00:15:55.353924"
+  },
+  {
+    "artist": "Lebanon Hanover",
+    "from": "Electronic & Synthwave/Lebanon Hanover",
+    "to": "Electronic & Synthwave/Darkwave/Lebanon Hanover",
+    "timestamp": "2026-12-25T00:15:55.354651"
+  },
+  {
+    "artist": "New Order",
+    "from": "Electronic & Synthwave/New Order",
+    "to": "Electronic & Synthwave/Darkwave/New Order",
+    "timestamp": "2026-12-25T00:15:55.355353"
+  },
+  {
+    "artist": "Pastel Ghost",
+    "from": "Electronic & Synthwave/Pastel Ghost",
+    "to": "Electronic & Synthwave/Darkwave/Pastel Ghost",
+    "timestamp": "2026-12-25T00:15:55.356114"
+  },
+  {
+    "artist": "Ritualz",
+    "from": "Electronic & Synthwave/Ritualz",
+    "to": "Electronic & Synthwave/Darkwave/Ritualz",
+    "timestamp": "2026-12-25T00:15:55.356827"
+  },
+  {
+    "artist": "Accept",
+    "from": "Heavy & Power Metal/Accept",
+    "to": "Heavy & Power Metal/Heavy Metal/Accept",
+    "timestamp": "2026-12-25T00:15:55.357633"
+  },
+  {
+    "artist": "Anvil",
+    "from": "Heavy & Power Metal/Anvil",
+    "to": "Heavy & Power Metal/Heavy Metal/Anvil",
+    "timestamp": "2026-12-25T00:15:55.358362"
+  },
+  {
+    "artist": "Black Sabbath",
+    "from": "Heavy & Power Metal/Black Sabbath",
+    "to": "Heavy & Power Metal/Heavy Metal/Black Sabbath",
+    "timestamp": "2026-12-25T00:15:55.359094"
+  },
+  {
+    "artist": "Crimson Glory",
+    "from": "Heavy & Power Metal/Crimson Glory",
+    "to": "Heavy & Power Metal/Heavy Metal/Crimson Glory",
+    "timestamp": "2026-12-25T00:15:55.359828"
+  },
+  {
+    "artist": "Grave Digger",
+    "from": "Heavy & Power Metal/Grave Digger",
+    "to": "Heavy & Power Metal/Heavy Metal/Grave Digger",
+    "timestamp": "2026-12-25T00:15:55.360585"
+  },
+  {
+    "artist": "Holocaust",
+    "from": "Heavy & Power Metal/Holocaust",
+    "to": "Heavy & Power Metal/Heavy Metal/Holocaust",
+    "timestamp": "2026-12-25T00:15:55.361325"
+  },
+  {
+    "artist": "Iron Maiden",
+    "from": "Heavy & Power Metal/Iron Maiden",
+    "to": "Heavy & Power Metal/Heavy Metal/Iron Maiden",
+    "timestamp": "2026-12-25T00:15:55.361993"
+  },
+  {
+    "artist": "Judas Priest",
+    "from": "Heavy & Power Metal/Judas Priest",
+    "to": "Heavy & Power Metal/Heavy Metal/Judas Priest",
+    "timestamp": "2026-12-25T00:15:55.362656"
+  },
+  {
+    "artist": "King Diamond",
+    "from": "Heavy & Power Metal/King Diamond",
+    "to": "Heavy & Power Metal/Heavy Metal/King Diamond",
+    "timestamp": "2026-12-25T00:15:55.363457"
+  },
+  {
+    "artist": "Manowar",
+    "from": "Heavy & Power Metal/Manowar",
+    "to": "Heavy & Power Metal/Heavy Metal/Manowar",
+    "timestamp": "2026-12-25T00:15:55.364155"
+  },
+  {
+    "artist": "Mercyful Fate",
+    "from": "Heavy & Power Metal/Mercyful Fate",
+    "to": "Heavy & Power Metal/Heavy Metal/Mercyful Fate",
+    "timestamp": "2026-12-25T00:15:55.365008"
+  },
+  {
+    "artist": "Metal Church",
+    "from": "Heavy & Power Metal/Metal Church",
+    "to": "Heavy & Power Metal/Heavy Metal/Metal Church",
+    "timestamp": "2026-12-25T00:15:55.365683"
+  },
+  {
+    "artist": "Mötley Crüe",
+    "from": "Heavy & Power Metal/Mötley Crüe",
+    "to": "Heavy & Power Metal/Heavy Metal/Mötley Crüe",
+    "timestamp": "2026-12-25T00:15:55.366371"
+  },
+  {
+    "artist": "Pretty Maids",
+    "from": "Heavy & Power Metal/Pretty Maids",
+    "to": "Heavy & Power Metal/Heavy Metal/Pretty Maids",
+    "timestamp": "2026-12-25T00:15:55.367073"
+  },
+  {
+    "artist": "Saxon",
+    "from": "Heavy & Power Metal/Saxon",
+    "to": "Heavy & Power Metal/Heavy Metal/Saxon",
+    "timestamp": "2026-12-25T00:15:55.367735"
+  },
+  {
+    "artist": "Tokyo Blade",
+    "from": "Heavy & Power Metal/Tokyo Blade",
+    "to": "Heavy & Power Metal/Heavy Metal/Tokyo Blade",
+    "timestamp": "2026-12-25T00:15:55.368479"
+  },
+  {
+    "artist": "Yngwie Malmsteen",
+    "from": "Heavy & Power Metal/Yngwie Malmsteen",
+    "to": "Heavy & Power Metal/Heavy Metal/Yngwie Malmsteen",
+    "timestamp": "2026-12-25T00:15:55.369405"
+  },
+  {
+    "artist": "Ария",
+    "from": "Heavy & Power Metal/Ария",
+    "to": "Heavy & Power Metal/Heavy Metal/Ария",
+    "timestamp": "2026-12-25T00:15:55.370396"
+  },
+  {
+    "artist": "Angra",
+    "from": "Heavy & Power Metal/Angra",
+    "to": "Heavy & Power Metal/Power Metal/Angra",
+    "timestamp": "2026-12-25T00:15:55.371646"
+  },
+  {
+    "artist": "Black 'N Blue",
+    "from": "Heavy & Power Metal/Black 'N Blue",
+    "to": "Heavy & Power Metal/Power Metal/Black 'N Blue",
+    "timestamp": "2026-12-25T00:15:55.372420"
+  },
+  {
+    "artist": "Blind Guardian",
+    "from": "Heavy & Power Metal/Blind Guardian",
+    "to": "Heavy & Power Metal/Power Metal/Blind Guardian",
+    "timestamp": "2026-12-25T00:15:55.373290"
+  },
+  {
+    "artist": "Crystal Eyes",
+    "from": "Heavy & Power Metal/Crystal Eyes",
+    "to": "Heavy & Power Metal/Power Metal/Crystal Eyes",
+    "timestamp": "2026-12-25T00:15:55.374032"
+  },
+  {
+    "artist": "GALNERYUS",
+    "from": "Heavy & Power Metal/GALNERYUS",
+    "to": "Heavy & Power Metal/Power Metal/GALNERYUS",
+    "timestamp": "2026-12-25T00:15:55.374736"
+  },
+  {
+    "artist": "Hammerfall",
+    "from": "Heavy & Power Metal/Hammerfall",
+    "to": "Heavy & Power Metal/Power Metal/Hammerfall",
+    "timestamp": "2026-12-25T00:15:55.375591"
+  },
+  {
+    "artist": "Heavenly",
+    "from": "Heavy & Power Metal/Heavenly",
+    "to": "Heavy & Power Metal/Power Metal/Heavenly",
+    "timestamp": "2026-12-25T00:15:55.376336"
+  },
+  {
+    "artist": "Helloween",
+    "from": "Heavy & Power Metal/Helloween",
+    "to": "Heavy & Power Metal/Power Metal/Helloween",
+    "timestamp": "2026-12-25T00:15:55.377053"
+  },
+  {
+    "artist": "Iced Earth",
+    "from": "Heavy & Power Metal/Iced Earth",
+    "to": "Heavy & Power Metal/Power Metal/Iced Earth",
+    "timestamp": "2026-12-25T00:15:55.377787"
+  },
+  {
+    "artist": "Powerwolf",
+    "from": "Heavy & Power Metal/Powerwolf",
+    "to": "Heavy & Power Metal/Power Metal/Powerwolf",
+    "timestamp": "2026-12-25T00:15:55.378551"
+  },
+  {
+    "artist": "Rhapsody",
+    "from": "Heavy & Power Metal/Rhapsody",
+    "to": "Heavy & Power Metal/Power Metal/Rhapsody",
+    "timestamp": "2026-12-25T00:15:55.379382"
+  },
+  {
+    "artist": "Running Wild",
+    "from": "Heavy & Power Metal/Running Wild",
+    "to": "Heavy & Power Metal/Power Metal/Running Wild",
+    "timestamp": "2026-12-25T00:15:55.380811"
+  },
+  {
+    "artist": "Sabaton",
+    "from": "Heavy & Power Metal/Sabaton",
+    "to": "Heavy & Power Metal/Power Metal/Sabaton",
+    "timestamp": "2026-12-25T00:15:55.381644"
+  },
+  {
+    "artist": "Sonata Arctica",
+    "from": "Heavy & Power Metal/Sonata Arctica",
+    "to": "Heavy & Power Metal/Power Metal/Sonata Arctica",
+    "timestamp": "2026-12-25T00:15:55.382803"
+  },
+  {
+    "artist": "Stratovarius",
+    "from": "Heavy & Power Metal/Stratovarius",
+    "to": "Heavy & Power Metal/Power Metal/Stratovarius",
+    "timestamp": "2026-12-25T00:15:55.383706"
+  },
+  {
+    "artist": "Symphony X",
+    "from": "Heavy & Power Metal/Symphony X",
+    "to": "Heavy & Power Metal/Power Metal/Symphony X",
+    "timestamp": "2026-12-25T00:15:55.384498"
+  },
+  {
+    "artist": "Cacophony",
+    "from": "Heavy & Power Metal/Cacophony",
+    "to": "Heavy & Power Metal/Symphonic Metal/Cacophony",
+    "timestamp": "2026-12-25T00:15:55.385469"
+  },
+  {
+    "artist": "Epica",
+    "from": "Heavy & Power Metal/Epica",
+    "to": "Heavy & Power Metal/Symphonic Metal/Epica",
+    "timestamp": "2026-12-25T00:15:55.386211"
+  },
+  {
+    "artist": "Fates Warning",
+    "from": "Heavy & Power Metal/Fates Warning",
+    "to": "Heavy & Power Metal/Symphonic Metal/Fates Warning",
+    "timestamp": "2026-12-25T00:15:55.387872"
+  },
+  {
+    "artist": "Haggard",
+    "from": "Heavy & Power Metal/Haggard",
+    "to": "Heavy & Power Metal/Symphonic Metal/Haggard",
+    "timestamp": "2026-12-25T00:15:55.388829"
+  },
+  {
+    "artist": "Nightwish",
+    "from": "Heavy & Power Metal/Nightwish",
+    "to": "Heavy & Power Metal/Symphonic Metal/Nightwish",
+    "timestamp": "2026-12-25T00:15:55.389696"
+  },
+  {
+    "artist": "Queensrÿche",
+    "from": "Heavy & Power Metal/Queensrÿche",
+    "to": "Heavy & Power Metal/Symphonic Metal/Queensrÿche",
+    "timestamp": "2026-12-25T00:15:55.390606"
+  },
+  {
+    "artist": "Savatage",
+    "from": "Heavy & Power Metal/Savatage",
+    "to": "Heavy & Power Metal/Symphonic Metal/Savatage",
+    "timestamp": "2026-12-25T00:15:55.391475"
+  },
+  {
+    "artist": "Therion",
+    "from": "Heavy & Power Metal/Therion",
+    "to": "Heavy & Power Metal/Symphonic Metal/Therion",
+    "timestamp": "2026-12-25T00:15:55.392466"
+  },
+  {
+    "artist": "Tristania",
+    "from": "Heavy & Power Metal/Tristania",
+    "to": "Heavy & Power Metal/Symphonic Metal/Tristania",
+    "timestamp": "2026-12-25T00:15:55.393420"
+  },
+  {
+    "artist": "Lindemann",
+    "from": "Heavy & Power Metal/Lindemann",
+    "to": "Heavy & Power Metal/Symphonic Metal/Lindemann",
+    "timestamp": "2026-12-25T00:15:55.394123"
+  },
+  {
+    "artist": "Anthrax",
+    "from": "Thrash Metal/Anthrax",
+    "to": "Thrash Metal/Classic Thrash/Anthrax",
+    "timestamp": "2026-12-25T00:15:55.394971"
+  },
+  {
+    "artist": "Dark Angel",
+    "from": "Thrash Metal/Dark Angel",
+    "to": "Thrash Metal/Classic Thrash/Dark Angel",
+    "timestamp": "2026-12-25T00:15:55.395716"
+  },
+  {
+    "artist": "Deathrow",
+    "from": "Thrash Metal/Deathrow",
+    "to": "Thrash Metal/Classic Thrash/Deathrow",
+    "timestamp": "2026-12-25T00:15:55.396555"
+  },
+  {
+    "artist": "DESTRUCTION",
+    "from": "Thrash Metal/DESTRUCTION",
+    "to": "Thrash Metal/Classic Thrash/DESTRUCTION",
+    "timestamp": "2026-12-25T00:15:55.397382"
+  },
+  {
+    "artist": "Exhorder",
+    "from": "Thrash Metal/Exhorder",
+    "to": "Thrash Metal/Classic Thrash/Exhorder",
+    "timestamp": "2026-12-25T00:15:55.398247"
+  },
+  {
+    "artist": "Exodus",
+    "from": "Thrash Metal/Exodus",
+    "to": "Thrash Metal/Classic Thrash/Exodus",
+    "timestamp": "2026-12-25T00:15:55.399064"
+  },
+  {
+    "artist": "Kreator",
+    "from": "Thrash Metal/Kreator",
+    "to": "Thrash Metal/Classic Thrash/Kreator",
+    "timestamp": "2026-12-25T00:15:55.399960"
+  },
+  {
+    "artist": "Megadeth",
+    "from": "Thrash Metal/Megadeth",
+    "to": "Thrash Metal/Classic Thrash/Megadeth",
+    "timestamp": "2026-12-25T00:15:55.400768"
+  },
+  {
+    "artist": "Metallica",
+    "from": "Thrash Metal/Metallica",
+    "to": "Thrash Metal/Classic Thrash/Metallica",
+    "timestamp": "2026-12-25T00:15:55.401589"
+  },
+  {
+    "artist": "Morbid Saint",
+    "from": "Thrash Metal/Morbid Saint",
+    "to": "Thrash Metal/Classic Thrash/Morbid Saint",
+    "timestamp": "2026-12-25T00:15:55.402405"
+  },
+  {
+    "artist": "Nuclear Assault",
+    "from": "Thrash Metal/Nuclear Assault",
+    "to": "Thrash Metal/Classic Thrash/Nuclear Assault",
+    "timestamp": "2026-12-25T00:15:55.403232"
+  },
+  {
+    "artist": "Overkill",
+    "from": "Thrash Metal/Overkill",
+    "to": "Thrash Metal/Classic Thrash/Overkill",
+    "timestamp": "2026-12-25T00:15:55.404061"
+  },
+  {
+    "artist": "Sadus",
+    "from": "Thrash Metal/Sadus",
+    "to": "Thrash Metal/Classic Thrash/Sadus",
+    "timestamp": "2026-12-25T00:15:55.404916"
+  },
+  {
+    "artist": "Sepultura",
+    "from": "Thrash Metal/Sepultura",
+    "to": "Thrash Metal/Classic Thrash/Sepultura",
+    "timestamp": "2026-12-25T00:15:55.405737"
+  },
+  {
+    "artist": "Slayer",
+    "from": "Thrash Metal/Slayer",
+    "to": "Thrash Metal/Classic Thrash/Slayer",
+    "timestamp": "2026-12-25T00:15:55.406545"
+  },
+  {
+    "artist": "Sodom",
+    "from": "Thrash Metal/Sodom",
+    "to": "Thrash Metal/Classic Thrash/Sodom",
+    "timestamp": "2026-12-25T00:15:55.407355"
+  },
+  {
+    "artist": "Tankard",
+    "from": "Thrash Metal/Tankard",
+    "to": "Thrash Metal/Classic Thrash/Tankard",
+    "timestamp": "2026-12-25T00:15:55.408086"
+  },
+  {
+    "artist": "Testament",
+    "from": "Thrash Metal/Testament",
+    "to": "Thrash Metal/Classic Thrash/Testament",
+    "timestamp": "2026-12-25T00:15:55.408824"
+  },
+  {
+    "artist": "Vio-lence",
+    "from": "Thrash Metal/Vio-lence",
+    "to": "Thrash Metal/Classic Thrash/Vio-lence",
+    "timestamp": "2026-12-25T00:15:55.409569"
+  },
+  {
+    "artist": "Voivod",
+    "from": "Thrash Metal/Voivod",
+    "to": "Thrash Metal/Classic Thrash/Voivod",
+    "timestamp": "2026-12-25T00:15:55.410292"
+  },
+  {
+    "artist": "Blind Illusion",
+    "from": "Thrash Metal/Blind Illusion",
+    "to": "Thrash Metal/Speed & Crossover/Blind Illusion",
+    "timestamp": "2026-12-25T00:15:55.411468"
+  },
+  {
+    "artist": "Brujeria",
+    "from": "Thrash Metal/Brujeria",
+    "to": "Thrash Metal/Speed & Crossover/Brujeria",
+    "timestamp": "2026-12-25T00:15:55.412186"
+  },
+  {
+    "artist": "Cruel Force",
+    "from": "Thrash Metal/Cruel Force",
+    "to": "Thrash Metal/Speed & Crossover/Cruel Force",
+    "timestamp": "2026-12-25T00:15:55.412910"
+  },
+  {
+    "artist": "Deathhammer",
+    "from": "Thrash Metal/Deathhammer",
+    "to": "Thrash Metal/Speed & Crossover/Deathhammer",
+    "timestamp": "2026-12-25T00:15:55.413605"
+  },
+  {
+    "artist": "Exciter",
+    "from": "Thrash Metal/Exciter",
+    "to": "Thrash Metal/Speed & Crossover/Exciter",
+    "timestamp": "2026-12-25T00:15:55.414349"
+  },
+  {
+    "artist": "Gwar",
+    "from": "Thrash Metal/Gwar",
+    "to": "Thrash Metal/Speed & Crossover/Gwar",
+    "timestamp": "2026-12-25T00:15:55.415088"
+  },
+  {
+    "artist": "Municipal Waste",
+    "from": "Thrash Metal/Municipal Waste",
+    "to": "Thrash Metal/Speed & Crossover/Municipal Waste",
+    "timestamp": "2026-12-25T00:15:55.415859"
+  },
+  {
+    "artist": "Suicidal Tendencies",
+    "from": "Thrash Metal/Suicidal Tendencies",
+    "to": "Thrash Metal/Speed & Crossover/Suicidal Tendencies",
+    "timestamp": "2026-12-25T00:15:55.416666"
+  },
+  {
+    "artist": "Toxic Holocaust",
+    "from": "Thrash Metal/Toxic Holocaust",
+    "to": "Thrash Metal/Speed & Crossover/Toxic Holocaust",
+    "timestamp": "2026-12-25T00:15:55.417560"
+  },
+  {
+    "artist": "Venom",
+    "from": "Thrash Metal/Venom",
+    "to": "Thrash Metal/Speed & Crossover/Venom",
+    "timestamp": "2026-12-25T00:15:55.418460"
+  },
+  {
+    "artist": "Violator",
+    "from": "Thrash Metal/Violator",
+    "to": "Thrash Metal/Speed & Crossover/Violator",
+    "timestamp": "2026-12-25T00:15:55.419256"
+  },
+  {
+    "artist": "Vulcano",
+    "from": "Thrash Metal/Vulcano",
+    "to": "Thrash Metal/Speed & Crossover/Vulcano",
+    "timestamp": "2026-12-25T00:15:55.419976"
+  },
+  {
+    "artist": "Warbringer",
+    "from": "Thrash Metal/Warbringer",
+    "to": "Thrash Metal/Speed & Crossover/Warbringer",
+    "timestamp": "2026-12-25T00:15:55.420684"
+  },
+  {
+    "artist": "Motörhead",
+    "from": "Thrash Metal/Motörhead",
+    "to": "Thrash Metal/Speed & Crossover/Motörhead",
+    "timestamp": "2026-12-25T00:15:55.421401"
+  },
+  {
+    "artist": "Ahab",
+    "from": "Doom & Stoner Metal/Ahab",
+    "to": "Doom & Stoner Metal/Doom Metal/Ahab",
+    "timestamp": "2026-12-25T00:15:55.422276"
+  },
+  {
+    "artist": "Bell Witch",
+    "from": "Doom & Stoner Metal/Bell Witch",
+    "to": "Doom & Stoner Metal/Doom Metal/Bell Witch",
+    "timestamp": "2026-12-25T00:15:55.423020"
+  },
+  {
+    "artist": "Candlemass",
+    "from": "Doom & Stoner Metal/Candlemass",
+    "to": "Doom & Stoner Metal/Doom Metal/Candlemass",
+    "timestamp": "2026-12-25T00:15:55.423743"
+  },
+  {
+    "artist": "Cathedral",
+    "from": "Doom & Stoner Metal/Cathedral",
+    "to": "Doom & Stoner Metal/Doom Metal/Cathedral",
+    "timestamp": "2026-12-25T00:15:55.424430"
+  },
+  {
+    "artist": "Mournful Congregation",
+    "from": "Doom & Stoner Metal/Mournful Congregation",
+    "to": "Doom & Stoner Metal/Doom Metal/Mournful Congregation",
+    "timestamp": "2026-12-25T00:15:55.425131"
+  },
+  {
+    "artist": "My Dying Bride",
+    "from": "Doom & Stoner Metal/My Dying Bride",
+    "to": "Doom & Stoner Metal/Doom Metal/My Dying Bride",
+    "timestamp": "2026-12-25T00:15:55.425815"
+  },
+  {
+    "artist": "Reverend Bizarre",
+    "from": "Doom & Stoner Metal/Reverend Bizarre",
+    "to": "Doom & Stoner Metal/Doom Metal/Reverend Bizarre",
+    "timestamp": "2026-12-25T00:15:55.426511"
+  },
+  {
+    "artist": "Skepticism",
+    "from": "Doom & Stoner Metal/Skepticism",
+    "to": "Doom & Stoner Metal/Doom Metal/Skepticism",
+    "timestamp": "2026-12-25T00:15:55.427205"
+  },
+  {
+    "artist": "Swallow The Sun",
+    "from": "Doom & Stoner Metal/Swallow The Sun",
+    "to": "Doom & Stoner Metal/Doom Metal/Swallow The Sun",
+    "timestamp": "2026-12-25T00:15:55.427876"
+  },
+  {
+    "artist": "Warning",
+    "from": "Doom & Stoner Metal/Warning",
+    "to": "Doom & Stoner Metal/Doom Metal/Warning",
+    "timestamp": "2026-12-25T00:15:55.428542"
+  },
+  {
+    "artist": "Daevar",
+    "from": "Doom & Stoner Metal/Daevar",
+    "to": "Doom & Stoner Metal/Doom Metal/Daevar",
+    "timestamp": "2026-12-25T00:15:55.429499"
+  },
+  {
+    "artist": "Katatonia",
+    "from": "Doom & Stoner Metal/Katatonia",
+    "to": "Doom & Stoner Metal/Doom Metal/Katatonia",
+    "timestamp": "2026-12-25T00:15:55.430304"
+  },
+  {
+    "artist": "Moonspell",
+    "from": "Doom & Stoner Metal/Moonspell",
+    "to": "Doom & Stoner Metal/Doom Metal/Moonspell",
+    "timestamp": "2026-12-25T00:15:55.430987"
+  },
+  {
+    "artist": "Opeth",
+    "from": "Doom & Stoner Metal/Opeth",
+    "to": "Doom & Stoner Metal/Doom Metal/Opeth",
+    "timestamp": "2026-12-25T00:15:55.431783"
+  },
+  {
+    "artist": "Sólstafir",
+    "from": "Doom & Stoner Metal/Sólstafir",
+    "to": "Doom & Stoner Metal/Doom Metal/Sólstafir",
+    "timestamp": "2026-12-25T00:15:55.432534"
+  },
+  {
+    "artist": "The Sins Of Thy Beloved",
+    "from": "Doom & Stoner Metal/The Sins Of Thy Beloved",
+    "to": "Doom & Stoner Metal/Doom Metal/The Sins Of Thy Beloved",
+    "timestamp": "2026-12-25T00:15:55.433276"
+  },
+  {
+    "artist": "Theatre Of Tragedy",
+    "from": "Doom & Stoner Metal/Theatre Of Tragedy",
+    "to": "Doom & Stoner Metal/Doom Metal/Theatre Of Tragedy",
+    "timestamp": "2026-12-25T00:15:55.434018"
+  },
+  {
+    "artist": "Acid Witch",
+    "from": "Doom & Stoner Metal/Acid Witch",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Acid Witch",
+    "timestamp": "2026-12-25T00:15:55.434941"
+  },
+  {
+    "artist": "Belzebong",
+    "from": "Doom & Stoner Metal/Belzebong",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Belzebong",
+    "timestamp": "2026-12-25T00:15:55.435642"
+  },
+  {
+    "artist": "Bongripper",
+    "from": "Doom & Stoner Metal/Bongripper",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Bongripper",
+    "timestamp": "2026-12-25T00:15:55.436357"
+  },
+  {
+    "artist": "Bongzilla",
+    "from": "Doom & Stoner Metal/Bongzilla",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Bongzilla",
+    "timestamp": "2026-12-25T00:15:55.437024"
+  },
+  {
+    "artist": "Boris",
+    "from": "Doom & Stoner Metal/Boris",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Boris",
+    "timestamp": "2026-12-25T00:15:55.437690"
+  },
+  {
+    "artist": "Coven",
+    "from": "Doom & Stoner Metal/Coven",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Coven",
+    "timestamp": "2026-12-25T00:15:55.438377"
+  },
+  {
+    "artist": "Cult of Luna",
+    "from": "Doom & Stoner Metal/Cult of Luna",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Cult of Luna",
+    "timestamp": "2026-12-25T00:15:55.439092"
+  },
+  {
+    "artist": "Dope Smoker",
+    "from": "Doom & Stoner Metal/Dope Smoker",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Dope Smoker",
+    "timestamp": "2026-12-25T00:15:55.439806"
+  },
+  {
+    "artist": "Elder",
+    "from": "Doom & Stoner Metal/Elder",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Elder",
+    "timestamp": "2026-12-25T00:15:55.440465"
+  },
+  {
+    "artist": "Electric Wizard",
+    "from": "Doom & Stoner Metal/Electric Wizard",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Electric Wizard",
+    "timestamp": "2026-12-25T00:15:55.441207"
+  },
+  {
+    "artist": "Eyehategod",
+    "from": "Doom & Stoner Metal/Eyehategod",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Eyehategod",
+    "timestamp": "2026-12-25T00:15:55.441881"
+  },
+  {
+    "artist": "Hashishian",
+    "from": "Doom & Stoner Metal/Hashishian",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Hashishian",
+    "timestamp": "2026-12-25T00:15:55.442565"
+  },
+  {
+    "artist": "Melvins",
+    "from": "Doom & Stoner Metal/Melvins",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Melvins",
+    "timestamp": "2026-12-25T00:15:55.443257"
+  },
+  {
+    "artist": "Mephistofeles",
+    "from": "Doom & Stoner Metal/Mephistofeles",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Mephistofeles",
+    "timestamp": "2026-12-25T00:15:55.443964"
+  },
+  {
+    "artist": "Monolord",
+    "from": "Doom & Stoner Metal/Monolord",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Monolord",
+    "timestamp": "2026-12-25T00:15:55.444689"
+  },
+  {
+    "artist": "Neurosis",
+    "from": "Doom & Stoner Metal/Neurosis",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Neurosis",
+    "timestamp": "2026-12-25T00:15:55.445398"
+  },
+  {
+    "artist": "Pentagram",
+    "from": "Doom & Stoner Metal/Pentagram",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Pentagram",
+    "timestamp": "2026-12-25T00:15:55.446095"
+  },
+  {
+    "artist": "The Devil's Blood",
+    "from": "Doom & Stoner Metal/The Devil's Blood",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/The Devil's Blood",
+    "timestamp": "2026-12-25T00:15:55.446765"
+  },
+  {
+    "artist": "Uncle Acid & the Deadbeats",
+    "from": "Doom & Stoner Metal/Uncle Acid & the Deadbeats",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Uncle Acid & the Deadbeats",
+    "timestamp": "2026-12-25T00:15:55.447442"
+  },
+  {
+    "artist": "Windhand",
+    "from": "Doom & Stoner Metal/Windhand",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Windhand",
+    "timestamp": "2026-12-25T00:15:55.448134"
+  },
+  {
+    "artist": "Witchfinder General",
+    "from": "Doom & Stoner Metal/Witchfinder General",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Witchfinder General",
+    "timestamp": "2026-12-25T00:15:55.448816"
+  },
+  {
+    "artist": "Igorrr",
+    "from": "Death Metal/Igorrr",
+    "to": "Vaporwave, Ambient & Experimental/Igorrr",
+    "timestamp": "2026-12-25T00:24:37.851879",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "The Old Dead Tree",
+    "from": "Death Metal/The Old Dead Tree",
+    "to": "Rock & Classic Rock/The Old Dead Tree",
+    "timestamp": "2026-12-25T00:24:37.852652",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Witchery",
+    "from": "Death Metal/Witchery",
+    "to": "Thrash Metal/Classic Thrash/Witchery",
+    "timestamp": "2026-12-25T00:24:37.853423",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Diocletian",
+    "from": "Death Metal/Diocletian",
+    "to": "Black Metal/War & Bestial/Diocletian",
+    "timestamp": "2026-12-25T00:24:37.854194",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Danzig",
+    "from": "Thrash Metal/Danzig",
+    "to": "Heavy & Power Metal/Heavy Metal/Danzig",
+    "timestamp": "2026-12-25T00:24:37.854903",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Gojira",
+    "from": "Thrash Metal/Gojira",
+    "to": "Death Metal/Technical & Progressive/Gojira",
+    "timestamp": "2026-12-25T00:24:37.855592",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Joy Division",
+    "from": "Rock & Classic Rock/Joy Division",
+    "to": "Gothic, Darkwave & Industrial/Joy Division",
+    "timestamp": "2026-12-25T00:24:37.856521",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Corpo-Mente",
+    "from": "Rock & Classic Rock/Corpo-Mente",
+    "to": "Vaporwave, Ambient & Experimental/Corpo-Mente",
+    "timestamp": "2026-12-25T00:24:37.857190",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Manuel Turizo",
+    "from": "Hip Hop & Phonk/Manuel Turizo",
+    "to": "Salsa & Música Latina/Manuel Turizo",
+    "timestamp": "2026-12-25T00:24:37.857861",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Sekta Core",
+    "from": "Salsa & Música Latina/Sekta Core",
+    "to": "Punk & Hardcore/Sekta Core",
+    "timestamp": "2026-12-25T00:24:37.858482",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Sopor Aeternus & The Ensemble Of Shadows",
+    "from": "Clásica, Folk & Bandas Sonoras/Sopor Aeternus & The Ensemble Of Shadows",
+    "to": "Gothic, Darkwave & Industrial/Sopor Aeternus & The Ensemble Of Shadows",
+    "timestamp": "2026-12-25T00:24:37.859175",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Vektor",
+    "from": "Thrash Metal/Vektor",
+    "to": "Thrash Metal/Classic Thrash/Vektor",
+    "timestamp": "2026-12-25T00:24:37.859935",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Love's Magic Cult",
+    "from": "Doom & Stoner Metal/Love's Magic Cult",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Love's Magic Cult",
+    "timestamp": "2026-12-25T00:24:37.860831",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Satanic empire",
+    "from": "Doom & Stoner Metal/Satanic empire",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Satanic empire",
+    "timestamp": "2026-12-25T00:24:37.861629",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Old Nick",
+    "from": "Black Metal/Old Nick",
+    "to": "Black Metal/Raw & Second Wave/Old Nick",
+    "timestamp": "2026-12-25T00:24:37.862582",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Brutal Truth",
+    "from": "Death Metal/Brutal Truth",
+    "to": "Death Metal/Brutal & Slam/Brutal Truth",
+    "timestamp": "2026-12-25T00:24:37.863752",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Gutalax",
+    "from": "Death Metal/Gutalax",
+    "to": "Death Metal/Brutal & Slam/Gutalax",
+    "timestamp": "2026-12-25T00:24:37.864487",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Napalm Death",
+    "from": "Death Metal/Napalm Death",
+    "to": "Death Metal/Brutal & Slam/Napalm Death",
+    "timestamp": "2026-12-25T00:24:37.865361",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Last Days of Humanity",
+    "from": "Death Metal/Last Days of Humanity",
+    "to": "Death Metal/Brutal & Slam/Last Days of Humanity",
+    "timestamp": "2026-12-25T00:24:37.866245",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Rompeprop",
+    "from": "Death Metal/Rompeprop",
+    "to": "Death Metal/Brutal & Slam/Rompeprop",
+    "timestamp": "2026-12-25T00:24:37.867361",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Pathologist",
+    "from": "Death Metal/Pathologist",
+    "to": "Death Metal/Brutal & Slam/Pathologist",
+    "timestamp": "2026-12-25T00:24:37.868449",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Mortician",
+    "from": "Death Metal/Mortician",
+    "to": "Death Metal/Old School/Mortician",
+    "timestamp": "2026-12-25T00:24:37.869364",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Azarath",
+    "from": "Death Metal/Azarath",
+    "to": "Death Metal/Old School/Azarath",
+    "timestamp": "2026-12-25T00:24:37.870250",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Cacophony",
+    "from": "Heavy & Power Metal/Symphonic Metal/Cacophony",
+    "to": "Heavy & Power Metal/Heavy Metal/Cacophony",
+    "timestamp": "2026-12-25T00:24:37.871196",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Fates Warning",
+    "from": "Heavy & Power Metal/Symphonic Metal/Fates Warning",
+    "to": "Heavy & Power Metal/Power Metal/Fates Warning",
+    "timestamp": "2026-12-25T00:24:37.871984",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Queensrÿche",
+    "from": "Heavy & Power Metal/Symphonic Metal/Queensrÿche",
+    "to": "Heavy & Power Metal/Heavy Metal/Queensrÿche",
+    "timestamp": "2026-12-25T00:24:37.872764",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "Lindemann",
+    "from": "Heavy & Power Metal/Symphonic Metal/Lindemann",
+    "to": "Gothic, Darkwave & Industrial/Lindemann",
+    "timestamp": "2026-12-25T00:24:37.873459",
+    "phase": "review_fix"
+  },
+  {
+    "artist": "구룡",
+    "from": "Black Metal/구룡",
+    "to": "Black Metal/Raw & Second Wave/구룡",
+    "tags": [
+      "black metal",
+      "raw black metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.491225",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Annorkoth",
+    "from": "Black Metal/Annorkoth",
+    "to": "Black Metal/Atmospheric & Post-Black/Annorkoth",
+    "tags": [
+      "atmospheric black metal",
+      "black metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.492095",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Blod Besvimelse",
+    "from": "Black Metal/Blod Besvimelse",
+    "to": "Black Metal/DSBM/Blod Besvimelse",
+    "tags": [
+      "depressive black metal",
+      "dsbm",
+      "black metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.493050",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Dyster",
+    "from": "Black Metal/Dyster",
+    "to": "Black Metal/DSBM/Dyster",
+    "tags": [
+      "depressive black metal",
+      "dsbm"
+    ],
+    "timestamp": "2026-12-25T00:36:38.493699",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "funesto",
+    "from": "Black Metal/funesto",
+    "to": "Black Metal/Raw & Second Wave/funesto",
+    "tags": [
+      "black metal",
+      "raw black metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.494386",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Knelt Rote",
+    "from": "Black Metal/Knelt Rote",
+    "to": "Black Metal/War & Bestial/Knelt Rote",
+    "tags": [
+      "death metal",
+      "black metal",
+      "war metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.495513",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Korribann",
+    "from": "Black Metal/Korribann",
+    "to": "Black Metal/Symphonic/Korribann",
+    "tags": [
+      "symphonic black metal",
+      "black metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.496180",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Sadistik Exekution",
+    "from": "Black Metal/Sadistik Exekution",
+    "to": "Black Metal/War & Bestial/Sadistik Exekution",
+    "tags": [
+      "death metal",
+      "black metal",
+      "thrash metal",
+      "war metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.496800",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Sextrash",
+    "from": "Black Metal/Sextrash",
+    "to": "Thrash Metal/Speed & Crossover/Sextrash",
+    "tags": [
+      "black metal",
+      "thrash metal",
+      "speed metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.497519",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Wintercult",
+    "from": "Black Metal/Wintercult",
+    "to": "Black Metal/Atmospheric & Post-Black/Wintercult",
+    "tags": [
+      "atmospheric black metal",
+      "black metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.498143",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Mäleficentt",
+    "from": "Black Metal/Mäleficentt",
+    "to": "Black Metal/Raw & Second Wave/Mäleficentt",
+    "tags": [
+      "black metal",
+      "raw black metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.498766",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "наАшъ проДукт, Skinless",
+    "from": "Death Metal/наАшъ проДукт, Skinless",
+    "to": "Death Metal/Brutal & Slam/наАшъ проДукт, Skinless",
+    "tags": [
+      "death metal",
+      "brutal death metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.499586",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Agggressor - 2021 - Osculum Infame (FLAC)",
+    "from": "Thrash Metal/Agggressor - 2021 - Osculum Infame (FLAC)",
+    "to": "Thrash Metal/Classic Thrash/Agggressor - 2021 - Osculum Infame (FLAC)",
+    "tags": [
+      "thrash metal",
+      "death metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.500292",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Aphex Twin",
+    "from": "Electronic & Synthwave/Aphex Twin",
+    "to": "Vaporwave, Ambient & Experimental/Aphex Twin",
+    "tags": [
+      "idm",
+      "electronic",
+      "ambient",
+      "experimental"
+    ],
+    "timestamp": "2026-12-25T00:36:38.501000",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Die Antwoord",
+    "from": "Electronic & Synthwave/Die Antwoord",
+    "to": "Hip Hop & Phonk/Die Antwoord",
+    "tags": [
+      "hip hop",
+      "rap",
+      "electronic"
+    ],
+    "timestamp": "2026-12-25T00:36:38.501698",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Gloomcvlt",
+    "from": "Electronic & Synthwave/Gloomcvlt",
+    "to": "Electronic & Synthwave/Darkwave/Gloomcvlt",
+    "tags": [
+      "darkwave",
+      "witch house",
+      "electronic"
+    ],
+    "timestamp": "2026-12-25T00:36:38.502439",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Lueur Verte",
+    "from": "Electronic & Synthwave/Lueur Verte",
+    "to": "Electronic & Synthwave/Darkwave/Lueur Verte",
+    "tags": [
+      "darkwave",
+      "cold wave",
+      "electronic"
+    ],
+    "timestamp": "2026-12-25T00:36:38.503104",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Forgotten Ruin",
+    "from": "Electronic & Synthwave/Forgotten Ruin",
+    "to": "Electronic & Synthwave/Synthwave/Forgotten Ruin",
+    "tags": [
+      "dungeon synth",
+      "ambient",
+      "synthwave"
+    ],
+    "timestamp": "2026-12-25T00:36:38.503979",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Filmy Ghost",
+    "from": "Electronic & Synthwave/Filmy Ghost",
+    "to": "Vaporwave, Ambient & Experimental/Filmy Ghost",
+    "tags": [
+      "ambient",
+      "experimental",
+      "electronic"
+    ],
+    "timestamp": "2026-12-25T00:36:38.504590",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Equinoxious",
+    "from": "Electronic & Synthwave/Equinoxious",
+    "to": "Vaporwave, Ambient & Experimental/Equinoxious",
+    "tags": [
+      "electronic",
+      "ambient",
+      "synth"
+    ],
+    "timestamp": "2026-12-25T00:36:38.505206",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Draconian",
+    "from": "Gothic, Darkwave & Industrial/Draconian",
+    "to": "Doom & Stoner Metal/Doom Metal/Draconian",
+    "tags": [
+      "doom metal",
+      "gothic metal"
+    ],
+    "timestamp": "2026-12-25T00:36:38.506177",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Kiss",
+    "from": "Rock & Classic Rock/Kiss",
+    "to": "Heavy & Power Metal/Heavy Metal/Kiss",
+    "tags": [
+      "hard rock",
+      "heavy metal",
+      "rock"
+    ],
+    "timestamp": "2026-12-25T00:36:38.507248",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Gorillaz",
+    "from": "Rock & Classic Rock/Gorillaz",
+    "to": "Hip Hop & Phonk/Gorillaz",
+    "tags": [
+      "alternative rock",
+      "electronic",
+      "hip hop"
+    ],
+    "timestamp": "2026-12-25T00:36:38.507876",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Heilung",
+    "from": "Clásica, Folk & Bandas Sonoras/Heilung",
+    "to": "Vaporwave, Ambient & Experimental/Heilung",
+    "tags": [
+      "folk",
+      "viking",
+      "neofolk",
+      "ambient"
+    ],
+    "timestamp": "2026-12-25T00:36:38.509280",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Gaby Moreno",
+    "from": "Clásica, Folk & Bandas Sonoras/Gaby Moreno",
+    "to": "Salsa & Música Latina/Gaby Moreno",
+    "tags": [
+      "folk",
+      "latin",
+      "singer-songwriter"
+    ],
+    "timestamp": "2026-12-25T00:36:38.509923",
+    "phase": "tag_classification"
+  },
+  {
+    "artist": "Assassination",
+    "from": "Black Metal/Assassination",
+    "to": "Black Metal/Raw & Second Wave/Assassination",
+    "tags": [
+      "raw black metal",
+      "black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.230220"
+  },
+  {
+    "artist": "BEGOTTEN",
+    "from": "Black Metal/BEGOTTEN",
+    "to": "Black Metal/Atmospheric & Post-Black/BEGOTTEN",
+    "tags": [
+      "atmospheric black metal",
+      "ambient black metal",
+      "post-black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.230520"
+  },
+  {
+    "artist": "Decalius",
+    "from": "Black Metal/Decalius",
+    "to": "Black Metal/Atmospheric & Post-Black/Decalius",
+    "tags": [
+      "atmospheric black metal",
+      "post-black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.230776"
+  },
+  {
+    "artist": "Dragged Into Sunlight",
+    "from": "Black Metal/Dragged Into Sunlight",
+    "to": "Doom & Stoner Metal/Stoner & Sludge/Dragged Into Sunlight",
+    "tags": [
+      "death metal",
+      "black metal",
+      "sludge",
+      "noise"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.231064"
+  },
+  {
+    "artist": "Faidra",
+    "from": "Black Metal/Faidra",
+    "to": "Black Metal/Symphonic/Faidra",
+    "tags": [
+      "symphonic black metal",
+      "orchestral black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.231328"
+  },
+  {
+    "artist": "Gothmog",
+    "from": "Black Metal/Gothmog",
+    "to": "Black Metal/Raw & Second Wave/Gothmog",
+    "tags": [
+      "raw black metal",
+      "second wave black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.231591"
+  },
+  {
+    "artist": "I will always remember",
+    "from": "Black Metal/I will always remember",
+    "to": "Black Metal/DSBM/I will always remember",
+    "tags": [
+      "depressive black metal",
+      "dsbm"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.231869"
+  },
+  {
+    "artist": "Intig",
+    "from": "Black Metal/Intig",
+    "to": "Black Metal/Raw & Second Wave/Intig",
+    "tags": [
+      "raw black metal",
+      "swedish black metal",
+      "second wave black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.232112"
+  },
+  {
+    "artist": "Keys to the astral gates and mystic doors",
+    "from": "Black Metal/Keys to the astral gates and mystic doors",
+    "to": "Black Metal/Atmospheric & Post-Black/Keys to the astral gates and mystic doors",
+    "tags": [
+      "atmospheric black metal",
+      "dungeon synth",
+      "ambient black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.232448"
+  },
+  {
+    "artist": "Lord Horoz",
+    "from": "Black Metal/Lord Horoz",
+    "to": "Black Metal/Raw & Second Wave/Lord Horoz",
+    "tags": [
+      "raw black metal",
+      "black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.232715"
+  },
+  {
+    "artist": "Mementut",
+    "from": "Black Metal/Mementut",
+    "to": "Black Metal/Atmospheric & Post-Black/Mementut",
+    "tags": [
+      "atmospheric black metal",
+      "post-black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.233017"
+  },
+  {
+    "artist": "Night of the Vampire",
+    "from": "Black Metal/Night of the Vampire",
+    "to": "Black Metal/Raw & Second Wave/Night of the Vampire",
+    "tags": [
+      "raw black metal",
+      "punk",
+      "black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.233352"
+  },
+  {
+    "artist": "Ratlord",
+    "from": "Black Metal/Ratlord",
+    "to": "Black Metal/Raw & Second Wave/Ratlord",
+    "tags": [
+      "raw black metal",
+      "crust",
+      "black metal punk"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.233604"
+  },
+  {
+    "artist": "Utarm",
+    "from": "Black Metal/Utarm",
+    "to": "Black Metal/Atmospheric & Post-Black/Utarm",
+    "tags": [
+      "atmospheric black metal",
+      "post-black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.233900"
+  },
+  {
+    "artist": "YOUNA",
+    "from": "Black Metal/YOUNA",
+    "to": "Black Metal/DSBM/YOUNA",
+    "tags": [
+      "depressive black metal",
+      "dsbm",
+      "atmospheric black metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.234187"
+  },
+  {
+    "artist": "Adi T",
+    "from": "Electronic & Synthwave/Adi T",
+    "to": "Electronic & Synthwave/EDM & Dance/Adi T",
+    "tags": [
+      "electronic",
+      "edm",
+      "house"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.234532"
+  },
+  {
+    "artist": "ALEX",
+    "from": "Electronic & Synthwave/ALEX",
+    "to": "Electronic & Synthwave/Synthwave/ALEX",
+    "tags": [
+      "synthwave",
+      "retrowave",
+      "electronic"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.234814"
+  },
+  {
+    "artist": "ATLXS",
+    "from": "Electronic & Synthwave/ATLXS",
+    "to": "Electronic & Synthwave/EDM & Dance/ATLXS",
+    "tags": [
+      "electronic",
+      "edm",
+      "bass music"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.235116"
+  },
+  {
+    "artist": "Chinese Hackers",
+    "from": "Electronic & Synthwave/Chinese Hackers",
+    "to": "Vaporwave, Ambient & Experimental/Chinese Hackers",
+    "tags": [
+      "vaporwave",
+      "electronic",
+      "experimental"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.235376"
+  },
+  {
+    "artist": "Chungking Mansions",
+    "from": "Electronic & Synthwave/Chungking Mansions",
+    "to": "Vaporwave, Ambient & Experimental/Chungking Mansions",
+    "tags": [
+      "ambient",
+      "experimental",
+      "electronic"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.235606"
+  },
+  {
+    "artist": "Cluster Buster",
+    "from": "Electronic & Synthwave/Cluster Buster",
+    "to": "Electronic & Synthwave/EBM & Industrial/Cluster Buster",
+    "tags": [
+      "ebm",
+      "industrial electronic",
+      "aggrotech"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.235873"
+  },
+  {
+    "artist": "Dark",
+    "from": "Electronic & Synthwave/Dark",
+    "to": "Electronic & Synthwave/EDM & Dance/Dark",
+    "tags": [
+      "techno",
+      "electronic",
+      "dark techno"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.236116"
+  },
+  {
+    "artist": "Doon Kanda",
+    "from": "Electronic & Synthwave/Doon Kanda",
+    "to": "Vaporwave, Ambient & Experimental/Doon Kanda",
+    "tags": [
+      "experimental",
+      "electronic",
+      "ambient"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.236363"
+  },
+  {
+    "artist": "Ex-Machina",
+    "from": "Electronic & Synthwave/Ex-Machina",
+    "to": "Electronic & Synthwave/EBM & Industrial/Ex-Machina",
+    "tags": [
+      "ebm",
+      "industrial",
+      "electronic body music"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.236611"
+  },
+  {
+    "artist": "Feigur",
+    "from": "Electronic & Synthwave/Feigur",
+    "to": "Vaporwave, Ambient & Experimental/Feigur",
+    "tags": [
+      "ambient",
+      "experimental",
+      "electronic"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.236863"
+  },
+  {
+    "artist": "friedhof",
+    "from": "Electronic & Synthwave/friedhof",
+    "to": "Electronic & Synthwave/Darkwave/friedhof",
+    "tags": [
+      "darkwave",
+      "cold wave",
+      "minimal wave"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.237135"
+  },
+  {
+    "artist": "Friedhof",
+    "from": "Electronic & Synthwave/Friedhof",
+    "to": "Electronic & Synthwave/Darkwave/Friedhof",
+    "tags": [
+      "darkwave",
+      "cold wave",
+      "minimal wave"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.237373"
+  },
+  {
+    "artist": "Iammanolis",
+    "from": "Electronic & Synthwave/Iammanolis",
+    "to": "Electronic & Synthwave/Synthwave/Iammanolis",
+    "tags": [
+      "synthwave",
+      "retrowave",
+      "electronic"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.237611"
+  },
+  {
+    "artist": "Inhalt",
+    "from": "Electronic & Synthwave/Inhalt",
+    "to": "Electronic & Synthwave/EBM & Industrial/Inhalt",
+    "tags": [
+      "ebm",
+      "industrial electronic",
+      "minimal synth"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.237856"
+  },
+  {
+    "artist": "L'Impératrice",
+    "from": "Electronic & Synthwave/L'Impératrice",
+    "to": "Electronic & Synthwave/EDM & Dance/L'Impératrice",
+    "tags": [
+      "electropop",
+      "synth",
+      "disco",
+      "edm"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.238181"
+  },
+  {
+    "artist": "LONOWN",
+    "from": "Electronic & Synthwave/LONOWN",
+    "to": "Vaporwave, Ambient & Experimental/LONOWN",
+    "tags": [
+      "electronic",
+      "ambient",
+      "experimental"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.238412"
+  },
+  {
+    "artist": "Make The Girl Dance",
+    "from": "Electronic & Synthwave/Make The Girl Dance",
+    "to": "Electronic & Synthwave/EDM & Dance/Make The Girl Dance",
+    "tags": [
+      "electropop",
+      "dance",
+      "edm",
+      "house"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.238662"
+  },
+  {
+    "artist": "MEGAHAMMER",
+    "from": "Electronic & Synthwave/MEGAHAMMER",
+    "to": "Electronic & Synthwave/Synthwave/MEGAHAMMER",
+    "tags": [
+      "synthwave",
+      "darksynth",
+      "retrowave"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.238931"
+  },
+  {
+    "artist": "Pathfinder",
+    "from": "Electronic & Synthwave/Pathfinder",
+    "to": "Electronic & Synthwave/Synthwave/Pathfinder",
+    "tags": [
+      "synthwave",
+      "retrowave",
+      "electronic"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.239189"
+  },
+  {
+    "artist": "Sangam",
+    "from": "Electronic & Synthwave/Sangam",
+    "to": "Vaporwave, Ambient & Experimental/Sangam",
+    "tags": [
+      "ambient",
+      "lo-fi",
+      "experimental",
+      "vaporwave"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.239425"
+  },
+  {
+    "artist": "service provider",
+    "from": "Electronic & Synthwave/service provider",
+    "to": "Vaporwave, Ambient & Experimental/service provider",
+    "tags": [
+      "vaporwave",
+      "ambient",
+      "experimental"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.239665"
+  },
+  {
+    "artist": "snafu",
+    "from": "Electronic & Synthwave/snafu",
+    "to": "Electronic & Synthwave/EDM & Dance/snafu",
+    "tags": [
+      "electronic",
+      "edm",
+      "bass music"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.239919"
+  },
+  {
+    "artist": "Ulver",
+    "from": "Electronic & Synthwave/Ulver",
+    "to": "Vaporwave, Ambient & Experimental/Ulver",
+    "tags": [
+      "ambient",
+      "experimental",
+      "electronic",
+      "avant-garde"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.240146"
+  },
+  {
+    "artist": "Vive La Fête",
+    "from": "Electronic & Synthwave/Vive La Fête",
+    "to": "Electronic & Synthwave/EBM & Industrial/Vive La Fête",
+    "tags": [
+      "ebm",
+      "electropop",
+      "new wave",
+      "synth"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.240387"
+  },
+  {
+    "artist": "weirdo girl",
+    "from": "Electronic & Synthwave/weirdo girl",
+    "to": "Vaporwave, Ambient & Experimental/weirdo girl",
+    "tags": [
+      "electronic",
+      "experimental",
+      "synth"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.240612"
+  },
+  {
+    "artist": "Wilee",
+    "from": "Electronic & Synthwave/Wilee",
+    "to": "Electronic & Synthwave/EDM & Dance/Wilee",
+    "tags": [
+      "edm",
+      "drum and bass",
+      "electronic"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.240864"
+  },
+  {
+    "artist": "Frozen Soul, Dying Fetus",
+    "from": "Death Metal/Frozen Soul, Dying Fetus",
+    "to": "Death Metal/Brutal & Slam/Frozen Soul, Dying Fetus",
+    "tags": [
+      "brutal death metal",
+      "death metal",
+      "slam death metal"
+    ],
+    "phase": "tag_classification_final",
+    "timestamp": "2026-12-25T00:44:51.241143"
+  }
+]
