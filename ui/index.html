@@ -41,9 +41,9 @@
       <button class="btn-foobar" onclick="openFoobar()">
         <span>▶️</span> Abrir foobar2000
       </button>
-      <div id="flacoraStatusBar" class="flacora-status">
-        <span id="flacoraStatusDot" class="status-dot status-dot-loading"></span>
-        <span id="flacoraStatusText">Flacora: iniciando...</span>
+      <div id="hiresStatusBar" class="hires-status">
+        <span id="hiresStatusDot" class="status-dot status-dot-loading"></span>
+        <span id="hiresStatusText">Hi-Res: verificando...</span>
       </div>
       <div id="appVersionLabel" style="font-size: 11px; color: var(--text-muted); text-align: center;">
         v3.0.0 • Solo FLAC sin pérdida
@@ -57,18 +57,19 @@
     <!-- Top Search Header -->
     <header class="top-header">
       <div class="search-box-container">
-        <span class="search-icon-btn">🔍</span>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Artista, Álbum o URL de Spotify/Deezer..."
-          onkeydown="if(event.key === 'Enter') searchAlbum()"
-        />
+        <div class="search-input-wrap">
+          <span class="search-icon-btn">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Artista, Álbum o URL de Deezer/Spotify..."
+            onkeydown="if(event.key === 'Enter') searchDiscography()"
+          />
+        </div>
         <div class="search-btn-group">
-          <button class="btn-search btn-flacora" onclick="flacoraDownload()">Hi-Res</button>
-          <button class="btn-search btn-disco" onclick="searchDiscography()">Disco</button>
-          <button class="btn-search btn-album" onclick="searchAlbum()">Álbum</button>
+          <button class="btn-search btn-completo" onclick="hiresDownload()" title="Descarga TODA la discografía a máxima calidad">Completo</button>
+          <button class="btn-search btn-elegir" onclick="searchDiscography()" title="Ver álbumes del artista y elegir cuáles descargar">Elegir</button>
         </div>
       </div>
 
@@ -167,31 +168,33 @@
         </div>
       </div>
 
-      <!-- Flacora Hi-Res Download Progress -->
-      <div id="flacoraSection" style="display: none;">
-        <div class="banner-action-box flacora-banner">
+      <!-- Hi-Res Download Progress -->
+      <div id="hiresSection" style="display: none;">
+        <div class="banner-action-box hires-banner">
           <div class="banner-text">
-            <h3 id="flacoraTitle" class="flacora-title">Descarga Hi-Res</h3>
-            <p id="flacoraStatus">Iniciando...</p>
+            <h3 id="hiresTitle" class="hires-title">Descarga Hi-Res</h3>
+            <p id="hiresStatusMsg">Iniciando...</p>
           </div>
-          <div id="flacoraSpinner" class="flacora-spinner">&#9881;</div>
+          <div id="hiresSpinner" class="hires-spinner">&#9881;</div>
         </div>
-        <div id="flacoraLog" class="flacora-log"></div>
+        <div id="hiresLog" class="hires-log"></div>
       </div>
 
       <!-- Empty State Default -->
       <div id="emptySearchState" style="text-align: center; padding: 80px 20px;">
         <div style="font-size: 48px; margin-bottom: 16px;">💿</div>
         <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Descargador FLAC sin pérdida real</h3>
-        <p style="color: var(--text-muted); font-size: 14px; max-width: 500px; margin: 0 auto 24px;">
-          Pega un enlace de <strong>Spotify</strong>, <strong>Deezer</strong> o escribe <strong>Artista - Álbum</strong> en la barra superior.<br>Solo se guardan pistas con FLAC nativo sin pérdida real (Internet Archive o carpeta de entrada).
+        <p style="color: var(--text-muted); font-size: 14px; max-width: 540px; margin: 0 auto 24px;">
+          Escribe el nombre de un <strong>artista</strong> o <strong>Artista - Álbum</strong> en la barra superior.<br>
+          <strong>Hi-Res</strong> descarga la discografía completa del artista a máxima calidad (Deezer, Tidal, Qobuz).<br>
+          <strong>Disco</strong> muestra los álbumes para elegir. <strong>Álbum</strong> busca un álbum específico.
         </p>
-        <div style="display: flex; gap: 10px; justify-content: center;">
-          <button class="btn-foobar" onclick="document.getElementById('searchInput').value='Boris - ANOTHER NOISE'; searchAlbum();">
-            Probar: Boris - ANOTHER NOISE
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn-foobar" onclick="document.getElementById('searchInput').value='Neurosis'; hiresDownload();">
+            Probar Completo: Neurosis
           </button>
-          <button class="btn-foobar" onclick="document.getElementById('searchInput').value='Pentagram - Lightning In A Bottle'; searchAlbum();">
-            Probar: Pentagram - Lightning In A Bottle
+          <button class="btn-foobar" onclick="document.getElementById('searchInput').value='Boris'; searchDiscography();">
+            Probar Elegir: Boris
           </button>
         </div>
       </div>
@@ -243,23 +246,30 @@
 
     <!-- Tab 3: Auditoría & Reparación -->
     <section id="tab-audit" class="tab-content">
-      <div class="banner-action-box" style="flex-wrap: wrap; gap: 16px;">
+      <!-- Folder picker -->
+      <div class="banner-action-box" style="margin-bottom: 0; border-bottom: none; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+          <span style="font-size: 13px; color: var(--text-muted); font-weight: 600; white-space: nowrap;">Carpeta:</span>
+          <input type="text" id="auditFolderPath" class="search-input" style="border-radius: 8px; padding: 8px 12px; font-size: 13px;" readonly />
+          <button class="btn-foobar" style="padding: 8px 14px; white-space: nowrap;" onclick="pickAuditFolder()">
+            Elegir Carpeta
+          </button>
+        </div>
+      </div>
+      <div class="banner-action-box" style="flex-wrap: wrap; gap: 16px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding-top: 12px;">
         <div class="banner-text" style="flex: 1; min-width: 280px;">
-          <h3>Auditoría Acústica & Reparación de Integridad</h3>
-          <p>Detecta álbumes con solo carátula o sin audio y descarga las pistas faltantes solo si hay FLAC nativo sin pérdida real (Internet Archive o carpeta local). Nunca convierte Opus/AAC a FLAC.</p>
+          <h3>Auditoría Acústica & Reparación</h3>
+          <p>Detecta FLAC falsos (convertidos desde MP3/AAC), álbumes incompletos y pistas dañadas. Repara sustituyendo con FLAC real de Deezer, Tidal o Qobuz.</p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button class="btn-gradient" onclick="runIntegrityAudit()">
-            🛡️ Ejecutar Auditoría
+            🛡️ Auditar Integridad
           </button>
           <button class="btn-gradient" onclick="runFakeFlacAudit()" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">
-            🔍 Auditar FLAC Falsos
+            🔍 Detectar FLAC Falsos
           </button>
-          <button class="btn-gradient" onclick="repairIncomplete(10)" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
-            🔧 Reparar Lote (10 Álbumes)
-          </button>
-          <button class="btn-gradient" onclick="repairIncomplete(0)" style="background: linear-gradient(135deg, #10b981, #059669);">
-            ⚡ Reparar Todos
+          <button class="btn-gradient" onclick="repairFakeFlacs()" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+            🔧 Reparar FLAC Falsos
           </button>
         </div>
       </div>

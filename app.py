@@ -33,6 +33,7 @@ from core.engine import (
     sanitize_filename,
 )
 from core.auditor import compute_library_stats
+from core import hires
 
 try:
     import webview  # pywebview (Windows / opcional)
@@ -117,7 +118,7 @@ class TotalFLACBridge(QObject):
         self._qt_backend = False
         self._current_album = None
         self._deezer_downloading = False
-        self._flacora_downloading = False
+        self._hires_downloading = False
         if HAS_QT:
             self.js_message.connect(self._eval_js)
 
@@ -205,6 +206,7 @@ class TotalFLACBridge(QObject):
                 "title": t.get("title", f"Pista {i + 1}"),
                 "duration": t.get("duration", 0),
                 "artist": t_artist if isinstance(t_artist, dict) else {},
+                "deezer_id": t.get("id"),
             })
 
         self._current_album = {
@@ -264,9 +266,8 @@ class TotalFLACBridge(QObject):
             completed = 0
             failed = 0
             for idx, t in enumerate(tracks):
-                pos = t.get("track_position", idx + 1)
                 t_title = t.get("title", "")
-                t_artist = t.get("artist", {}).get("name") if isinstance(t.get("artist"), dict) else None
+                deezer_id = t.get("deezer_id")
                 pct = int((idx / total) * 100)
 
                 self._emit_js(
@@ -274,10 +275,22 @@ class TotalFLACBridge(QObject):
                     f"{idx}, {total}, 'downloading', '', {pct});"
                 )
 
-                success, label = download_single_track(
-                    artist, album_title, t_title, pos, total, year, genre,
-                    target_dir, track_artist=t_artist
-                )
+                if deezer_id and hires.is_available():
+                    track_url = f"https://www.deezer.com/track/{deezer_id}"
+                    try:
+                        res = hires.download_track(track_url, target_dir)
+                        success = res["success"]
+                        label = res.get("quality", "") if success else res.get("error", "")[:80]
+                    except Exception as e:
+                        success = False
+                        label = str(e)[:80]
+                else:
+                    pos = t.get("track_position", idx + 1)
+                    t_artist = t.get("artist", {}).get("name") if isinstance(t.get("artist"), dict) else None
+                    success, label = download_single_track(
+                        artist, album_title, t_title, pos, total, year, genre,
+                        target_dir, track_artist=t_artist,
+                    )
 
                 end_pct = int(((idx + 1) / total) * 100)
                 if success:
@@ -390,15 +403,32 @@ class TotalFLACBridge(QObject):
         }
 
     @pyqtSlot(result="QVariant")
-    def run_audit(self):
-        """Ejecuta la auditoría real de integridad de la biblioteca."""
-        from core.auditor import audit_library_integrity, save_audit_report
+    def pick_folder(self):
+        """Abre un diálogo nativo para elegir carpeta."""
+        if HAS_QT:
+            from PyQt6.QtWidgets import QFileDialog
+            folder = QFileDialog.getExistingDirectory(
+                None, "Elegir carpeta para auditar",
+                str(config.get_library_root()),
+            )
+            return {"success": bool(folder), "path": folder or ""}
+        return {"success": False, "error": "Solo disponible con Qt."}
+
+    @pyqtSlot(str, result="QVariant")
+    def run_audit(self, audit_path=""):
+        """Ejecuta la auditoría de integridad — corre en hilo aparte."""
+        root = str(audit_path).strip() if audit_path else str(config.get_library_root())
+        threading.Thread(target=self._integrity_audit_worker, args=(root,), daemon=True).start()
+        return {"success": True, "started": True}
+
+    def _integrity_audit_worker(self, root):
         try:
-            root = str(config.get_library_root())
+            from core.auditor import audit_library_integrity, save_audit_report
+            self._emit_js(f"window.onAuditProgress({json.dumps(f'Auditando integridad de {root}...')});")
             res = audit_library_integrity(root, check_audio_samples=False)
             save_audit_report(res)
             self._update_stats_cache()
-            return {
+            payload = {
                 "success": True,
                 "total_artists": res["total_artists"],
                 "total_albums": res["total_albums"],
@@ -408,18 +438,31 @@ class TotalFLACBridge(QObject):
                 "corrupted_count": len(res["corrupted_tracks"]),
                 "sample_incompletes": res["incomplete_albums"][:30],
             }
+            self._emit_js(f"window.onIntegrityResult({json.dumps(payload)});")
         except Exception as e:
-            return {"success": False, "error": str(e)}
+            self._emit_js(f"window.onIntegrityResult({json.dumps({'success': False, 'error': str(e)})});")
 
-    @pyqtSlot(result="QVariant")
-    def audit_fake_flacs(self):
-        """Auditoría rápida de FLAC falsos (etiquetas, contenedor y 24-bit)."""
-        from core.auditor import audit_fake_flacs, save_fake_flac_report
+
+    @pyqtSlot(str, result="QVariant")
+    def audit_fake_flacs(self, audit_path=""):
+        """Auditoría rápida de FLAC falsos — corre en hilo aparte."""
+        root = str(audit_path).strip() if audit_path else str(config.get_library_root())
+        threading.Thread(target=self._audit_fakes_worker, args=(root,), daemon=True).start()
+        return {"success": True, "started": True}
+
+    def _audit_fakes_worker(self, root):
         try:
-            root = str(config.get_library_root())
-            res = audit_fake_flacs(root, deep=False)
+            from core.auditor import audit_fake_flacs, save_fake_flac_report
+
+            def on_progress(count):
+                self._emit_js(
+                    f"window.onAuditProgress({json.dumps(f'Revisando... {count} FLACs')});"
+                )
+
+            self._emit_js(f"window.onAuditProgress({json.dumps(f'Auditando {root}...')});")
+            res = audit_fake_flacs(root, deep=False, progress_callback=on_progress)
             report_path = save_fake_flac_report(res)
-            return {
+            payload = {
                 "success": True,
                 "total_flac": res["total_flac"],
                 "ok_count": res["ok_count"],
@@ -430,8 +473,10 @@ class TotalFLACBridge(QObject):
                 "sample_fakes": res["fake_flacs"][:20],
                 "sample_suspicious": res["suspicious_flacs"][:20],
             }
+            self._emit_js(f"window.onFakeFlacResult({json.dumps(payload)});")
         except Exception as e:
-            return {"success": False, "error": str(e)}
+            self._emit_js(f"window.onFakeFlacResult({json.dumps({'success': False, 'error': str(e)})});")
+
 
     @pyqtSlot(int, result="QVariant")
     def repair_incomplete_albums(self, limit=10):
@@ -553,65 +598,141 @@ class TotalFLACBridge(QObject):
         }
 
     # ------------------------------------------------------------------
-    # Flacora — motor Hi-Res gestionado (Tidal/Qobuz/Deezer/Amazon)
+    # Motor Hi-Res nativo (multi-proveedor: Deezer, Tidal, Qobuz)
     # ------------------------------------------------------------------
     @pyqtSlot(result="QVariant")
-    def flacora_status(self):
-        from core.flacora import is_alive, FLACORA_BIN
-        return {"installed": FLACORA_BIN.exists(), "running": is_alive()}
-
-    @pyqtSlot(result="QVariant")
-    def flacora_ensure(self):
-        from core.flacora import launch
-        ok = launch()
-        return {"success": ok, "error": "" if ok else "No se pudo iniciar Flacora."}
+    def hires_status(self):
+        return hires.apollo_status()
 
     @pyqtSlot(str, result="QVariant")
-    def flacora_search(self, artist_name):
-        from core.flacora import search_artist
+    def hires_search(self, artist_name):
+        artist_name = str(artist_name).strip()
+        if not artist_name:
+            return {"success": False, "error": "Nombre de artista vacío."}
         try:
-            tracks = search_artist(str(artist_name).strip())
-            return {"success": True, "artist": artist_name, "tracks": tracks, "count": len(tracks)}
+            artists = hires.search_artist(artist_name)
+            if not artists:
+                return {"success": False, "error": f"No se encontró «{artist_name}» en Deezer."}
+            artist = artists[0]
+            albums = hires.get_discography(artist["id"])
+            return {
+                "success": True,
+                "artist": artist,
+                "albums": albums,
+            }
         except Exception as e:
             return {"success": False, "error": str(e)}
 
     @pyqtSlot(str, result="QVariant")
-    def flacora_download(self, artist_name):
-        if self._flacora_downloading:
+    def hires_download(self, artist_name):
+        if self._hires_downloading:
             return {"success": False, "error": "Ya hay una descarga Hi-Res en curso."}
-
         artist_name = str(artist_name).strip()
         if not artist_name:
             return {"success": False, "error": "Nombre de artista vacío."}
 
-        self._flacora_downloading = True
+        genre = detect_genre_for_artist(artist_name)
+        output_dir = os.path.join(
+            str(config.get_library_root()),
+            genre,
+            sanitize_filename(artist_name),
+        )
+        self._hires_downloading = True
         threading.Thread(
-            target=self._flacora_download_worker,
-            args=(artist_name,),
+            target=self._hires_download_worker,
+            args=(artist_name, output_dir),
             daemon=True,
         ).start()
         return {"success": True, "started": True}
 
-    def _flacora_download_worker(self, artist_name):
-        from core.flacora import download_artist
+    def _hires_download_worker(self, artist_name, output_dir):
         result = {"success": False, "error": "Descarga sin finalizar."}
         try:
             def on_progress(msg):
-                self._emit_js(f"window.onFlacoraProgress({json.dumps(msg)});")
-            res = download_artist(artist_name, on_progress=on_progress)
+                self._emit_js(f"window.onHiresProgress({json.dumps(msg)});")
+            res = hires.download_artist_discography(
+                artist_name, output_dir, on_progress=on_progress,
+            )
+            deezer_404s = res.get("deezer_404_count", 0)
             result = {
-                "success": res["matched"] > 0,
-                "matched": res["matched"],
-                "queued": res["queued"],
-                "artist": artist_name,
+                "success": res["tracks_ok"] > 0,
+                "artist": res["artist"],
+                "albums_total": res["albums_total"],
+                "tracks_total": res["tracks_total"],
+                "tracks_ok": res["tracks_ok"],
+                "tracks_failed": res["tracks_failed"],
+                "deezer_blocked": deezer_404s > res["tracks_total"] * 0.8,
             }
-            if res["matched"] == 0:
-                result["error"] = f"No se encontraron tracks de «{artist_name}» en Tidal."
+            if res["tracks_ok"] == 0:
+                if deezer_404s > 0:
+                    result["error"] = (
+                        f"«{artist_name}» no disponible en Deezer ({deezer_404s} tracks con restricción regional). "
+                        "Usa un enlace directo de Tidal o Qobuz."
+                    )
+                else:
+                    result["error"] = res.get("error", f"No se pudo descargar nada de «{artist_name}».")
         except Exception as exc:
             result = {"success": False, "error": str(exc)}
         finally:
-            self._flacora_downloading = False
-            self._emit_js(f"window.onFlacoraComplete({json.dumps(result)});")
+            self._hires_downloading = False
+            self._emit_js(f"window.onHiresComplete({json.dumps(result)});")
+
+    @pyqtSlot(str, result="QVariant")
+    def repair_fake_flacs(self, audit_path=""):
+        """Audita FLACs falsos y reemplaza con FLAC real vía Hi-Res."""
+        if self._hires_downloading:
+            return {"success": False, "error": "Ya hay una descarga Hi-Res en curso."}
+        self._hires_downloading = True
+        root = str(audit_path).strip() if audit_path else str(config.get_library_root())
+        threading.Thread(target=self._repair_fakes_worker, args=(root,), daemon=True).start()
+        return {"success": True, "started": True}
+
+    def _repair_fakes_worker(self, root):
+        result = {"success": False, "error": "Reparación sin finalizar."}
+        try:
+            from core.auditor import audit_fake_flacs
+
+            def audit_progress(count):
+                self._emit_js(f"window.onHiresProgress({json.dumps(f'Auditando... {count} FLACs revisados')});")
+
+            self._emit_js(f"window.onHiresProgress({json.dumps(f'Auditando {root} para detectar FLAC falsos...')});")
+            audit_res = audit_fake_flacs(
+                root, deep=False, progress_callback=audit_progress,
+            )
+            fakes = audit_res.get("fake_flacs", [])
+            suspicious = audit_res.get("suspicious_flacs", [])
+            all_bad = fakes + suspicious
+
+            if not all_bad:
+                result = {
+                    "success": True,
+                    "total": 0, "repaired": 0, "failed": 0,
+                    "message": f"No se encontraron FLAC falsos ({audit_res['total_flac']} revisados).",
+                }
+                self._emit_js(f"window.onHiresProgress({json.dumps(result['message'])});")
+            else:
+                self._emit_js(f"window.onHiresProgress({json.dumps(f'Encontrados {len(fakes)} falsos y {len(suspicious)} sospechosos. Reparando...')});")
+
+                def on_progress(msg):
+                    self._emit_js(f"window.onHiresProgress({json.dumps(msg)});")
+
+                repair_res = hires.repair_fake_flacs(all_bad, on_progress=on_progress)
+                result = {
+                    "success": repair_res["repaired"] > 0,
+                    "total": repair_res["total"],
+                    "repaired": repair_res["repaired"],
+                    "failed": repair_res["failed"],
+                    "tracks_ok": repair_res["repaired"],
+                    "tracks_failed": repair_res["failed"],
+                    "tracks_total": repair_res["total"],
+                    "artist": "Reparación FLAC",
+                    "albums_total": 0,
+                }
+        except Exception as exc:
+            result = {"success": False, "error": str(exc)}
+        finally:
+            self._hires_downloading = False
+            self._emit_js(f"window.onHiresComplete({json.dumps(result)});")
 
     @pyqtSlot(result="QVariant")
     def close_app(self):
@@ -632,10 +753,7 @@ class TotalFLACBridge(QObject):
 if HAS_QT:
     class _ConsolePage(QWebEnginePage):
         def javaScriptConsoleMessage(self, level, message, lineNumber, sourceID):
-            print(
-                f"[JS:{level.name}] {message} ({sourceID}:{lineNumber})",
-                file=sys.stderr,
-            )
+            print(f"[JS:{level.name}] {message} ({sourceID}:{lineNumber})", file=sys.stderr)
 
     class QtWindow:
         def __init__(self, bridge, title, html_path, width=1180, height=780):
@@ -666,6 +784,9 @@ if HAS_QT:
             settings = self._page.settings()
             settings.setAttribute(
                 QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, True
+            )
+            settings.setAttribute(
+                QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True
             )
             settings.setAttribute(
                 QWebEngineSettings.WebAttribute.JavascriptEnabled, True
@@ -734,23 +855,10 @@ def _use_qt_backend():
     return False
 
 
-def _launch_flacora_background():
-    """Lanza Flacora en segundo plano para que esté listo cuando el usuario lo necesite."""
-    import atexit
-    from core.flacora import launch, FLACORA_BIN
-    if not FLACORA_BIN.exists():
-        print("[INFO] Flacora no encontrado; las descargas Hi-Res no estarán disponibles.", file=sys.stderr)
-        return
-    atexit.register(_shutdown_flacora)
-    threading.Thread(target=launch, daemon=True).start()
-
-
 def main():
     bridge = TotalFLACBridge()
     html_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui", "index.html")
     title = "TotalFLAC Hi-Res Engine - Audiophile Lossless Curator"
-
-    _launch_flacora_background()
 
     if _use_qt_backend():
         try:
@@ -782,14 +890,6 @@ def main():
     bridge.set_window(window)
     webview.start(debug=False)
     sys.exit(0)
-
-
-def _shutdown_flacora():
-    try:
-        from core.flacora import shutdown
-        shutdown()
-    except Exception:
-        pass
 
 
 if __name__ == "__main__":

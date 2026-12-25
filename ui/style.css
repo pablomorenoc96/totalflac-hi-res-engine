@@ -12,7 +12,7 @@
   --accent-green: #10b981;
   --accent-gold: #f59e0b;
   --accent-cyan: #06b6d4;
-  --accent-flacora: #1DB954;
+  --accent-hires: #06b6d4;
   --radius-lg: 14px;
   --radius-md: 10px;
   --radius-sm: 6px;
@@ -189,13 +189,14 @@ body {
 .search-box-container {
   display: flex;
   align-items: center;
-  position: relative;
-  width: 580px;
+  gap: 8px;
+  flex: 1;
+  max-width: 700px;
 }
 
 .search-input {
   width: 100%;
-  padding: 11px 190px 11px 42px;
+  padding: 11px 16px 11px 42px;
   background-color: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 24px;
@@ -209,22 +210,29 @@ body {
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
 }
 
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
 .search-icon-btn {
   position: absolute;
   left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--text-muted);
   font-size: 16px;
+  pointer-events: none;
 }
 
 .search-btn-group {
-  position: absolute;
-  right: 6px;
   display: flex;
   gap: 4px;
+  flex-shrink: 0;
 }
 
 .btn-search {
-  padding: 6px 12px;
+  padding: 8px 14px;
   border: none;
   border-radius: 16px;
   color: white;
@@ -232,13 +240,12 @@ body {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 0.2s ease;
+  transition: all 0.2s ease;
 }
-.btn-search:hover { opacity: 0.85; }
-.btn-search:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-flacora { background: var(--accent-flacora); }
-.btn-disco { background: #3b82f6; }
-.btn-album { background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink)); }
+.btn-search:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-search:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-completo { background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink)); }
+.btn-elegir { background: linear-gradient(135deg, var(--accent-cyan), #0891b2); }
 
 .header-badges {
   display: flex;
@@ -651,34 +658,34 @@ body {
   margin-bottom: 12px;
 }
 
-/* Flacora Hi-Res section */
-.flacora-banner {
+/* Hi-Res section */
+.hires-banner {
   margin-bottom: 20px;
-  border-left: 3px solid var(--accent-flacora);
+  border-left: 3px solid var(--accent-hires);
 }
-.flacora-banner .banner-text { flex: 1; }
+.hires-banner .banner-text { flex: 1; }
 
-.flacora-title { color: var(--accent-flacora); }
+.hires-title { color: var(--accent-hires); }
 
-.flacora-spinner {
+.hires-spinner {
   font-size: 24px;
   animation: spin 1s linear infinite;
 }
 
-.flacora-log {
+.hires-log {
   background: var(--bg-primary);
   border-radius: var(--radius-md);
   padding: 16px;
   font-family: "Consolas", "Courier New", monospace;
   font-size: 13px;
   color: var(--text-muted);
-  max-height: 300px;
+  max-height: 400px;
   overflow-y: auto;
   white-space: pre-wrap;
 }
 
-/* Flacora status indicator */
-.flacora-status {
+/* Hi-Res status indicator */
+.hires-status {
   display: flex;
   align-items: center;
   gap: 8px;

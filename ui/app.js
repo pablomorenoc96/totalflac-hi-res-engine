@@ -543,32 +543,18 @@ async function scanLibrary() {
 // 10. Run Full Integrity Audit
 async function runIntegrityAudit() {
   switchTab('audit');
-  const rootLabel = runtimeInfo && runtimeInfo.library_root ? runtimeInfo.library_root : 'la biblioteca';
-  appendAuditLog(`[INFO] Iniciando auditoría exhaustiva en ${rootLabel}...`, 'info');
+  const path = getAuditPath();
+  const rootLabel = path || (runtimeInfo && runtimeInfo.library_root ? runtimeInfo.library_root : 'la biblioteca');
+  appendAuditLog(`[INFO] Iniciando auditoría de integridad en ${rootLabel}...`, 'info');
 
   try {
     const api = getApi();
     if (api) {
-      const res = await api.run_audit();
-      if (res && res.success) {
-        appendAuditLog(`[SUCCESS] Auditoría completada: ${res.total_artists} artistas, ${res.total_albums} álbumes indexados.`, 'success');
-        appendAuditLog(`[OK] Álbumes con audio verificado: ${res.complete_albums}.`, 'success');
-        if (res.incomplete_count > 0) {
-          appendAuditLog(`[ALERTA] Detectados ${res.incomplete_count} álbumes incompletos (solo portada o 0 canciones).`, 'error');
-          appendAuditLog(`[ACCION] Haz clic en 'Reparar Lote' o 'Reparar Todos' para descargarlos automáticamente.`, 'info');
-          if (res.sample_incompletes && res.sample_incompletes.length > 0) {
-            res.sample_incompletes.slice(0, 8).forEach(a => {
-              appendAuditLog(`   -> [${a.genre}] ${a.artist} - [${a.year}] ${a.title} (${a.reason})`, 'error');
-            });
-            if (res.sample_incompletes.length > 8) {
-              appendAuditLog(`   ... y ${res.incomplete_count - 8} álbumes más en _ALBUMES_INCOMPLETOS_DETECTADOS.txt`, 'info');
-            }
-          }
-        } else {
-          appendAuditLog(`[PERFECTO] Todos los álbumes en disco cuentan con pistas de audio válidas.`, 'success');
-        }
-      } else {
-        appendAuditLog(`[ERROR] Error en auditoría: ${res ? res.error : ''}`, 'error');
+      const res = await api.run_audit(path);
+      if (res && res.started) {
+        appendAuditLog('[INFO] Auditoría iniciada en segundo plano...', 'info');
+      } else if (res && res.error) {
+        appendAuditLog(`[ERROR] ${res.error}`, 'error');
       }
     }
   } catch (e) {
@@ -576,42 +562,130 @@ async function runIntegrityAudit() {
   }
 }
 
+window.onIntegrityResult = function(res) {
+  if (!res || !res.success) {
+    appendAuditLog(`[ERROR] Error en auditoría: ${res ? res.error : ''}`, 'error');
+    return;
+  }
+  appendAuditLog(`[SUCCESS] Auditoría completada: ${res.total_artists} artistas, ${res.total_albums} álbumes.`, 'success');
+  appendAuditLog(`[OK] Álbumes con audio verificado: ${res.complete_albums}.`, 'success');
+  if (res.incomplete_count > 0) {
+    appendAuditLog(`[ALERTA] Detectados ${res.incomplete_count} álbumes incompletos.`, 'error');
+    if (res.sample_incompletes && res.sample_incompletes.length > 0) {
+      res.sample_incompletes.slice(0, 8).forEach(a => {
+        appendAuditLog(`   -> [${a.genre}] ${a.artist} - [${a.year}] ${a.title} (${a.reason})`, 'error');
+      });
+      if (res.sample_incompletes.length > 8) {
+        appendAuditLog(`   ... y ${res.incomplete_count - 8} más.`, 'info');
+      }
+    }
+  } else {
+    appendAuditLog('[PERFECTO] Todos los álbumes cuentan con pistas de audio válidas.', 'success');
+  }
+};
+
+// Audit folder picker
+let auditFolder = '';
+
+async function pickAuditFolder() {
+  const api = getApi();
+  if (!api) return;
+  try {
+    const res = await api.pick_folder();
+    if (res && res.success && res.path) {
+      auditFolder = res.path;
+      const el = document.getElementById('auditFolderPath');
+      if (el) el.value = res.path;
+      appendAuditLog(`[INFO] Carpeta seleccionada: ${res.path}`, 'info');
+    }
+  } catch (e) {
+    appendAuditLog(`[ERROR] No se pudo elegir carpeta: ${e}`, 'error');
+  }
+}
+
+function getAuditPath() {
+  return auditFolder || '';
+}
+
 // 10a. Audit Fake FLACs (lossy-origin tags / fake 24-bit / non-FLAC container)
 async function runFakeFlacAudit() {
   switchTab('audit');
-  appendAuditLog('[INFO] Auditando FLAC falsos (etiquetas, contenedor y 24-bit)...', 'info');
+  const path = getAuditPath();
+  appendAuditLog(`[INFO] Auditando FLAC falsos en ${path || 'toda la biblioteca'}...`, 'info');
 
   try {
     const api = getApi();
     if (!api) {
-      appendAuditLog('[ERROR] La API de TotalFLAC Hi-Res Engine no está conectada.', 'error');
+      appendAuditLog('[ERROR] La API no está conectada.', 'error');
       return;
     }
-    const res = await api.audit_fake_flacs();
-    if (!res || !res.success) {
-      appendAuditLog(`[ERROR] Fallo en auditoría de FLAC falsos: ${res ? res.error : ''}`, 'error');
-      return;
+    const res = await api.audit_fake_flacs(path);
+    if (res && res.started) {
+      appendAuditLog('[INFO] Auditoría iniciada en segundo plano...', 'info');
+    } else if (res && res.error) {
+      appendAuditLog(`[ERROR] ${res.error}`, 'error');
     }
-    appendAuditLog(`[INFO] FLAC revisados: ${res.total_flac} | correctos: ${res.ok_count} | falsos: ${res.fake_count} | sospechosos: ${res.suspicious_count}`, res.fake_count > 0 ? 'error' : 'success');
-    if (res.fake_count > 0 || res.suspicious_count > 0) {
-      const flagged = (res.sample_fakes || []).concat(res.sample_suspicious || []);
-      flagged.slice(0, 12).forEach(item => {
-        appendAuditLog(`   -> ${item.path} :: ${item.message || (item.reasons || []).join('; ')}`, 'error');
-      });
-      appendAuditLog('[ALERTA] Hay FLAC falsos/sospechosos. No se borran automáticamente. Revisa el informe y reemplázalos solo con FLAC nativo real.', 'error');
-    } else {
-      appendAuditLog('[PERFECTO] No se detectaron FLAC falsos por etiquetas/contenedor/24-bit.', 'success');
-    }
-    if (res.report_path) {
-      appendAuditLog(`[INFO] Informe: ${res.report_path}`, 'info');
-    }
-    appendAuditLog('[INFO] Para análisis espectral completo (detecta transcodes sin etiqueta): python3 auditar_flac_falsos.py', 'info');
   } catch (e) {
-    appendAuditLog(`[ERROR] Fallo en auditoría de FLAC falsos: ${e}`, 'error');
+    appendAuditLog(`[ERROR] Fallo: ${e}`, 'error');
   }
 }
 
-// 10b. Run Repair on Incomplete Albums
+window.onAuditProgress = function(msg) {
+  appendAuditLog(`[INFO] ${msg}`, 'info');
+};
+
+window.onFakeFlacResult = function(res) {
+  if (!res || !res.success) {
+    appendAuditLog(`[ERROR] Fallo en auditoría: ${res ? res.error : ''}`, 'error');
+    return;
+  }
+  appendAuditLog(`[INFO] FLAC revisados: ${res.total_flac} | correctos: ${res.ok_count} | falsos: ${res.fake_count} | sospechosos: ${res.suspicious_count}`, res.fake_count > 0 ? 'error' : 'success');
+  if (res.fake_count > 0 || res.suspicious_count > 0) {
+    const flagged = (res.sample_fakes || []).concat(res.sample_suspicious || []);
+    flagged.slice(0, 12).forEach(item => {
+      appendAuditLog(`   -> ${item.path} :: ${item.message || (item.reasons || []).join('; ')}`, 'error');
+    });
+    appendAuditLog(`[ALERTA] Hay ${res.fake_count} FLAC falsos. Usa "Reparar FLAC Falsos" para reemplazarlos con FLAC real.`, 'error');
+  } else {
+    appendAuditLog('[PERFECTO] No se detectaron FLAC falsos.', 'success');
+  }
+  if (res.report_path) {
+    appendAuditLog(`[INFO] Informe: ${res.report_path}`, 'info');
+  }
+};
+
+// 10b. Repair Fake FLACs — audit + replace with real FLAC
+async function repairFakeFlacs() {
+  switchTab('download');
+  const path = getAuditPath();
+
+  const api = getApi();
+  if (!api) { alert("La API no está conectada."); return; }
+
+  document.getElementById('emptySearchState').style.display = 'none';
+  document.getElementById('albumHero').style.display = 'none';
+  document.getElementById('tracklistSection').style.display = 'none';
+  document.getElementById('discographySection').style.display = 'none';
+  hEl.section.style.display = 'block';
+
+  hEl.title.innerText = 'Reparando FLAC Falsos';
+  hEl.status.innerText = `Auditando ${path || 'toda la biblioteca'}...`;
+  hEl.log.innerText = '';
+  hEl.spinner.style.display = 'inline-block';
+
+  try {
+    const result = await api.repair_fake_flacs(path);
+    if (!result || !result.started) {
+      hEl.status.innerText = (result && result.error) || 'Error al iniciar.';
+      hEl.spinner.style.display = 'none';
+    }
+  } catch (err) {
+    hEl.status.innerText = 'Error: ' + err;
+    hEl.spinner.style.display = 'none';
+  }
+}
+
+// 10c. Run Repair on Incomplete Albums
 async function repairIncomplete(limit = 10) {
   switchTab('audit');
   const limText = limit > 0 ? `lote de ${limit} álbumes` : 'todos los álbumes incompletos';
@@ -657,27 +731,27 @@ function updateRuntimeInfoUI(info) {
   }
 }
 
-function updateFlacoraStatus(state, text) {
-  const dot = document.getElementById('flacoraStatusDot');
-  const label = document.getElementById('flacoraStatusText');
+function updateHiresStatus(state, text) {
+  const dot = document.getElementById('hiresStatusDot');
+  const label = document.getElementById('hiresStatusText');
   if (dot) { dot.className = 'status-dot status-dot-' + state; }
   if (label) { label.innerText = text; }
-  const btn = document.querySelector('.btn-flacora');
+  const btn = document.querySelector('.btn-completo');
   if (btn) { btn.disabled = (state !== 'ok'); }
 }
 
-async function pollFlacoraStatus() {
+async function pollHiresStatus() {
   const api = getApi();
-  if (!api || !api.flacora_ensure) return;
+  if (!api || !api.hires_status) return;
   try {
-    const res = await api.flacora_ensure();
-    if (res && res.success) {
-      updateFlacoraStatus('ok', 'Hi-Res: conectado');
+    const res = await api.hires_status();
+    if (res && res.ok) {
+      updateHiresStatus('ok', 'Hi-Res: listo');
     } else {
-      updateFlacoraStatus('error', (res && res.error) || 'Hi-Res: sin conexión');
+      updateHiresStatus('error', (res && res.detail) || 'Hi-Res: no disponible');
     }
   } catch (e) {
-    updateFlacoraStatus('error', 'Hi-Res: sin conexión');
+    updateHiresStatus('error', 'Hi-Res: no disponible');
   }
 }
 
@@ -690,6 +764,10 @@ window.addEventListener('pywebviewready', async () => {
       if (api.get_runtime_info) {
         const info = await api.get_runtime_info();
         updateRuntimeInfoUI(info);
+        const auditEl = document.getElementById('auditFolderPath');
+        if (auditEl && info && info.library_root) {
+          auditEl.value = info.library_root;
+        }
       }
       const artists = await api.get_known_artists();
       renderKnownArtists(artists);
@@ -697,7 +775,7 @@ window.addEventListener('pywebviewready', async () => {
       const stats = await api.get_library_stats();
       if (stats) { updateStatsUI(stats); }
 
-      pollFlacoraStatus();
+      pollHiresStatus();
     }
   } catch (e) {
     console.error("Error al cargar datos iniciales:", e);
@@ -764,75 +842,85 @@ function updateStatsUI(stats) {
 }
 
 // ==================================================================
-// Flacora Integration — Hi-Res download via Tidal/Qobuz/Deezer/Amazon
+// Hi-Res Engine — descarga nativa multi-proveedor
 // ==================================================================
-const fEl = {
-  get section()  { return document.getElementById('flacoraSection'); },
-  get title()    { return document.getElementById('flacoraTitle'); },
-  get status()   { return document.getElementById('flacoraStatus'); },
-  get log()      { return document.getElementById('flacoraLog'); },
-  get spinner()  { return document.getElementById('flacoraSpinner'); },
-  get btn()      { return document.querySelector('.btn-flacora'); },
+const hEl = {
+  get section()  { return document.getElementById('hiresSection'); },
+  get title()    { return document.getElementById('hiresTitle'); },
+  get status()   { return document.getElementById('hiresStatusMsg'); },
+  get log()      { return document.getElementById('hiresLog'); },
+  get spinner()  { return document.getElementById('hiresSpinner'); },
+  get btn()      { return document.querySelector('.btn-completo'); },
 };
 
-async function flacoraDownload() {
+async function hiresDownload() {
   const query = document.getElementById('searchInput').value.trim();
   if (!query) {
-    alert("Escribe el nombre del artista para buscar con Hi-Res.");
+    alert("Escribe el nombre del artista para descargar en Hi-Res.");
     return;
   }
 
   const api = getApi();
   if (!api) { alert("La API no está conectada."); return; }
 
-  if (fEl.btn) { fEl.btn.disabled = true; fEl.btn.innerText = '...'; }
+  if (hEl.btn) { hEl.btn.disabled = true; hEl.btn.innerText = '...'; }
 
   switchTab('download');
   document.getElementById('emptySearchState').style.display = 'none';
   document.getElementById('albumHero').style.display = 'none';
   document.getElementById('tracklistSection').style.display = 'none';
   document.getElementById('discographySection').style.display = 'none';
-  fEl.section.style.display = 'block';
+  hEl.section.style.display = 'block';
 
-  fEl.title.innerText = `Descargando «${query}» en Hi-Res`;
-  fEl.status.innerText = 'Conectando con motor Hi-Res...';
-  fEl.log.innerText = '';
-  fEl.spinner.style.display = 'inline-block';
+  hEl.title.innerText = `Descargando «${query}» en Hi-Res`;
+  hEl.status.innerText = 'Buscando artista en Deezer y preparando Apollo...';
+  hEl.log.innerText = '';
+  hEl.spinner.style.display = 'inline-block';
 
   try {
-    const result = await api.flacora_download(query);
+    const result = await api.hires_download(query);
     if (!result || !result.success) {
       if (!result || !result.started) {
-        fEl.status.innerText = (result && result.error) || 'Error al iniciar.';
-        fEl.spinner.style.display = 'none';
+        hEl.status.innerText = (result && result.error) || 'Error al iniciar.';
+        hEl.spinner.style.display = 'none';
       }
     }
   } catch (err) {
-    fEl.status.innerText = 'Error: ' + err;
-    fEl.spinner.style.display = 'none';
+    hEl.status.innerText = 'Error: ' + err;
+    hEl.spinner.style.display = 'none';
   }
 }
 
-window.onFlacoraProgress = function(msg) {
-  if (fEl.status) fEl.status.innerText = msg;
-  if (fEl.log) {
-    fEl.log.innerText += msg + '\n';
-    fEl.log.scrollTop = fEl.log.scrollHeight;
+window.onHiresProgress = function(msg) {
+  if (hEl.status) hEl.status.innerText = msg;
+  if (hEl.log) {
+    hEl.log.innerText += msg + '\n';
+    hEl.log.scrollTop = hEl.log.scrollHeight;
   }
 };
 
-window.onFlacoraComplete = function(result) {
-  if (fEl.spinner) fEl.spinner.style.display = 'none';
-  if (fEl.btn) { fEl.btn.disabled = false; fEl.btn.innerText = 'Hi-Res'; }
+window.onHiresComplete = function(result) {
+  if (hEl.spinner) hEl.spinner.style.display = 'none';
+  if (hEl.btn) { hEl.btn.disabled = false; hEl.btn.innerText = 'Hi-Res'; }
   result = result || {};
 
   if (result.success) {
-    const msg = `Listo: ${result.matched} tracks de «${result.artist}» en cola Hi-Res (${result.queued} tracks).`;
-    if (fEl.status) fEl.status.innerText = msg;
-    if (fEl.log) fEl.log.innerText += '\n' + msg + '\n';
+    const failed = result.tracks_failed || 0;
+    let msg;
+    if (failed > 0) {
+      msg = `Parcial: ${result.tracks_ok}/${result.tracks_total} tracks de «${result.artist}» descargados (${failed} fallidos, ${result.albums_total} álbumes).`;
+    } else {
+      msg = `Listo: ${result.tracks_ok}/${result.tracks_total} tracks de «${result.artist}» descargados (${result.albums_total} álbumes).`;
+    }
+    if (hEl.status) hEl.status.innerText = msg;
+    if (hEl.log) hEl.log.innerText += '\n' + msg + '\n';
   } else {
     const msg = result.error || 'Descarga fallida.';
-    if (fEl.status) fEl.status.innerText = 'Error: ' + msg;
-    if (fEl.log) fEl.log.innerText += '\nError: ' + msg + '\n';
+    if (hEl.status) {
+      hEl.status.innerText = result.deezer_blocked
+        ? msg
+        : 'Error: ' + msg;
+    }
+    if (hEl.log) hEl.log.innerText += '\n' + msg + '\n';
   }
 };
