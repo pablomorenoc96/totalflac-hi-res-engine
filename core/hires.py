@@ -344,7 +344,7 @@ def download_artist_discography(artist_name, output_dir, on_progress=None, quali
                                     "success": False, "error": "Timeout"})
 
     if tracks_ok == 0 and deezer_404_count > 0:
-        emit(f"\n⚠ Ningún track se pudo descargar.")
+        emit(f"\nNingún track se pudo descargar.")
         emit("   La mayoría falló por restricción regional en Deezer (404).")
         emit("   Para este artista, usa un enlace directo de Tidal o Qobuz.")
     emit(f"\nResumen: {tracks_ok}/{tracks_total} tracks descargados, {tracks_failed} fallidos.")

@@ -97,21 +97,21 @@ def inspect_audio(filepath, is_native_lossless=None, stream_codec=None, stream_a
 
     if is_native_lossless:
         if bits > 16 or sample_rate > 48000:
-            label = f"⭐ Hi-Res Master {bits}-bit / {sample_rate/1000:.1f} kHz (Lossless Nativo)"
+            label = f"Hi-Res Master {bits}-bit / {sample_rate/1000:.1f} kHz (Lossless Nativo)"
         else:
-            label = f"💿 Lossless CD {bits}-bit / {sample_rate/1000:.1f} kHz (Lossless Nativo)"
+            label = f"Lossless CD {bits}-bit / {sample_rate/1000:.1f} kHz (Lossless Nativo)"
     elif "opus" in codec_low:
         abr_str = f"{round(float(stream_abr))}k" if stream_abr and str(stream_abr) != "None" else "160k"
-        label = f"🎧 Opus {abr_str} @ {sample_rate/1000:.1f} kHz (Audio Oficial → FLAC 16-bit)"
+        label = f"Opus {abr_str} @ {sample_rate/1000:.1f} kHz (Audio Oficial → FLAC 16-bit)"
     elif "aac" in codec_low or "mp4a" in codec_low:
         abr_str = f"{round(float(stream_abr))}k" if stream_abr and str(stream_abr) != "None" else "128k"
-        label = f"🎧 AAC {abr_str} @ {sample_rate/1000:.1f} kHz (Audio Oficial → FLAC 16-bit)"
+        label = f"AAC {abr_str} @ {sample_rate/1000:.1f} kHz (Audio Oficial → FLAC 16-bit)"
     elif saved_fidelity:
         label = saved_fidelity
     elif bits > 16:
-        label = f"🎧 Streaming HQ Transcoded ({bits}-bit / {sample_rate/1000:.1f} kHz)"
+        label = f"Streaming HQ Transcoded ({bits}-bit / {sample_rate/1000:.1f} kHz)"
     else:
-        label = f"💿 Lossless {bits}-bit / {sample_rate/1000:.1f} kHz"
+        label = f"Lossless {bits}-bit / {sample_rate/1000:.1f} kHz"
 
     return True, label, bits, sample_rate
 
