@@ -30,18 +30,30 @@ def config_file():
     return Path(base) / "totalflac-hi-res-engine" / "config.json"
 
 
+_config_cache = None
+_config_mtime = 0.0
+
+
 def load_config():
-    """Lee la configuración; si no existe o está corrupta, usa valores vacíos."""
+    """Lee la configuración con caché en memoria; relee solo si el archivo cambió."""
+    global _config_cache, _config_mtime
     path = config_file()
     if not path.exists():
+        _config_cache = {}
+        _config_mtime = 0.0
         return {}
     try:
+        mtime = path.stat().st_mtime
+        if _config_cache is not None and mtime == _config_mtime:
+            return _config_cache
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
-        return data if isinstance(data, dict) else {}
+        _config_cache = data if isinstance(data, dict) else {}
+        _config_mtime = mtime
+        return _config_cache
     except Exception as exc:
         print(f"[!] No se pudo leer la configuración {path}: {exc}")
-        return {}
+        return _config_cache or {}
 
 
 def _path_value(value, default):

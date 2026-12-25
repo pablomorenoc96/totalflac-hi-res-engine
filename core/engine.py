@@ -230,3 +230,145 @@ def download_single_track(artist, album, track_title, track_pos, track_total, ye
 
     print(f"[!] Ningún candidato era FLAC sin pérdida válido para: {artist} - {track_title}")
     return False, NO_LOSSLESS_LABEL
+
+
+# ------------------------------------------------------------------
+# Discografía: resolución de artista y comparación con biblioteca
+# ------------------------------------------------------------------
+
+COVER_NAMES = {"cover.jpg", "cover.jpeg", "cover.png", "folder.jpg", "folder.jpeg", "folder.png"}
+
+
+def _album_title_key(title):
+    """Clave de comparación que conserva (Part 1), (Vol. 2), etc."""
+    return re.sub(r'[^a-z0-9]', '', str(title).lower())
+
+
+def resolve_artist_id(query):
+    """Resuelve nombre y Deezer artist ID desde URL de Deezer/Spotify o nombre."""
+    query = query.strip()
+
+    m = re.search(r'deezer\.com/(?:[a-zA-Z-]+/)?artist/(\d+)', query)
+    if m:
+        art_id = m.group(1)
+        url = f"https://api.deezer.com/artist/{art_id}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                d = json.loads(r.read().decode())
+                return d.get("name", query), art_id
+        except Exception:
+            pass
+
+    if "spotify.com" in query and "artist" in query:
+        try:
+            req = urllib.request.Request(query, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                html = r.read().decode("utf-8", errors="ignore")
+                m_title = re.search(r'<meta property="og:title" content="([^"]+)"', html)
+                if m_title:
+                    artist_name = m_title.group(1).replace("&amp;", "&").strip()
+                    return resolve_artist_id(artist_name)
+        except Exception as e:
+            print(f"[!] Error leyendo enlace Spotify: {e}")
+
+    known_file = str(config.get_known_artists_file())
+    if os.path.exists(known_file):
+        try:
+            with open(known_file, "r", encoding="utf-8") as f:
+                known = json.load(f)
+                for k, v in known.items():
+                    if k.lower() == query.lower():
+                        return k, str(v.get("deezer_id"))
+        except Exception:
+            pass
+
+    try:
+        q = urllib.parse.quote(query)
+        url = f"https://api.deezer.com/search/artist?q={q}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            items = json.loads(r.read().decode()).get("data", [])
+            if items:
+                for cand in items:
+                    if cand.get("name", "").strip().lower() == query.lower():
+                        return cand["name"], str(cand["id"])
+                return items[0]["name"], str(items[0]["id"])
+    except Exception as e:
+        print(f"[!] Error buscando artista en Deezer: {e}")
+
+    return query, None
+
+
+def get_artist_albums(artist_id):
+    """Álbumes de estudio y EPs oficiales del artista en Deezer, deduplicados."""
+    url = f"https://api.deezer.com/artist/{artist_id}/albums?limit=100"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            data = json.loads(r.read().decode()).get("data", [])
+            valid_albums = []
+            seen_titles = set()
+            for a in data:
+                record_type = str(a.get("record_type", "album")).lower()
+                if record_type not in ("album", "ep"):
+                    continue
+                title = a.get("title", "").strip()
+                clean_title = _album_title_key(title)
+                if clean_title and clean_title not in seen_titles:
+                    seen_titles.add(clean_title)
+                    valid_albums.append(a)
+            valid_albums.sort(key=lambda x: x.get("release_date", "9999"))
+            return valid_albums
+    except Exception as e:
+        print(f"[!] Error obteniendo álbumes: {e}")
+        return []
+
+
+def find_existing_album_folder(artist_dir, album_title):
+    """Busca la carpeta local del álbum ignorando solo el prefijo [YYYY]."""
+    if not os.path.exists(artist_dir):
+        return None
+    target_key = _album_title_key(album_title)
+    if not target_key:
+        return None
+    for item in sorted(os.listdir(artist_dir)):
+        folder_path = os.path.join(artist_dir, item)
+        if os.path.isdir(folder_path):
+            folder_base = re.sub(r'^\[\d{4}\]\s*', '', item)
+            if _album_title_key(folder_base) == target_key:
+                return folder_path
+    return None
+
+
+def is_album_complete(album_dir, expected_tracks_count=None):
+    """Verifica carpeta local: carátula, secuencia sin huecos, tamaños y ffmpeg."""
+    if not os.path.exists(album_dir):
+        return False, 0
+    try:
+        entries = os.listdir(album_dir)
+    except OSError:
+        return False, 0
+    flacs = sorted(f for f in entries if f.lower().endswith(".flac"))
+    if not flacs:
+        return False, 0
+    if expected_tracks_count and len(flacs) < expected_tracks_count:
+        return False, len(flacs)
+    if not any(f.lower() in COVER_NAMES for f in entries):
+        return False, len(flacs)
+    track_nums = []
+    for f in flacs:
+        m_num = re.match(r"^(\d+)", f)
+        if m_num:
+            track_nums.append(int(m_num.group(1)))
+        try:
+            if os.path.getsize(os.path.join(album_dir, f)) < 100000:
+                return False, len(flacs)
+        except OSError:
+            return False, len(flacs)
+    if track_nums and len(track_nums) == len(flacs):
+        full = set(range(1, max(track_nums) + 1))
+        if full - set(track_nums):
+            return False, len(flacs)
+    valid, _, _, _ = inspect_audio(os.path.join(album_dir, flacs[0]))
+    return valid, len(flacs)

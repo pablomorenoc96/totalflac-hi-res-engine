@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <title>TotalFLAC Hi-Res Engine - Audiophile Curator</title>
   <link rel="icon" type="image/png" href="../assets/icons/totalflac-hi-res-engine-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +14,7 @@
   <!-- Left Sidebar -->
   <aside class="sidebar">
     <div class="brand">
-      <img class="brand-icon" src="../assets/icons/totalflac-hi-res-engine-64.png" alt="TotalFLAC Hi-Res Engine" style="object-fit: cover; background: transparent; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);" />
+      <img class="brand-icon" src="../assets/icons/totalflac-hi-res-engine-64.png" alt="TotalFLAC Hi-Res Engine" />
       <div class="brand-text">
         <h1>TotalFLAC</h1>
         <span>Hi-Res Engine</span>
@@ -20,33 +23,30 @@
 
     <nav class="nav-menu">
       <div class="nav-item active" onclick="switchTab('download')">
-        <span class="nav-icon">⬇️</span>
-        <span>Descargar</span>
+        <span class="nav-icon" data-icon="download"></span>
+        <span class="nav-label">Descargar</span>
       </div>
       <div class="nav-item" onclick="switchTab('library')">
-        <span class="nav-icon">📚</span>
-        <span>Monitor Biblioteca</span>
+        <span class="nav-icon" data-icon="library"></span>
+        <span class="nav-label">Monitor Biblioteca</span>
       </div>
       <div class="nav-item" onclick="switchTab('audit')">
-        <span class="nav-icon">🛡️</span>
-        <span>Auditoría Acústica</span>
+        <span class="nav-icon" data-icon="shield"></span>
+        <span class="nav-label">Auditoría Acústica</span>
       </div>
       <div class="nav-item" onclick="switchTab('settings')">
-        <span class="nav-icon">⚙️</span>
-        <span>Configuración</span>
+        <span class="nav-icon" data-icon="settings"></span>
+        <span class="nav-label">Configuración</span>
       </div>
     </nav>
 
     <div class="sidebar-footer">
-      <button class="btn-foobar" onclick="openFoobar()">
-        <span>▶️</span> Abrir foobar2000
-      </button>
       <div id="hiresStatusBar" class="hires-status">
         <span id="hiresStatusDot" class="status-dot status-dot-loading"></span>
         <span id="hiresStatusText">Hi-Res: verificando...</span>
       </div>
-      <div id="appVersionLabel" style="font-size: 11px; color: var(--text-muted); text-align: center;">
-        v3.0.0 • Solo FLAC sin pérdida
+      <div id="appVersionLabel" class="app-version">
+        v3.0.0
       </div>
     </div>
   </aside>
@@ -58,7 +58,7 @@
     <header class="top-header">
       <div class="search-box-container">
         <div class="search-input-wrap">
-          <span class="search-icon-btn">🔍</span>
+          <span class="search-icon-btn" data-icon="search"></span>
           <input
             type="text"
             id="searchInput"
@@ -68,15 +68,15 @@
           />
         </div>
         <div class="search-btn-group">
-          <button class="btn-search btn-completo" onclick="hiresDownload()" title="Descarga TODA la discografía a máxima calidad">Completo</button>
-          <button class="btn-search btn-elegir" onclick="searchDiscography()" title="Ver álbumes del artista y elegir cuáles descargar">Elegir</button>
+          <button class="btn btn--primary btn-completo" onclick="hiresDownload()" title="Descarga TODA la discografía a máxima calidad">
+            <span data-icon="download" data-icon-size="16"></span> Completo
+          </button>
+          <button class="btn btn--secondary btn-elegir" onclick="searchDiscography()" title="Ver álbumes del artista y elegir cuáles descargar">
+            <span data-icon="disc" data-icon-size="16"></span> Elegir
+          </button>
         </div>
       </div>
 
-      <div class="header-badges">
-        <span class="badge badge-hires">💿 Solo FLAC sin pérdida real</span>
-        <span class="badge badge-audit">🛡️ ffmpeg 0 Errores</span>
-      </div>
     </header>
 
     <!-- Tab 1: Descargar -->
@@ -94,7 +94,7 @@
       </div>
 
       <!-- Album Hero Preview -->
-      <div id="albumHero" class="album-preview-hero" style="display: none;">
+      <div id="albumHero" class="album-preview-hero hidden">
         <div class="cover-wrapper">
           <img id="albumCoverImg" class="cover-img" src="" alt="Album Cover">
         </div>
@@ -110,22 +110,22 @@
             </div>
           </div>
           <div class="action-bar">
-            <button id="btnStartDownload" class="btn-primary-download" onclick="startDownload()">
-              <span>⬇️</span> Descargar Álbum Completo
+            <button id="btnStartDownload" class="btn btn--primary btn--lg" onclick="startDownload()">
+              <span data-icon="download" data-icon-size="16"></span> Descargar Álbum Completo
             </button>
             <div class="quality-toggle">
-              <span>Calidad:</span>
-              <strong style="color: #fbbf24;">💿 FLAC real (sin conversión)</strong>
+              <span data-icon="disc" data-icon-size="14"></span>
+              <strong class="quality-label">FLAC real (sin conversión)</strong>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Tracks Table -->
-      <div id="tracklistSection" style="display: none;">
+      <div id="tracklistSection" class="hidden">
         <div class="tracks-section-header">
           <span>Lista de Pistas</span>
-          <span id="tracklistStatusHint" style="font-size: 13px; color: var(--text-muted); font-weight: normal;">Lista oficial para descarga</span>
+          <span id="tracklistStatusHint" class="tracks-hint">Lista oficial para descarga</span>
         </div>
 
         <table class="track-table">
@@ -134,66 +134,66 @@
               <th class="track-pos">#</th>
               <th>Título</th>
               <th>Duración</th>
-              <th>Estado & Resolución</th>
+              <th>Estado &amp; Resolución</th>
             </tr>
           </thead>
           <tbody id="tracklistTbody">
-            <!-- Dynamically populated -->
           </tbody>
         </table>
       </div>
 
       <!-- Discography Section -->
-      <div id="discographySection" style="display: none;">
-        <div class="banner-action-box" style="margin-bottom: 20px; flex-wrap: wrap; gap: 16px;">
+      <div id="discographySection" class="hidden">
+        <div class="banner-action-box disco-banner">
           <div class="banner-text">
             <h3 id="discoArtistTitle">Discografía Oficial</h3>
             <p id="discoArtistSub">Todos los álbumes de estudio oficiales detectados en Deezer API.</p>
           </div>
-          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <button class="btn-foobar" style="padding: 8px 14px;" onclick="toggleSelectAllDisco(true)">
-              ☑️ Marcar Todos
+          <div class="disco-actions">
+            <button class="btn btn--ghost btn--sm" onclick="toggleSelectAllDisco(true)">
+              <span data-icon="check-square" data-icon-size="14"></span> Marcar Todos
             </button>
-            <button class="btn-foobar" style="padding: 8px 14px;" onclick="toggleSelectAllDisco(false)">
-              ⬜ Desmarcar
+            <button class="btn btn--ghost btn--sm" onclick="toggleSelectAllDisco(false)">
+              <span data-icon="square" data-icon-size="14"></span> Desmarcar
             </button>
-            <button id="btnDownloadSelectedDisco" class="btn-gradient" onclick="downloadSelectedDiscography()">
-              ⚡ Descargar Seleccionados (0) solo FLAC real
+            <button id="btnDownloadSelectedDisco" class="btn btn--primary" onclick="downloadSelectedDiscography()">
+              <span data-icon="zap" data-icon-size="16"></span> Descargar Seleccionados (0) solo FLAC real
             </button>
           </div>
         </div>
 
-        <div id="discoAlbumsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px;">
-          <!-- Populated by JS -->
+        <div id="discoAlbumsGrid" class="disco-grid">
         </div>
       </div>
 
       <!-- Hi-Res Download Progress -->
-      <div id="hiresSection" style="display: none;">
+      <div id="hiresSection" class="hidden">
         <div class="banner-action-box hires-banner">
           <div class="banner-text">
             <h3 id="hiresTitle" class="hires-title">Descarga Hi-Res</h3>
             <p id="hiresStatusMsg">Iniciando...</p>
           </div>
-          <div id="hiresSpinner" class="hires-spinner">&#9881;</div>
+          <div id="hiresSpinner" class="hires-spinner">
+            <span data-icon="refresh-cw" data-icon-size="24"></span>
+          </div>
         </div>
         <div id="hiresLog" class="hires-log"></div>
       </div>
 
       <!-- Empty State Default -->
-      <div id="emptySearchState" style="text-align: center; padding: 80px 20px;">
-        <div style="font-size: 48px; margin-bottom: 16px;">💿</div>
-        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Descargador FLAC sin pérdida real</h3>
-        <p style="color: var(--text-muted); font-size: 14px; max-width: 540px; margin: 0 auto 24px;">
-          Escribe el nombre de un <strong>artista</strong> o <strong>Artista - Álbum</strong> en la barra superior.<br>
-          <strong>Hi-Res</strong> descarga la discografía completa del artista a máxima calidad (Deezer, Tidal, Qobuz).<br>
-          <strong>Disco</strong> muestra los álbumes para elegir. <strong>Álbum</strong> busca un álbum específico.
+      <div id="emptySearchState" class="empty-state">
+        <div class="empty-state-icon" data-icon="disc" data-icon-size="48"></div>
+        <h3 class="empty-state-title">Descargador FLAC sin pérdida real</h3>
+        <p class="empty-state-desc">
+          Escribe el nombre de un <strong>artista</strong> en la barra superior.<br>
+          <strong>Completo</strong> descarga toda la discografía a calidad Hi-Res (Deezer, Tidal, Qobuz).<br>
+          <strong>Elegir</strong> muestra los álbumes para seleccionar cuáles descargar.
         </p>
-        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-          <button class="btn-foobar" onclick="document.getElementById('searchInput').value='Neurosis'; hiresDownload();">
+        <div class="empty-state-actions">
+          <button class="btn btn--ghost" onclick="document.getElementById('searchInput').value='Neurosis'; hiresDownload();">
             Probar Completo: Neurosis
           </button>
-          <button class="btn-foobar" onclick="document.getElementById('searchInput').value='Boris'; searchDiscography();">
+          <button class="btn btn--ghost" onclick="document.getElementById('searchInput').value='Boris'; searchDiscography();">
             Probar Elegir: Boris
           </button>
         </div>
@@ -208,68 +208,67 @@
           <h3>Monitor y Actualizador de Biblioteca</h3>
           <p>Escanea tu biblioteca y detecta nuevos lanzamientos de estudio automáticamente.</p>
         </div>
-        <button class="btn-gradient" onclick="scanLibrary()">
-          ⚡ Actualizar Biblioteca (1 Clic)
+        <button class="btn btn--primary" onclick="scanLibrary()">
+          <span data-icon="zap" data-icon-size="16"></span> Actualizar Biblioteca
         </button>
       </div>
 
       <div class="stat-cards-grid">
         <div class="stat-card">
           <span class="stat-title">Artistas Catalogados</span>
-          <span class="stat-number">…</span>
-          <span class="stat-sub" id="statGenresSub">…</span>
+          <span class="stat-number">&hellip;</span>
+          <span class="stat-sub" id="statGenresSub">&hellip;</span>
         </div>
         <div class="stat-card">
           <span class="stat-title">Álbumes Auditados</span>
-          <span class="stat-number">…</span>
-          <span class="stat-sub" id="statCoversSub">…</span>
+          <span class="stat-number">&hellip;</span>
+          <span class="stat-sub" id="statCoversSub">&hellip;</span>
         </div>
         <div class="stat-card">
           <span class="stat-title">Pistas FLAC</span>
-          <span class="stat-number">…</span>
-          <span class="stat-sub" id="statTracksSub">…</span>
+          <span class="stat-number">&hellip;</span>
+          <span class="stat-sub" id="statTracksSub">&hellip;</span>
         </div>
         <div class="stat-card">
           <span class="stat-title">FLAC sin pérdida real</span>
-          <span class="stat-number" style="color: #fbbf24;">…</span>
-          <span class="stat-sub" style="color: #60a5fa;" id="statHiresSub">…</span>
+          <span class="stat-number stat-number--gold">&hellip;</span>
+          <span class="stat-sub stat-sub--blue" id="statHiresSub">&hellip;</span>
         </div>
       </div>
 
       <div class="tracks-section-header">
         <span>Artistas Destacados en Memoria</span>
       </div>
-      <div id="knownArtistsGrid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
-        <!-- Filled by JS -->
+      <div id="knownArtistsGrid" class="known-artists-grid">
       </div>
     </section>
 
     <!-- Tab 3: Auditoría & Reparación -->
     <section id="tab-audit" class="tab-content">
       <!-- Folder picker -->
-      <div class="banner-action-box" style="margin-bottom: 0; border-bottom: none; border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-bottom: 12px;">
-        <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
-          <span style="font-size: 13px; color: var(--text-muted); font-weight: 600; white-space: nowrap;">Carpeta:</span>
-          <input type="text" id="auditFolderPath" class="search-input" style="border-radius: 8px; padding: 8px 12px; font-size: 13px;" readonly />
-          <button class="btn-foobar" style="padding: 8px 14px; white-space: nowrap;" onclick="pickAuditFolder()">
-            Elegir Carpeta
+      <div class="banner-action-box audit-folder-bar">
+        <div class="audit-folder-row">
+          <span class="audit-folder-label">Carpeta:</span>
+          <input type="text" id="auditFolderPath" class="search-input audit-folder-input" readonly />
+          <button class="btn btn--ghost btn--sm" onclick="pickAuditFolder()">
+            <span data-icon="folder" data-icon-size="14"></span> Elegir Carpeta
           </button>
         </div>
       </div>
-      <div class="banner-action-box" style="flex-wrap: wrap; gap: 16px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding-top: 12px;">
-        <div class="banner-text" style="flex: 1; min-width: 280px;">
-          <h3>Auditoría Acústica & Reparación</h3>
+      <div class="banner-action-box audit-actions-bar">
+        <div class="banner-text audit-desc">
+          <h3>Auditoría Acústica &amp; Reparación</h3>
           <p>Detecta FLAC falsos (convertidos desde MP3/AAC), álbumes incompletos y pistas dañadas. Repara sustituyendo con FLAC real de Deezer, Tidal o Qobuz.</p>
         </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button class="btn-gradient" onclick="runIntegrityAudit()">
-            🛡️ Auditar Integridad
+        <div class="audit-btn-group">
+          <button class="btn btn--primary" onclick="runIntegrityAudit()">
+            <span data-icon="shield" data-icon-size="16"></span> Auditar Integridad
           </button>
-          <button class="btn-gradient" onclick="runFakeFlacAudit()" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">
-            🔍 Detectar FLAC Falsos
+          <button class="btn btn--secondary" onclick="runFakeFlacAudit()">
+            <span data-icon="search" data-icon-size="16"></span> Detectar FLAC Falsos
           </button>
-          <button class="btn-gradient" onclick="repairFakeFlacs()" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
-            🔧 Reparar FLAC Falsos
+          <button class="btn btn--accent-amber" onclick="repairFakeFlacs()">
+            <span data-icon="wrench" data-icon-size="16"></span> Reparar FLAC Falsos
           </button>
         </div>
       </div>
@@ -288,36 +287,30 @@
         <span>Ajustes del Sistema</span>
       </div>
 
-      <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 600px;">
-        <div>
-          <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">
-            Ruta Maestra de la Biblioteca
-          </label>
-          <input type="text" id="settingsLibraryPath" class="search-input" value="Cargando…" readonly style="cursor: not-allowed;" />
+      <div class="settings-panel">
+        <div class="settings-field">
+          <label class="settings-label">Ruta Maestra de la Biblioteca</label>
+          <input type="text" id="settingsLibraryPath" class="search-input" value="Cargando…" readonly />
         </div>
 
-        <div>
-          <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">
-            Política de Calidad
-          </label>
-          <select class="search-input" style="cursor: pointer;">
-            <option>💿 Estricto: solo FLAC nativo sin pérdida (16-bit CD / 24-bit Hi-Res)</option>
+        <div class="settings-field">
+          <label class="settings-label">Política de Calidad</label>
+          <select class="search-input settings-select">
+            <option>Estricto: solo FLAC nativo sin pérdida (16-bit CD / 24-bit Hi-Res)</option>
           </select>
-          <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 6px;">
+          <span class="settings-hint">
             Fuentes: Internet Archive (etree / Creative Commons) y FLAC propio en la carpeta de entrada.
           </span>
         </div>
 
-        <div>
-          <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 6px;">
-            Reproductor Asociado
-          </label>
-          <input type="text" id="settingsPlayerPath" class="search-input" value="Cargando…" readonly style="cursor: not-allowed;" />
+        <div class="settings-field">
+          <label class="settings-label">Reproductor Asociado</label>
+          <input type="text" id="settingsPlayerPath" class="search-input" value="Cargando…" readonly />
         </div>
 
-        <div style="padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end;">
-          <button class="btn-gradient" onclick="closeApp()" style="background: #ef4444;">
-            Cerrar Aplicación
+        <div class="settings-actions">
+          <button class="btn btn--danger" onclick="closeApp()">
+            <span data-icon="x" data-icon-size="16"></span> Cerrar Aplicación
           </button>
         </div>
       </div>
@@ -325,6 +318,16 @@
 
   </div>
 
+  <!-- Modal overlay -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3 id="modalTitle" class="modal-title">Título</h3>
+      <p id="modalMessage" class="modal-message">Mensaje</p>
+      <div id="modalButtons" class="modal-buttons"></div>
+    </div>
+  </div>
+
+  <script src="icons.js"></script>
   <script src="qt_bridge.js"></script>
   <script src="app.js"></script>
 </body>

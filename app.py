@@ -29,7 +29,6 @@ from core import __version__, config
 from core.engine import (
     fetch_deezer_metadata,
     download_cover,
-    download_single_track,
     sanitize_filename,
 )
 from core.auditor import compute_library_stats
@@ -41,12 +40,7 @@ except ImportError:
     webview = None
 
 try:
-    from PyQt6.QtCore import QObject, QTimer, QUrl, pyqtSignal, pyqtSlot
-    from PyQt6.QtGui import QIcon
-    from PyQt6.QtWebChannel import QWebChannel
-    from PyQt6.QtWebEngineCore import QWebEnginePage, QWebEngineScript, QWebEngineSettings
-    from PyQt6.QtWebEngineWidgets import QWebEngineView
-    from PyQt6.QtWidgets import QApplication
+    from PyQt6.QtCore import QObject, pyqtSignal, pyqtSlot
     HAS_QT = True
 except ImportError:
     HAS_QT = False
@@ -119,6 +113,7 @@ class TotalFLACBridge(QObject):
         self._current_album = None
         self._deezer_downloading = False
         self._hires_downloading = False
+        self._last_fake_audit = None  # {"root": str, "fakes": [], "suspicious": []}
         if HAS_QT:
             self.js_message.connect(self._eval_js)
 
@@ -275,22 +270,18 @@ class TotalFLACBridge(QObject):
                     f"{idx}, {total}, 'downloading', '', {pct});"
                 )
 
-                if deezer_id and hires.is_available():
+                success = False
+                label = ""
+                if deezer_id:
                     track_url = f"https://www.deezer.com/track/{deezer_id}"
                     try:
                         res = hires.download_track(track_url, target_dir)
                         success = res["success"]
                         label = res.get("quality", "") if success else res.get("error", "")[:80]
                     except Exception as e:
-                        success = False
                         label = str(e)[:80]
                 else:
-                    pos = t.get("track_position", idx + 1)
-                    t_artist = t.get("artist", {}).get("name") if isinstance(t.get("artist"), dict) else None
-                    success, label = download_single_track(
-                        artist, album_title, t_title, pos, total, year, genre,
-                        target_dir, track_artist=t_artist,
-                    )
+                    label = "Sin ID de Deezer"
 
                 end_pct = int(((idx + 1) / total) * 100)
                 if success:
@@ -362,7 +353,7 @@ class TotalFLACBridge(QObject):
     @pyqtSlot(str, result="QVariant")
     def get_artist_discography(self, query):
         """Descubre la discografía del artista en Deezer y compara con la biblioteca local."""
-        from descargar_discografia import (
+        from core.engine import (
             resolve_artist_id,
             get_artist_albums,
             find_existing_album_folder,
@@ -462,6 +453,11 @@ class TotalFLACBridge(QObject):
             self._emit_js(f"window.onAuditProgress({json.dumps(f'Auditando {root}...')});")
             res = audit_fake_flacs(root, deep=False, progress_callback=on_progress)
             report_path = save_fake_flac_report(res)
+            self._last_fake_audit = {
+                "root": root,
+                "fakes": res["fake_flacs"],
+                "suspicious": res["suspicious_flacs"],
+            }
             payload = {
                 "success": True,
                 "total_flac": res["total_flac"],
@@ -690,33 +686,58 @@ class TotalFLACBridge(QObject):
     def _repair_fakes_worker(self, root):
         result = {"success": False, "error": "Reparación sin finalizar."}
         try:
-            from core.auditor import audit_fake_flacs
-
-            def audit_progress(count):
-                self._emit_js(f"window.onHiresProgress({json.dumps(f'Auditando... {count} FLACs revisados')});")
-
-            self._emit_js(f"window.onHiresProgress({json.dumps(f'Auditando {root} para detectar FLAC falsos...')});")
-            audit_res = audit_fake_flacs(
-                root, deep=False, progress_callback=audit_progress,
+            from core.auditor import (
+                audit_fake_flacs, parse_fake_flac_report, save_fake_flac_report,
             )
-            fakes = audit_res.get("fake_flacs", [])
-            suspicious = audit_res.get("suspicious_flacs", [])
-            all_bad = fakes + suspicious
+
+            report_txt = os.path.join(root, "_FLAC_FALSOS_DETECTADOS.txt")
+            all_bad = []
+
+            if os.path.isfile(report_txt):
+                entries = parse_fake_flac_report(report_txt)
+                if entries:
+                    all_bad = [{"path": e["path"]} for e in entries]
+                    self._emit_js(f"window.onHiresProgress({json.dumps(f'Reporte encontrado: {len(all_bad)} archivos por reparar')});")
+
+            if not all_bad:
+                cached = self._last_fake_audit
+                if cached and cached.get("root") == root:
+                    all_bad = cached["fakes"] + cached["suspicious"]
+                    self._emit_js(f"window.onHiresProgress({json.dumps(f'Usando auditoría en memoria: {len(all_bad)} archivos')});")
+
+            if not all_bad:
+                def audit_progress(count):
+                    self._emit_js(f"window.onHiresProgress({json.dumps(f'Auditando... {count} FLACs revisados')});")
+
+                self._emit_js(f"window.onHiresProgress({json.dumps('No hay reporte previo. Auditando...')});")
+                audit_res = audit_fake_flacs(root, deep=False, progress_callback=audit_progress)
+                all_bad = audit_res.get("fake_flacs", []) + audit_res.get("suspicious_flacs", [])
 
             if not all_bad:
                 result = {
-                    "success": True,
-                    "total": 0, "repaired": 0, "failed": 0,
-                    "message": f"No se encontraron FLAC falsos ({audit_res['total_flac']} revisados).",
+                    "success": True, "total": 0, "repaired": 0, "failed": 0,
+                    "message": "No se encontraron FLAC falsos.",
                 }
                 self._emit_js(f"window.onHiresProgress({json.dumps(result['message'])});")
             else:
-                self._emit_js(f"window.onHiresProgress({json.dumps(f'Encontrados {len(fakes)} falsos y {len(suspicious)} sospechosos. Reparando...')});")
+                self._emit_js(f"window.onHiresProgress({json.dumps(f'{len(all_bad)} archivos por reparar. Iniciando...')});")
 
                 def on_progress(msg):
                     self._emit_js(f"window.onHiresProgress({json.dumps(msg)});")
 
                 repair_res = hires.repair_fake_flacs(all_bad, on_progress=on_progress)
+
+                # Re-auditar y generar reporte nuevo
+                self._emit_js(f"window.onHiresProgress({json.dumps('Re-auditando para generar reporte actualizado...')});")
+                new_audit = audit_fake_flacs(root, deep=False)
+                save_fake_flac_report(new_audit)
+                self._last_fake_audit = {
+                    "root": root,
+                    "fakes": new_audit.get("fake_flacs", []),
+                    "suspicious": new_audit.get("suspicious_flacs", []),
+                }
+                remaining = new_audit.get("fake_count", 0) + new_audit.get("suspicious_count", 0)
+
                 result = {
                     "success": repair_res["repaired"] > 0,
                     "total": repair_res["total"],
@@ -725,6 +746,7 @@ class TotalFLACBridge(QObject):
                     "tracks_ok": repair_res["repaired"],
                     "tracks_failed": repair_res["failed"],
                     "tracks_total": repair_res["total"],
+                    "remaining": remaining,
                     "artist": "Reparación FLAC",
                     "albums_total": 0,
                 }
@@ -747,100 +769,10 @@ class TotalFLACBridge(QObject):
             return {"success": False, "error": str(e)}
 
 
-# ----------------------------------------------------------------------
-# Backend PyQt6 + Qt WebEngine (Linux)
-# ----------------------------------------------------------------------
+# Backend PyQt6 + Qt WebEngine (Linux) — importado de ui/qt_backend.py
+QtWindow = None
 if HAS_QT:
-    class _ConsolePage(QWebEnginePage):
-        def javaScriptConsoleMessage(self, level, message, lineNumber, sourceID):
-            print(f"[JS:{level.name}] {message} ({sourceID}:{lineNumber})", file=sys.stderr)
-
-    class QtWindow:
-        def __init__(self, bridge, title, html_path, width=1180, height=780):
-            self._bridge = bridge
-            self._app = QApplication.instance() or QApplication(sys.argv[:1])
-            self._app.setApplicationName("TotalFLAC Hi-Res Engine")
-            self._app.setApplicationVersion(__version__)
-            app_icon = (
-                Path(__file__).resolve().parent
-                / "assets"
-                / "icons"
-                / "totalflac-hi-res-engine-256.png"
-            )
-            if app_icon.exists():
-                icon = QIcon(str(app_icon))
-                self._app.setWindowIcon(icon)
-            else:
-                icon = None
-            self._view = QWebEngineView()
-            if icon is not None:
-                self._view.setWindowIcon(icon)
-            self._view.setWindowTitle(title)
-            self._view.resize(width, height)
-            self._view.setMinimumSize(960, 640)
-
-            self._page = _ConsolePage(self._view)
-            self._view.setPage(self._page)
-            settings = self._page.settings()
-            settings.setAttribute(
-                QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, True
-            )
-            settings.setAttribute(
-                QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True
-            )
-            settings.setAttribute(
-                QWebEngineSettings.WebAttribute.JavascriptEnabled, True
-            )
-
-            self._channel = QWebChannel(self._page)
-            self._channel.registerObject("api", bridge)
-            self._page.setWebChannel(self._channel)
-
-            qwc_source = self._load_qwebchannel_js()
-            if qwc_source is None:
-                raise RuntimeError(
-                    "No se encontró qwebchannel.js de Qt6. "
-                    "En CachyOS instala qt6-webchannel o usa pywebview."
-                )
-            script = QWebEngineScript()
-            script.setSourceCode(qwc_source)
-            script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
-            script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
-            script.setRunsOnSubFrames(False)
-            self._page.scripts().insert(script)
-
-            bridge._qt_backend = True
-            bridge.set_window(self)
-            self._page.load(QUrl.fromLocalFile(os.path.abspath(html_path)))
-
-        @staticmethod
-        def _load_qwebchannel_js():
-            candidates = [
-                os.environ.get("QTWEBCHANNEL_JS"),
-                "/usr/share/qt6/webchannel/qwebchannel.js",
-                "/usr/lib/qt6/webchannel/qwebchannel.js",
-                "/usr/share/qt5/webchannel/qwebchannel.js",
-                "/usr/lib/qt5/webchannel/qwebchannel.js",
-            ]
-            for candidate in candidates:
-                if candidate and os.path.exists(candidate):
-                    try:
-                        with open(candidate, "r", encoding="utf-8") as f:
-                            return f.read()
-                    except Exception:
-                        continue
-            return None
-
-        def evaluate_js(self, script):
-            self._page.runJavaScript(script)
-
-        def start(self):
-            self._view.show()
-            self._app.exec()
-
-        def close(self):
-            QTimer.singleShot(0, self._view.window().close)
-            self._app.quit()
+    from ui.qt_backend import QtWindow
 
 
 def _use_qt_backend():

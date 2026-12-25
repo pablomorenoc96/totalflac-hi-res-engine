@@ -904,6 +904,26 @@ def save_fake_flac_report(result, report_path=None):
         return None
 
 
+def parse_fake_flac_report(report_path):
+    """Lee un TXT de reporte y extrae las rutas de FLAC falsos y sospechosos."""
+    entries = []
+    current_section = None
+    with open(report_path, "r", encoding="utf-8") as fh:
+        for line in fh:
+            line = line.rstrip("\n")
+            if "FLAC FALSOS DETECTADOS" in line:
+                current_section = "fake"
+            elif "FLAC SOSPECHOSOS" in line:
+                current_section = "suspicious"
+            elif "ERRORES DE LECTURA" in line:
+                current_section = None
+            elif current_section and line.startswith("[") and "] " in line:
+                path = line.split("] ", 1)[1].strip()
+                if path and os.path.isfile(path):
+                    entries.append({"path": path, "section": current_section})
+    return entries
+
+
 def save_audit_report(audit_result, report_path=None):
     """
     Escribe un informe legible con todos los álbumes que requieren descarga o reparación.

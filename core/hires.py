@@ -13,6 +13,7 @@ import json
 import os
 import re
 import subprocess
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -29,11 +30,32 @@ DEEZER_API = "https://api.deezer.com"
 _HEADERS = {"User-Agent": "TotalFLAC/3.0"}
 
 
-def _deezer_get(path, timeout=10):
+def _deezer_get(path, timeout=10, retries=3):
     url = f"{DEEZER_API}/{path}"
-    req = urllib.request.Request(url, headers=_HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read())
+    delay = 1.0
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=_HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code == 429 or e.code >= 500:
+                import time
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise
+        except (urllib.error.URLError, OSError) as e:
+            last_err = e
+            if attempt < retries - 1:
+                import time
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise
+    raise last_err
 
 
 
